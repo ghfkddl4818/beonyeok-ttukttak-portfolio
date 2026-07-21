@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ghfkddl4818.github.io/beonyeok-ttukttak-portfolio/sitemap.xml

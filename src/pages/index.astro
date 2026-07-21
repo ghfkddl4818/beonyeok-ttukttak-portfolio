@@ -1,0 +1,83 @@
+---
+import InstagramCta from '../components/InstagramCta.astro';
+import WorkCard from '../components/WorkCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {withBase} from '../lib/paths';
+import works from '../data/public-works.json';
+
+const FEATURED_IDS = [
+  'case-2026-0324-01',
+  'case-2026-0713',
+  'case-2026-0507-01',
+  'case-2026-0621-04',
+];
+const featured = FEATURED_IDS.map((id) => works.find((work) => work.id === id));
+if (featured.some((work) => !work)) throw new Error('Featured work is missing');
+---
+
+<BaseLayout
+  title="번역뚝딱 | 중국 상세페이지 번역"
+  description="타오바오·1688 중국 상세페이지 번역과 판매용 카피 정리 작업 사례를 확인하세요."
+  canonicalPath="/"
+>
+  <section class="hero shell section-space">
+    <div class="hero-copy">
+      <p class="eyebrow">스마트스토어·쿠팡 셀러용 상세페이지</p>
+      <h1>중국 상세페이지, 한국에서 바로 쓸 수 있게.</h1>
+      <p class="hero-lead">타오바오·1688 상세페이지의 번역부터 판매용 카피 정리와 이미지 반영까지.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href={withBase('/work/')}>작업 사례 보기</a>
+        <a
+          class="button button-secondary"
+          href="https://www.instagram.com/beonyeok.ttukttak/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram에서 문의하기"
+        >Instagram에서 문의하기</a>
+      </div>
+    </div>
+    <aside class="service-note" aria-label="서비스 안내">
+      <p>타오바오·1688 번역 · 상세페이지 카피 교체</p>
+      <ul>
+        <li><span>기본 범위</span><strong>20,000px 이내 9,900~15,000원</strong></li>
+        <li><span>작업 일정</span><strong>당일~익일</strong></li>
+        <li><span>결제 안내</span><strong>첫 거래 · 완성본 확인 후 결제</strong></li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="metrics-band">
+    <div class="shell metrics" aria-label="포트폴리오 분류 현황">
+      <div><strong>38</strong><span>정리된 작업 사례</span></div>
+      <div><strong>28</strong><span>원본·번역 연결 가능</span></div>
+      <div><strong>10</strong><span>한글 완성본 사례</span></div>
+    </div>
+  </section>
+
+  <section class="shell section-space" aria-labelledby="featured-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">대표 작업</p>
+        <h2 id="featured-title">먼저 살펴볼 작업 사례</h2>
+      </div>
+      <a class="text-link" href={withBase('/work/')}>전체 사례 보기</a>
+    </div>
+    <div class="work-grid featured-grid">
+      {featured.map((work, index) => <WorkCard work={work} eager={index < 2} />)}
+    </div>
+  </section>
+
+  <section class="shell process section-space" aria-labelledby="process-title">
+    <div>
+      <p class="eyebrow">진행 방식</p>
+      <h2 id="process-title">링크 확인부터 완성본 전달까지</h2>
+    </div>
+    <ol>
+      <li><strong>01</strong><span>상품 링크와 원하는 작업 범위를 보내주세요.</span></li>
+      <li><strong>02</strong><span>페이지 길이와 구성에 맞춰 일정과 금액을 안내합니다.</span></li>
+      <li><strong>03</strong><span>번역과 카피 정리, 이미지 반영을 마친 완성본을 전달합니다.</span></li>
+    </ol>
+  </section>
+
+  <div class="shell section-space"><InstagramCta /></div>
+</BaseLayout>

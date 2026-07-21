@@ -1,0 +1,4523 @@
+[
+  {
+    "id": "case-2025-1130",
+    "order": 1,
+    "slug": "299cc-gas-chainsaw",
+    "title": "고출력 299cc 가솔린 체인톱",
+    "category": "산업·공구",
+    "featured": false,
+    "summary": "고출력 299cc 가솔린 체인톱 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "고출력 299cc 가솔린 체인톱 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 960
+              },
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-01-before-01-w750.webp",
+                "width": 750,
+                "height": 1500
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "고출력 299cc 가솔린 체인톱 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 971
+              },
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1553
+              },
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-01-after-01-w1080.webp",
+                "width": 1080,
+                "height": 2184
+              },
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-01-after-01-w2880.webp",
+                "width": 2880,
+                "height": 5824
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "고출력 299cc 가솔린 체인톱 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 915
+              },
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-02-before-01-w750.webp",
+                "width": 750,
+                "height": 1430
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "고출력 299cc 가솔린 체인톱 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 909
+              },
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1454
+              },
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-02-after-01-w1080.webp",
+                "width": 1080,
+                "height": 2045
+              },
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-02-after-01-w3008.webp",
+                "width": 3008,
+                "height": 5696
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "고출력 299cc 가솔린 체인톱 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 800
+              },
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-03-before-01-w750.webp",
+                "width": 750,
+                "height": 1250
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "고출력 299cc 가솔린 체인톱 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 797
+              },
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 1275
+              },
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-03-after-01-w1080.webp",
+                "width": 1080,
+                "height": 1793
+              },
+              {
+                "src": "work/299cc-gas-chainsaw/cmp-03-after-01-w3200.webp",
+                "width": 3200,
+                "height": 5312
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2025-1205",
+    "order": 2,
+    "slug": "smart-kotatsu-table",
+    "title": "스마트 리모컨 원목 코타츠 테이블",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "스마트 리모컨 원목 코타츠 테이블 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "스마트 리모컨 원목 코타츠 테이블 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/smart-kotatsu-table/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 320
+              },
+              {
+                "src": "work/smart-kotatsu-table/cmp-01-before-01-w750.webp",
+                "width": 750,
+                "height": 500
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "스마트 리모컨 원목 코타츠 테이블 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/smart-kotatsu-table/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 321
+              },
+              {
+                "src": "work/smart-kotatsu-table/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 514
+              },
+              {
+                "src": "work/smart-kotatsu-table/cmp-01-after-01-w1080.webp",
+                "width": 1080,
+                "height": 723
+              },
+              {
+                "src": "work/smart-kotatsu-table/cmp-01-after-01-w3440.webp",
+                "width": 3440,
+                "height": 2304
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "스마트 리모컨 원목 코타츠 테이블 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/smart-kotatsu-table/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 566
+              },
+              {
+                "src": "work/smart-kotatsu-table/cmp-02-before-01-w750.webp",
+                "width": 750,
+                "height": 884
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "스마트 리모컨 원목 코타츠 테이블 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/smart-kotatsu-table/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 569
+              },
+              {
+                "src": "work/smart-kotatsu-table/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 911
+              },
+              {
+                "src": "work/smart-kotatsu-table/cmp-02-after-01-w1080.webp",
+                "width": 1080,
+                "height": 1281
+              },
+              {
+                "src": "work/smart-kotatsu-table/cmp-02-after-01-w3440.webp",
+                "width": 3440,
+                "height": 4080
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2025-1215-01",
+    "order": 3,
+    "slug": "stainless-electric-steamer",
+    "title": "대용량 다층 스테인리스 전기 찜기",
+    "category": "주방·가전",
+    "featured": false,
+    "summary": "대용량 다층 스테인리스 전기 찜기 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "부분 대응 구간을 구분해 표시",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "partial",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "대용량 다층 스테인리스 전기 찜기 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/stainless-electric-steamer/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 963
+              },
+              {
+                "src": "work/stainless-electric-steamer/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 1541
+              },
+              {
+                "src": "work/stainless-electric-steamer/cmp-01-before-01-w790.webp",
+                "width": 790,
+                "height": 1585
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "대용량 다층 스테인리스 전기 찜기 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/stainless-electric-steamer/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 632
+              },
+              {
+                "src": "work/stainless-electric-steamer/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1011
+              },
+              {
+                "src": "work/stainless-electric-steamer/cmp-01-after-01-w836.webp",
+                "width": 836,
+                "height": 1100
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2025-1215-02",
+    "order": 4,
+    "slug": "lift-top-sofa-table",
+    "title": "원목 리프트업 수납형 소파 테이블",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "원목 리프트업 수납형 소파 테이블 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "원목 리프트업 수납형 소파 테이블 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/lift-top-sofa-table/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 669
+              },
+              {
+                "src": "work/lift-top-sofa-table/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 1070
+              },
+              {
+                "src": "work/lift-top-sofa-table/cmp-01-before-01-w790.webp",
+                "width": 790,
+                "height": 1101
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "원목 리프트업 수납형 소파 테이블 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/lift-top-sofa-table/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 663
+              },
+              {
+                "src": "work/lift-top-sofa-table/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1061
+              },
+              {
+                "src": "work/lift-top-sofa-table/cmp-01-after-01-w880.webp",
+                "width": 880,
+                "height": 1216
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "원목 리프트업 수납형 소파 테이블 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/lift-top-sofa-table/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 797
+              },
+              {
+                "src": "work/lift-top-sofa-table/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 1274
+              },
+              {
+                "src": "work/lift-top-sofa-table/cmp-02-before-01-w790.webp",
+                "width": 790,
+                "height": 1311
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "원목 리프트업 수납형 소파 테이블 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/lift-top-sofa-table/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 797
+              },
+              {
+                "src": "work/lift-top-sofa-table/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1275
+              },
+              {
+                "src": "work/lift-top-sofa-table/cmp-02-after-01-w800.webp",
+                "width": 800,
+                "height": 1328
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2025-1225",
+    "order": 5,
+    "slug": "steel-loft-bed",
+    "title": "수납·책상 일체형 철제 벙커침대",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "수납·책상 일체형 철제 벙커침대 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "수납·책상 일체형 철제 벙커침대 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/steel-loft-bed/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 640
+              },
+              {
+                "src": "work/steel-loft-bed/cmp-01-before-01-w750.webp",
+                "width": 750,
+                "height": 1000
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "수납·책상 일체형 철제 벙커침대 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/steel-loft-bed/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 643
+              },
+              {
+                "src": "work/steel-loft-bed/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1029
+              },
+              {
+                "src": "work/steel-loft-bed/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1045
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "수납·책상 일체형 철제 벙커침대 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/steel-loft-bed/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 591
+              },
+              {
+                "src": "work/steel-loft-bed/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 946
+              },
+              {
+                "src": "work/steel-loft-bed/cmp-02-before-01-w1080.webp",
+                "width": 1080,
+                "height": 1331
+              },
+              {
+                "src": "work/steel-loft-bed/cmp-02-before-01-w1500.webp",
+                "width": 1500,
+                "height": 1848
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "수납·책상 일체형 철제 벙커침대 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/steel-loft-bed/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 595
+              },
+              {
+                "src": "work/steel-loft-bed/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 953
+              },
+              {
+                "src": "work/steel-loft-bed/cmp-02-after-01-w774.webp",
+                "width": 774,
+                "height": 960
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2025-1227",
+    "order": 6,
+    "slug": "wood-kids-bunk-bed",
+    "title": "수납계단형 원목 키즈 이층침대",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "수납계단형 원목 키즈 이층침대 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "수납계단형 원목 키즈 이층침대 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/wood-kids-bunk-bed/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 668
+              },
+              {
+                "src": "work/wood-kids-bunk-bed/cmp-01-before-01-w750.webp",
+                "width": 750,
+                "height": 1044
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "수납계단형 원목 키즈 이층침대 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/wood-kids-bunk-bed/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 663
+              },
+              {
+                "src": "work/wood-kids-bunk-bed/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1061
+              },
+              {
+                "src": "work/wood-kids-bunk-bed/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1078
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "수납계단형 원목 키즈 이층침대 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/wood-kids-bunk-bed/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 588
+              },
+              {
+                "src": "work/wood-kids-bunk-bed/cmp-02-before-01-w750.webp",
+                "width": 750,
+                "height": 919
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "수납계단형 원목 키즈 이층침대 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/wood-kids-bunk-bed/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 588
+              },
+              {
+                "src": "work/wood-kids-bunk-bed/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 940
+              },
+              {
+                "src": "work/wood-kids-bunk-bed/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 955
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0103",
+    "order": 7,
+    "slug": "expandable-lift-top-coffee-table",
+    "title": "확장형 리프트업 수납 커피 테이블",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "확장형 리프트업 수납 커피 테이블 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "부분 대응 구간을 구분해 표시",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "partial",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "확장형 리프트업 수납 커피 테이블 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/expandable-lift-top-coffee-table/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 575
+              },
+              {
+                "src": "work/expandable-lift-top-coffee-table/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 921
+              },
+              {
+                "src": "work/expandable-lift-top-coffee-table/cmp-01-before-01-w790.webp",
+                "width": 790,
+                "height": 947
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "확장형 리프트업 수납 커피 테이블 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/expandable-lift-top-coffee-table/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 1174
+              },
+              {
+                "src": "work/expandable-lift-top-coffee-table/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1878
+              },
+              {
+                "src": "work/expandable-lift-top-coffee-table/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1907
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0106-01",
+    "order": 8,
+    "slug": "folding-display-walking-machine",
+    "title": "4단 접이식 디스플레이 워킹머신",
+    "category": "운동·헬스",
+    "featured": false,
+    "summary": "4단 접이식 디스플레이 워킹머신 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "4단 접이식 디스플레이 워킹머신 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/folding-display-walking-machine/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 886
+              },
+              {
+                "src": "work/folding-display-walking-machine/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 1417
+              },
+              {
+                "src": "work/folding-display-walking-machine/cmp-01-before-01-w780.webp",
+                "width": 780,
+                "height": 1439
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "4단 접이식 디스플레이 워킹머신 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/folding-display-walking-machine/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 898
+              },
+              {
+                "src": "work/folding-display-walking-machine/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1438
+              },
+              {
+                "src": "work/folding-display-walking-machine/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1460
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "4단 접이식 디스플레이 워킹머신 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/folding-display-walking-machine/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 839
+              },
+              {
+                "src": "work/folding-display-walking-machine/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 1342
+              },
+              {
+                "src": "work/folding-display-walking-machine/cmp-02-before-01-w780.webp",
+                "width": 780,
+                "height": 1363
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "4단 접이식 디스플레이 워킹머신 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/folding-display-walking-machine/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 833
+              },
+              {
+                "src": "work/folding-display-walking-machine/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1332
+              },
+              {
+                "src": "work/folding-display-walking-machine/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1353
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0106-02",
+    "order": 9,
+    "slug": "manual-multi-walking-pad",
+    "title": "무전원 다기능 멀티 워킹패드",
+    "category": "운동·헬스",
+    "featured": false,
+    "summary": "무전원 다기능 멀티 워킹패드 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "무전원 다기능 멀티 워킹패드 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/manual-multi-walking-pad/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 948
+              },
+              {
+                "src": "work/manual-multi-walking-pad/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 1517
+              },
+              {
+                "src": "work/manual-multi-walking-pad/cmp-01-before-01-w780.webp",
+                "width": 780,
+                "height": 1541
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "무전원 다기능 멀티 워킹패드 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/manual-multi-walking-pad/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 950
+              },
+              {
+                "src": "work/manual-multi-walking-pad/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1519
+              },
+              {
+                "src": "work/manual-multi-walking-pad/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1543
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "무전원 다기능 멀티 워킹패드 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/manual-multi-walking-pad/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 650
+              },
+              {
+                "src": "work/manual-multi-walking-pad/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 1041
+              },
+              {
+                "src": "work/manual-multi-walking-pad/cmp-02-before-01-w780.webp",
+                "width": 780,
+                "height": 1057
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "무전원 다기능 멀티 워킹패드 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/manual-multi-walking-pad/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 655
+              },
+              {
+                "src": "work/manual-multi-walking-pad/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1048
+              },
+              {
+                "src": "work/manual-multi-walking-pad/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1064
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0106-03",
+    "order": 10,
+    "slug": "smart-electric-treadmill",
+    "title": "스마트 가정용 전동 러닝머신",
+    "category": "운동·헬스",
+    "featured": false,
+    "summary": "스마트 가정용 전동 러닝머신 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "스마트 가정용 전동 러닝머신 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/smart-electric-treadmill/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 866
+              },
+              {
+                "src": "work/smart-electric-treadmill/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 1385
+              },
+              {
+                "src": "work/smart-electric-treadmill/cmp-01-before-01-w780.webp",
+                "width": 780,
+                "height": 1407
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "스마트 가정용 전동 러닝머신 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/smart-electric-treadmill/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 870
+              },
+              {
+                "src": "work/smart-electric-treadmill/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1392
+              },
+              {
+                "src": "work/smart-electric-treadmill/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1414
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "스마트 가정용 전동 러닝머신 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/smart-electric-treadmill/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 1108
+              },
+              {
+                "src": "work/smart-electric-treadmill/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 1772
+              },
+              {
+                "src": "work/smart-electric-treadmill/cmp-02-before-01-w780.webp",
+                "width": 780,
+                "height": 1800
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "스마트 가정용 전동 러닝머신 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/smart-electric-treadmill/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 1120
+              },
+              {
+                "src": "work/smart-electric-treadmill/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1792
+              },
+              {
+                "src": "work/smart-electric-treadmill/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1820
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0125",
+    "order": 11,
+    "slug": "no-drill-folding-door",
+    "title": "무타공 접착식 폴딩도어 3.0",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "무타공 접착식 폴딩도어 3.0 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "무타공 접착식 폴딩도어 3.0 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/no-drill-folding-door/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 911
+              },
+              {
+                "src": "work/no-drill-folding-door/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 1458
+              },
+              {
+                "src": "work/no-drill-folding-door/cmp-01-before-01-w790.webp",
+                "width": 790,
+                "height": 1500
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "무타공 접착식 폴딩도어 3.0 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/no-drill-folding-door/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 909
+              },
+              {
+                "src": "work/no-drill-folding-door/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1454
+              },
+              {
+                "src": "work/no-drill-folding-door/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1477
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0127",
+    "order": 12,
+    "slug": "dome-greenhouse",
+    "title": "라운드 돔형 조립식 비닐하우스",
+    "category": "아웃도어",
+    "featured": false,
+    "summary": "라운드 돔형 조립식 비닐하우스 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "라운드 돔형 조립식 비닐하우스 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/dome-greenhouse/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 801
+              },
+              {
+                "src": "work/dome-greenhouse/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 1282
+              },
+              {
+                "src": "work/dome-greenhouse/cmp-01-before-01-w780.webp",
+                "width": 780,
+                "height": 1302
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "라운드 돔형 조립식 비닐하우스 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/dome-greenhouse/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 797
+              },
+              {
+                "src": "work/dome-greenhouse/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1275
+              },
+              {
+                "src": "work/dome-greenhouse/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1295
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0207",
+    "order": 13,
+    "slug": "massage-office-recliner",
+    "title": "마사지·온열 전동 리클라이닝 중역의자",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "마사지·온열 전동 리클라이닝 중역의자 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "마사지·온열 전동 리클라이닝 중역의자 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/massage-office-recliner/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 797
+            },
+            {
+              "src": "work/massage-office-recliner/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1275
+            },
+            {
+              "src": "work/massage-office-recliner/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1295
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "마사지·온열 전동 리클라이닝 중역의자 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/massage-office-recliner/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 833
+            },
+            {
+              "src": "work/massage-office-recliner/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1332
+            },
+            {
+              "src": "work/massage-office-recliner/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1353
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "마사지·온열 전동 리클라이닝 중역의자 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/massage-office-recliner/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 1015
+            },
+            {
+              "src": "work/massage-office-recliner/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1624
+            },
+            {
+              "src": "work/massage-office-recliner/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1649
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0211",
+    "order": 14,
+    "slug": "home-climbing-machine",
+    "title": "가정용 마운틴 클라이밍 운동기구",
+    "category": "운동·헬스",
+    "featured": false,
+    "summary": "가정용 마운틴 클라이밍 운동기구 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "가정용 마운틴 클라이밍 운동기구 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/home-climbing-machine/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 1071
+              },
+              {
+                "src": "work/home-climbing-machine/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 1714
+              },
+              {
+                "src": "work/home-climbing-machine/cmp-01-before-01-w790.webp",
+                "width": 790,
+                "height": 1763
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "가정용 마운틴 클라이밍 운동기구 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/home-climbing-machine/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 1083
+              },
+              {
+                "src": "work/home-climbing-machine/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1733
+              },
+              {
+                "src": "work/home-climbing-machine/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1760
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "가정용 마운틴 클라이밍 운동기구 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/home-climbing-machine/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 940
+              },
+              {
+                "src": "work/home-climbing-machine/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 1504
+              },
+              {
+                "src": "work/home-climbing-machine/cmp-02-before-01-w790.webp",
+                "width": 790,
+                "height": 1547
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "가정용 마운틴 클라이밍 운동기구 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/home-climbing-machine/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 939
+              },
+              {
+                "src": "work/home-climbing-machine/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1503
+              },
+              {
+                "src": "work/home-climbing-machine/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1526
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "가정용 마운틴 클라이밍 운동기구 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/home-climbing-machine/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 823
+              },
+              {
+                "src": "work/home-climbing-machine/cmp-03-before-01-w768.webp",
+                "width": 768,
+                "height": 1317
+              },
+              {
+                "src": "work/home-climbing-machine/cmp-03-before-01-w790.webp",
+                "width": 790,
+                "height": 1355
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "가정용 마운틴 클라이밍 운동기구 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/home-climbing-machine/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 833
+              },
+              {
+                "src": "work/home-climbing-machine/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 1332
+              },
+              {
+                "src": "work/home-climbing-machine/cmp-03-after-01-w780.webp",
+                "width": 780,
+                "height": 1353
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0216-01",
+    "order": 15,
+    "slug": "massage-recliner-sofa",
+    "title": "마사지 기능 1인용 전동 리클라이너 소파",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "마사지 기능 1인용 전동 리클라이너 소파 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "여러 원본이 이어지는 합성 대응 관계를 표시",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "마사지 기능 1인용 전동 리클라이너 소파 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/massage-recliner-sofa/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 759
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 1214
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-01-before-01-w790.webp",
+                "width": 790,
+                "height": 1249
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "마사지 기능 1인용 전동 리클라이너 소파 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/massage-recliner-sofa/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 762
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1220
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1239
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "마사지 기능 1인용 전동 리클라이너 소파 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/massage-recliner-sofa/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 783
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 1253
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-02-before-01-w790.webp",
+                "width": 790,
+                "height": 1289
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "마사지 기능 1인용 전동 리클라이너 소파 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/massage-recliner-sofa/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 797
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1275
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1295
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "composite",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "마사지 기능 1인용 전동 리클라이너 소파 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/massage-recliner-sofa/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 519
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-03-before-01-w768.webp",
+                "width": 768,
+                "height": 830
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-03-before-01-w790.webp",
+                "width": 790,
+                "height": 854
+              }
+            ]
+          },
+          {
+            "assetId": "cmp-03-before-02",
+            "alt": "마사지 기능 1인용 전동 리클라이너 소파 중국어 원문 비교 3-2",
+            "sources": [
+              {
+                "src": "work/massage-recliner-sofa/cmp-03-before-02-w480.webp",
+                "width": 480,
+                "height": 205
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-03-before-02-w768.webp",
+                "width": 768,
+                "height": 329
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-03-before-02-w790.webp",
+                "width": 790,
+                "height": 338
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "마사지 기능 1인용 전동 리클라이너 소파 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/massage-recliner-sofa/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 722
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 1156
+              },
+              {
+                "src": "work/massage-recliner-sofa/cmp-03-after-01-w780.webp",
+                "width": 780,
+                "height": 1174
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0216-02",
+    "order": 16,
+    "slug": "phoenix-folding-ebike",
+    "title": "피닉스 20인치 접이식 리튬이온 전기자전거",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "피닉스 20인치 접이식 리튬이온 전기자전거 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "피닉스 20인치 접이식 리튬이온 전기자전거 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/phoenix-folding-ebike/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 680
+              },
+              {
+                "src": "work/phoenix-folding-ebike/cmp-01-before-01-w750.webp",
+                "width": 750,
+                "height": 1063
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "피닉스 20인치 접이식 리튬이온 전기자전거 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/phoenix-folding-ebike/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 684
+              },
+              {
+                "src": "work/phoenix-folding-ebike/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1095
+              },
+              {
+                "src": "work/phoenix-folding-ebike/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1112
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "피닉스 20인치 접이식 리튬이온 전기자전거 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/phoenix-folding-ebike/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 447
+              },
+              {
+                "src": "work/phoenix-folding-ebike/cmp-02-before-01-w750.webp",
+                "width": 750,
+                "height": 699
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "피닉스 20인치 접이식 리튬이온 전기자전거 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/phoenix-folding-ebike/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 444
+              },
+              {
+                "src": "work/phoenix-folding-ebike/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 711
+              },
+              {
+                "src": "work/phoenix-folding-ebike/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 722
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "피닉스 20인치 접이식 리튬이온 전기자전거 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/phoenix-folding-ebike/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 852
+              },
+              {
+                "src": "work/phoenix-folding-ebike/cmp-03-before-01-w750.webp",
+                "width": 750,
+                "height": 1331
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "피닉스 20인치 접이식 리튬이온 전기자전거 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/phoenix-folding-ebike/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 860
+              },
+              {
+                "src": "work/phoenix-folding-ebike/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 1376
+              },
+              {
+                "src": "work/phoenix-folding-ebike/cmp-03-after-01-w780.webp",
+                "width": 780,
+                "height": 1398
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0226-01",
+    "order": 17,
+    "slug": "26in-electric-mtb",
+    "title": "26인치 리튬이온 전기 산악자전거",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "26인치 리튬이온 전기 산악자전거 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "26인치 리튬이온 전기 산악자전거 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/26in-electric-mtb/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 640
+              },
+              {
+                "src": "work/26in-electric-mtb/cmp-01-before-01-w750.webp",
+                "width": 750,
+                "height": 1000
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "26인치 리튬이온 전기 산악자전거 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/26in-electric-mtb/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 640
+              },
+              {
+                "src": "work/26in-electric-mtb/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1024
+              },
+              {
+                "src": "work/26in-electric-mtb/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1040
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "26인치 리튬이온 전기 산악자전거 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/26in-electric-mtb/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 530
+              },
+              {
+                "src": "work/26in-electric-mtb/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 849
+              },
+              {
+                "src": "work/26in-electric-mtb/cmp-02-before-01-w790.webp",
+                "width": 790,
+                "height": 873
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "26인치 리튬이온 전기 산악자전거 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/26in-electric-mtb/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 535
+              },
+              {
+                "src": "work/26in-electric-mtb/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 857
+              },
+              {
+                "src": "work/26in-electric-mtb/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 870
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "26인치 리튬이온 전기 산악자전거 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/26in-electric-mtb/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 626
+              },
+              {
+                "src": "work/26in-electric-mtb/cmp-03-before-01-w768.webp",
+                "width": 768,
+                "height": 1001
+              },
+              {
+                "src": "work/26in-electric-mtb/cmp-03-before-01-w790.webp",
+                "width": 790,
+                "height": 1030
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "26인치 리튬이온 전기 산악자전거 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/26in-electric-mtb/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 634
+              },
+              {
+                "src": "work/26in-electric-mtb/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 1015
+              },
+              {
+                "src": "work/26in-electric-mtb/cmp-03-after-01-w780.webp",
+                "width": 780,
+                "height": 1031
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0226-02",
+    "order": 18,
+    "slug": "20in-fat-tire-folding-ebike",
+    "title": "20인치 광폭타이어 접이식 전기자전거",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "20인치 광폭타이어 접이식 전기자전거 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "20인치 광폭타이어 접이식 전기자전거 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 589
+              },
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 943
+              },
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-01-before-01-w790.webp",
+                "width": 790,
+                "height": 970
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "20인치 광폭타이어 접이식 전기자전거 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 596
+              },
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 953
+              },
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 968
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "20인치 광폭타이어 접이식 전기자전거 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 625
+              },
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 1000
+              },
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-02-before-01-w790.webp",
+                "width": 790,
+                "height": 1029
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "20인치 광폭타이어 접이식 전기자전거 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 634
+              },
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1015
+              },
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1031
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "20인치 광폭타이어 접이식 전기자전거 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 521
+              },
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-03-before-01-w768.webp",
+                "width": 768,
+                "height": 834
+              },
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-03-before-01-w790.webp",
+                "width": 790,
+                "height": 858
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "20인치 광폭타이어 접이식 전기자전거 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 519
+              },
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 830
+              },
+              {
+                "src": "work/20in-fat-tire-folding-ebike/cmp-03-after-01-w780.webp",
+                "width": 780,
+                "height": 843
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0226-03",
+    "order": 19,
+    "slug": "electric-assist-mtb",
+    "title": "3모드 전동 어시스트 산악자전거",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "3모드 전동 어시스트 산악자전거 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "여러 원본이 이어지는 합성 대응 관계를 표시",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "composite",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "3모드 전동 어시스트 산악자전거 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/electric-assist-mtb/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 750
+              },
+              {
+                "src": "work/electric-assist-mtb/cmp-01-before-01-w750.webp",
+                "width": 750,
+                "height": 1172
+              }
+            ]
+          },
+          {
+            "assetId": "cmp-01-before-02",
+            "alt": "3모드 전동 어시스트 산악자전거 중국어 원문 비교 1-2",
+            "sources": [
+              {
+                "src": "work/electric-assist-mtb/cmp-01-before-02-w480.webp",
+                "width": 480,
+                "height": 519
+              },
+              {
+                "src": "work/electric-assist-mtb/cmp-01-before-02-w768.webp",
+                "width": 768,
+                "height": 830
+              },
+              {
+                "src": "work/electric-assist-mtb/cmp-01-before-02-w1080.webp",
+                "width": 1080,
+                "height": 1168
+              },
+              {
+                "src": "work/electric-assist-mtb/cmp-01-before-02-w3000.webp",
+                "width": 3000,
+                "height": 3244
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "3모드 전동 어시스트 산악자전거 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/electric-assist-mtb/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 909
+              },
+              {
+                "src": "work/electric-assist-mtb/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1454
+              },
+              {
+                "src": "work/electric-assist-mtb/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1477
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "3모드 전동 어시스트 산악자전거 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/electric-assist-mtb/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 626
+              },
+              {
+                "src": "work/electric-assist-mtb/cmp-02-before-01-w750.webp",
+                "width": 750,
+                "height": 978
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "3모드 전동 어시스트 산악자전거 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/electric-assist-mtb/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 1015
+              },
+              {
+                "src": "work/electric-assist-mtb/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1624
+              },
+              {
+                "src": "work/electric-assist-mtb/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1649
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0226-04",
+    "order": 20,
+    "slug": "commercial-ice-maker",
+    "title": "상업용 일체형 제빙기",
+    "category": "주방·가전",
+    "featured": false,
+    "summary": "상업용 일체형 제빙기 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "여러 원본이 이어지는 합성 대응 관계를 표시",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "상업용 일체형 제빙기 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/commercial-ice-maker/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 918
+              },
+              {
+                "src": "work/commercial-ice-maker/cmp-01-before-01-w750.webp",
+                "width": 750,
+                "height": 1435
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "상업용 일체형 제빙기 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/commercial-ice-maker/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 929
+              },
+              {
+                "src": "work/commercial-ice-maker/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1486
+              },
+              {
+                "src": "work/commercial-ice-maker/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1509
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "상업용 일체형 제빙기 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/commercial-ice-maker/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 795
+              },
+              {
+                "src": "work/commercial-ice-maker/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 1273
+              },
+              {
+                "src": "work/commercial-ice-maker/cmp-02-before-01-w790.webp",
+                "width": 790,
+                "height": 1309
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "상업용 일체형 제빙기 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/commercial-ice-maker/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 797
+              },
+              {
+                "src": "work/commercial-ice-maker/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1275
+              },
+              {
+                "src": "work/commercial-ice-maker/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1295
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "composite",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "상업용 일체형 제빙기 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/commercial-ice-maker/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 413
+              },
+              {
+                "src": "work/commercial-ice-maker/cmp-03-before-01-w768.webp",
+                "width": 768,
+                "height": 660
+              },
+              {
+                "src": "work/commercial-ice-maker/cmp-03-before-01-w790.webp",
+                "width": 790,
+                "height": 679
+              }
+            ]
+          },
+          {
+            "assetId": "cmp-03-before-02",
+            "alt": "상업용 일체형 제빙기 중국어 원문 비교 3-2",
+            "sources": [
+              {
+                "src": "work/commercial-ice-maker/cmp-03-before-02-w480.webp",
+                "width": 480,
+                "height": 566
+              },
+              {
+                "src": "work/commercial-ice-maker/cmp-03-before-02-w768.webp",
+                "width": 768,
+                "height": 906
+              },
+              {
+                "src": "work/commercial-ice-maker/cmp-03-before-02-w790.webp",
+                "width": 790,
+                "height": 932
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "상업용 일체형 제빙기 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/commercial-ice-maker/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 982
+              },
+              {
+                "src": "work/commercial-ice-maker/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 1570
+              },
+              {
+                "src": "work/commercial-ice-maker/cmp-03-after-01-w780.webp",
+                "width": 780,
+                "height": 1595
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0303",
+    "order": 21,
+    "slug": "outdoor-mesh-tent",
+    "title": "야외 대형 메시 천막",
+    "category": "아웃도어",
+    "featured": false,
+    "summary": "야외 대형 메시 천막 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "야외 대형 메시 천막 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/outdoor-mesh-tent/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 718
+              },
+              {
+                "src": "work/outdoor-mesh-tent/cmp-01-before-01-w618.webp",
+                "width": 618,
+                "height": 924
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "야외 대형 메시 천막 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/outdoor-mesh-tent/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 716
+              },
+              {
+                "src": "work/outdoor-mesh-tent/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1145
+              },
+              {
+                "src": "work/outdoor-mesh-tent/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1163
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "야외 대형 메시 천막 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/outdoor-mesh-tent/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 960
+              },
+              {
+                "src": "work/outdoor-mesh-tent/cmp-02-before-01-w618.webp",
+                "width": 618,
+                "height": 1236
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "야외 대형 메시 천막 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/outdoor-mesh-tent/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 1025
+              },
+              {
+                "src": "work/outdoor-mesh-tent/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1640
+              },
+              {
+                "src": "work/outdoor-mesh-tent/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1666
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "야외 대형 메시 천막 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/outdoor-mesh-tent/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 635
+              },
+              {
+                "src": "work/outdoor-mesh-tent/cmp-03-before-01-w618.webp",
+                "width": 618,
+                "height": 817
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "야외 대형 메시 천막 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/outdoor-mesh-tent/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 634
+              },
+              {
+                "src": "work/outdoor-mesh-tent/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 1015
+              },
+              {
+                "src": "work/outdoor-mesh-tent/cmp-03-after-01-w780.webp",
+                "width": 780,
+                "height": 1031
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0309-01",
+    "order": 22,
+    "slug": "cream-ceramic-dining-table",
+    "title": "크림 화이트 세라믹 식탁",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "크림 화이트 세라믹 식탁 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "크림 화이트 세라믹 식탁 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 791
+              },
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-01-before-01-w750.webp",
+                "width": 750,
+                "height": 1236
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "크림 화이트 세라믹 식탁 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 788
+              },
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1260
+              },
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-01-after-01-w788.webp",
+                "width": 788,
+                "height": 1293
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "크림 화이트 세라믹 식탁 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 813
+              },
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-02-before-01-w750.webp",
+                "width": 750,
+                "height": 1271
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "크림 화이트 세라믹 식탁 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 810
+              },
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1296
+              },
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-02-after-01-w788.webp",
+                "width": 788,
+                "height": 1330
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "크림 화이트 세라믹 식탁 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 862
+              },
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-03-before-01-w750.webp",
+                "width": 750,
+                "height": 1347
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "크림 화이트 세라믹 식탁 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 858
+              },
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 1373
+              },
+              {
+                "src": "work/cream-ceramic-dining-table/cmp-03-after-01-w788.webp",
+                "width": 788,
+                "height": 1409
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0309-02",
+    "order": 23,
+    "slug": "elephant-leg-ceramic-table",
+    "title": "코끼리다리 세라믹 식탁",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "코끼리다리 세라믹 식탁 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "코끼리다리 세라믹 식탁 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 645
+              },
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 1031
+              },
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-01-before-01-w790.webp",
+                "width": 790,
+                "height": 1061
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "코끼리다리 세라믹 식탁 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 645
+              },
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1032
+              },
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1048
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "코끼리다리 세라믹 식탁 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 718
+              },
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 1149
+              },
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-02-before-01-w790.webp",
+                "width": 790,
+                "height": 1182
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "코끼리다리 세라믹 식탁 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 718
+              },
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1149
+              },
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1167
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "코끼리다리 세라믹 식탁 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 849
+              },
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-03-before-01-w768.webp",
+                "width": 768,
+                "height": 1358
+              },
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-03-before-01-w790.webp",
+                "width": 790,
+                "height": 1397
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "코끼리다리 세라믹 식탁 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 849
+              },
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 1358
+              },
+              {
+                "src": "work/elephant-leg-ceramic-table/cmp-03-after-01-w780.webp",
+                "width": 780,
+                "height": 1379
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0319",
+    "order": 24,
+    "slug": "vehicle-canopy-tent",
+    "title": "차량용 차고 캐노피 천막",
+    "category": "아웃도어",
+    "featured": false,
+    "summary": "차량용 차고 캐노피 천막 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "차량용 차고 캐노피 천막 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/vehicle-canopy-tent/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 640
+              },
+              {
+                "src": "work/vehicle-canopy-tent/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 1024
+              },
+              {
+                "src": "work/vehicle-canopy-tent/cmp-01-before-01-w790.webp",
+                "width": 790,
+                "height": 1053
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "차량용 차고 캐노피 천막 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/vehicle-canopy-tent/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 640
+              },
+              {
+                "src": "work/vehicle-canopy-tent/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1024
+              },
+              {
+                "src": "work/vehicle-canopy-tent/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1040
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0324-01",
+    "order": 25,
+    "slug": "solid-wood-slab-table",
+    "title": "천연 통원목 슬랩 테이블",
+    "category": "가구·인테리어",
+    "featured": true,
+    "summary": "천연 통원목 슬랩 테이블 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "천연 통원목 슬랩 테이블 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/solid-wood-slab-table/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 611
+              },
+              {
+                "src": "work/solid-wood-slab-table/cmp-01-before-01-w750.webp",
+                "width": 750,
+                "height": 955
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "천연 통원목 슬랩 테이블 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/solid-wood-slab-table/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 611
+              },
+              {
+                "src": "work/solid-wood-slab-table/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 978
+              },
+              {
+                "src": "work/solid-wood-slab-table/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 993
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "천연 통원목 슬랩 테이블 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/solid-wood-slab-table/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 743
+              },
+              {
+                "src": "work/solid-wood-slab-table/cmp-02-before-01-w750.webp",
+                "width": 750,
+                "height": 1161
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "천연 통원목 슬랩 테이블 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/solid-wood-slab-table/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 743
+              },
+              {
+                "src": "work/solid-wood-slab-table/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1189
+              },
+              {
+                "src": "work/solid-wood-slab-table/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1208
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "천연 통원목 슬랩 테이블 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/solid-wood-slab-table/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 846
+              },
+              {
+                "src": "work/solid-wood-slab-table/cmp-03-before-01-w750.webp",
+                "width": 750,
+                "height": 1322
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "천연 통원목 슬랩 테이블 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/solid-wood-slab-table/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 846
+              },
+              {
+                "src": "work/solid-wood-slab-table/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 1354
+              },
+              {
+                "src": "work/solid-wood-slab-table/cmp-03-after-01-w780.webp",
+                "width": 780,
+                "height": 1375
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0324-02",
+    "order": 26,
+    "slug": "electric-sofa-bed",
+    "title": "스마트 전동 소파베드",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "스마트 전동 소파베드 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "스마트 전동 소파베드 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/electric-sofa-bed/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 753
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 1205
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-01-before-01-w1080.webp",
+                "width": 1080,
+                "height": 1695
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-01-before-01-w3000.webp",
+                "width": 3000,
+                "height": 4708
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "스마트 전동 소파베드 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/electric-sofa-bed/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 753
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1205
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1224
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "스마트 전동 소파베드 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/electric-sofa-bed/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 640
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 1024
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-02-before-01-w900.webp",
+                "width": 900,
+                "height": 1200
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "스마트 전동 소파베드 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/electric-sofa-bed/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 640
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1024
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1040
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "스마트 전동 소파베드 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/electric-sofa-bed/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 752
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-03-before-01-w768.webp",
+                "width": 768,
+                "height": 1203
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-03-before-01-w1080.webp",
+                "width": 1080,
+                "height": 1692
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-03-before-01-w3000.webp",
+                "width": 3000,
+                "height": 4700
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "스마트 전동 소파베드 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/electric-sofa-bed/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 753
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 1204
+              },
+              {
+                "src": "work/electric-sofa-bed/cmp-03-after-01-w780.webp",
+                "width": 780,
+                "height": 1223
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0331-01",
+    "order": 27,
+    "slug": "industrial-wet-dry-vacuum",
+    "title": "산업용 건습식 청소기",
+    "category": "산업·공구",
+    "featured": false,
+    "summary": "산업용 건습식 청소기 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "산업용 건습식 청소기 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/industrial-wet-dry-vacuum/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 960
+              },
+              {
+                "src": "work/industrial-wet-dry-vacuum/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 1536
+              },
+              {
+                "src": "work/industrial-wet-dry-vacuum/cmp-01-before-01-w1080.webp",
+                "width": 1080,
+                "height": 2160
+              },
+              {
+                "src": "work/industrial-wet-dry-vacuum/cmp-01-before-01-w1500.webp",
+                "width": 1500,
+                "height": 3000
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "산업용 건습식 청소기 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/industrial-wet-dry-vacuum/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 960
+              },
+              {
+                "src": "work/industrial-wet-dry-vacuum/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 1536
+              },
+              {
+                "src": "work/industrial-wet-dry-vacuum/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 1560
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0331-02",
+    "order": 28,
+    "slug": "manual-mobile-lift-table",
+    "title": "수동 이동식 리프트 테이블",
+    "category": "산업·공구",
+    "featured": false,
+    "summary": "수동 이동식 리프트 테이블 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "수동 이동식 리프트 테이블 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/manual-mobile-lift-table/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 567
+              },
+              {
+                "src": "work/manual-mobile-lift-table/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 908
+              },
+              {
+                "src": "work/manual-mobile-lift-table/cmp-01-before-01-w774.webp",
+                "width": 774,
+                "height": 915
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "수동 이동식 리프트 테이블 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/manual-mobile-lift-table/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 567
+              },
+              {
+                "src": "work/manual-mobile-lift-table/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 908
+              },
+              {
+                "src": "work/manual-mobile-lift-table/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 922
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "수동 이동식 리프트 테이블 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/manual-mobile-lift-table/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 768
+              },
+              {
+                "src": "work/manual-mobile-lift-table/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 1229
+              },
+              {
+                "src": "work/manual-mobile-lift-table/cmp-02-before-01-w790.webp",
+                "width": 790,
+                "height": 1264
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "수동 이동식 리프트 테이블 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/manual-mobile-lift-table/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 768
+              },
+              {
+                "src": "work/manual-mobile-lift-table/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1229
+              },
+              {
+                "src": "work/manual-mobile-lift-table/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1248
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "수동 이동식 리프트 테이블 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/manual-mobile-lift-table/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 604
+              },
+              {
+                "src": "work/manual-mobile-lift-table/cmp-03-before-01-w750.webp",
+                "width": 750,
+                "height": 943
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "수동 이동식 리프트 테이블 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/manual-mobile-lift-table/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 604
+              },
+              {
+                "src": "work/manual-mobile-lift-table/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 966
+              },
+              {
+                "src": "work/manual-mobile-lift-table/cmp-03-after-01-w780.webp",
+                "width": 780,
+                "height": 981
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0420",
+    "order": 29,
+    "slug": "multi-seat-electric-tricycle",
+    "title": "다인승 전동 삼륜 스쿠터",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "다인승 전동 삼륜 스쿠터 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "중국어 원문과 한국어 완성본 비교",
+      "모바일에서 확인하기 쉬운 대표 구간 구성"
+    ],
+    "mode": "before-after",
+    "comparisonGroups": [
+      {
+        "groupId": "cmp-01",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-01-before-01",
+            "alt": "다인승 전동 삼륜 스쿠터 중국어 원문 비교 1",
+            "sources": [
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-01-before-01-w480.webp",
+                "width": 480,
+                "height": 598
+              },
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-01-before-01-w768.webp",
+                "width": 768,
+                "height": 958
+              },
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-01-before-01-w790.webp",
+                "width": 790,
+                "height": 985
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-01-after-01",
+            "alt": "다인승 전동 삼륜 스쿠터 한국어 완성본 비교 1",
+            "sources": [
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-01-after-01-w480.webp",
+                "width": 480,
+                "height": 598
+              },
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-01-after-01-w768.webp",
+                "width": 768,
+                "height": 957
+              },
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-01-after-01-w780.webp",
+                "width": 780,
+                "height": 972
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-02",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-02-before-01",
+            "alt": "다인승 전동 삼륜 스쿠터 중국어 원문 비교 2",
+            "sources": [
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-02-before-01-w480.webp",
+                "width": 480,
+                "height": 909
+              },
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-02-before-01-w768.webp",
+                "width": 768,
+                "height": 1454
+              },
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-02-before-01-w790.webp",
+                "width": 790,
+                "height": 1496
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-02-after-01",
+            "alt": "다인승 전동 삼륜 스쿠터 한국어 완성본 비교 2",
+            "sources": [
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-02-after-01-w480.webp",
+                "width": 480,
+                "height": 909
+              },
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-02-after-01-w768.webp",
+                "width": 768,
+                "height": 1454
+              },
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-02-after-01-w780.webp",
+                "width": 780,
+                "height": 1477
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "cmp-03",
+        "relationship": "direct",
+        "before": [
+          {
+            "assetId": "cmp-03-before-01",
+            "alt": "다인승 전동 삼륜 스쿠터 중국어 원문 비교 3",
+            "sources": [
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-03-before-01-w480.webp",
+                "width": 480,
+                "height": 857
+              },
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-03-before-01-w768.webp",
+                "width": 768,
+                "height": 1371
+              },
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-03-before-01-w790.webp",
+                "width": 790,
+                "height": 1410
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "assetId": "cmp-03-after-01",
+            "alt": "다인승 전동 삼륜 스쿠터 한국어 완성본 비교 3",
+            "sources": [
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-03-after-01-w480.webp",
+                "width": 480,
+                "height": 857
+              },
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-03-after-01-w768.webp",
+                "width": 768,
+                "height": 1372
+              },
+              {
+                "src": "work/multi-seat-electric-tricycle/cmp-03-after-01-w780.webp",
+                "width": 780,
+                "height": 1393
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0507-01",
+    "order": 30,
+    "slug": "offroad-electric-bike",
+    "title": "오프로드 전기자전거",
+    "category": "모빌리티",
+    "featured": true,
+    "summary": "오프로드 전기자전거 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "오프로드 전기자전거 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/offroad-electric-bike/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 600
+            },
+            {
+              "src": "work/offroad-electric-bike/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 960
+            },
+            {
+              "src": "work/offroad-electric-bike/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 975
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "오프로드 전기자전거 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/offroad-electric-bike/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 767
+            },
+            {
+              "src": "work/offroad-electric-bike/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1228
+            },
+            {
+              "src": "work/offroad-electric-bike/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1247
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "오프로드 전기자전거 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/offroad-electric-bike/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 767
+            },
+            {
+              "src": "work/offroad-electric-bike/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1228
+            },
+            {
+              "src": "work/offroad-electric-bike/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1247
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0507-02",
+    "order": 31,
+    "slug": "city-lithium-electric-bike",
+    "title": "도심형 리튬 전기자전거",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "도심형 리튬 전기자전거 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "도심형 리튬 전기자전거 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/city-lithium-electric-bike/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 678
+            },
+            {
+              "src": "work/city-lithium-electric-bike/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1085
+            },
+            {
+              "src": "work/city-lithium-electric-bike/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1102
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "도심형 리튬 전기자전거 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/city-lithium-electric-bike/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 720
+            },
+            {
+              "src": "work/city-lithium-electric-bike/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1152
+            },
+            {
+              "src": "work/city-lithium-electric-bike/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1170
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "도심형 리튬 전기자전거 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/city-lithium-electric-bike/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 668
+            },
+            {
+              "src": "work/city-lithium-electric-bike/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1069
+            },
+            {
+              "src": "work/city-lithium-electric-bike/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1086
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0513-01",
+    "order": 32,
+    "slug": "patio-parasol-dining-set",
+    "title": "파라솔 야외 테이블 세트",
+    "category": "아웃도어",
+    "featured": false,
+    "summary": "파라솔 야외 테이블 세트 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "파라솔 야외 테이블 세트 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/patio-parasol-dining-set/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 631
+            },
+            {
+              "src": "work/patio-parasol-dining-set/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1010
+            },
+            {
+              "src": "work/patio-parasol-dining-set/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1026
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "파라솔 야외 테이블 세트 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/patio-parasol-dining-set/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 600
+            },
+            {
+              "src": "work/patio-parasol-dining-set/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 960
+            },
+            {
+              "src": "work/patio-parasol-dining-set/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 975
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "파라솔 야외 테이블 세트 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/patio-parasol-dining-set/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 960
+            },
+            {
+              "src": "work/patio-parasol-dining-set/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1536
+            },
+            {
+              "src": "work/patio-parasol-dining-set/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1560
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0513-02",
+    "order": 33,
+    "slug": "industrial-outdoor-table-set",
+    "title": "인더스트리얼 아웃도어 테이블 세트",
+    "category": "아웃도어",
+    "featured": false,
+    "summary": "인더스트리얼 아웃도어 테이블 세트 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "인더스트리얼 아웃도어 테이블 세트 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/industrial-outdoor-table-set/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 720
+            },
+            {
+              "src": "work/industrial-outdoor-table-set/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1152
+            },
+            {
+              "src": "work/industrial-outdoor-table-set/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1170
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "인더스트리얼 아웃도어 테이블 세트 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/industrial-outdoor-table-set/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 480
+            },
+            {
+              "src": "work/industrial-outdoor-table-set/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 768
+            },
+            {
+              "src": "work/industrial-outdoor-table-set/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 780
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "인더스트리얼 아웃도어 테이블 세트 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/industrial-outdoor-table-set/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 495
+            },
+            {
+              "src": "work/industrial-outdoor-table-set/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 793
+            },
+            {
+              "src": "work/industrial-outdoor-table-set/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 805
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0621-01",
+    "order": 34,
+    "slug": "manual-hydraulic-stacker",
+    "title": "수동 유압 스태커",
+    "category": "산업·공구",
+    "featured": false,
+    "summary": "수동 유압 스태커 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "수동 유압 스태커 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/manual-hydraulic-stacker/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 569
+            },
+            {
+              "src": "work/manual-hydraulic-stacker/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 911
+            },
+            {
+              "src": "work/manual-hydraulic-stacker/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 925
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "수동 유압 스태커 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/manual-hydraulic-stacker/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 870
+            },
+            {
+              "src": "work/manual-hydraulic-stacker/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1392
+            },
+            {
+              "src": "work/manual-hydraulic-stacker/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1414
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "수동 유압 스태커 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/manual-hydraulic-stacker/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 1462
+            },
+            {
+              "src": "work/manual-hydraulic-stacker/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 2339
+            },
+            {
+              "src": "work/manual-hydraulic-stacker/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 2376
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0621-02",
+    "order": 35,
+    "slug": "heavy-duty-drum-clamp",
+    "title": "포크리프트용 헤비듀티 드럼통 클램프",
+    "category": "산업·공구",
+    "featured": false,
+    "summary": "포크리프트용 헤비듀티 드럼통 클램프 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "포크리프트용 헤비듀티 드럼통 클램프 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/heavy-duty-drum-clamp/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 842
+            },
+            {
+              "src": "work/heavy-duty-drum-clamp/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1348
+            },
+            {
+              "src": "work/heavy-duty-drum-clamp/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1369
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "포크리프트용 헤비듀티 드럼통 클램프 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/heavy-duty-drum-clamp/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 656
+            },
+            {
+              "src": "work/heavy-duty-drum-clamp/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1050
+            },
+            {
+              "src": "work/heavy-duty-drum-clamp/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1066
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "포크리프트용 헤비듀티 드럼통 클램프 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/heavy-duty-drum-clamp/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 853
+            },
+            {
+              "src": "work/heavy-duty-drum-clamp/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1365
+            },
+            {
+              "src": "work/heavy-duty-drum-clamp/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1386
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0621-03",
+    "order": 36,
+    "slug": "swan-garden-canopy",
+    "title": "스완 캐노피 야외 정원 차양막",
+    "category": "아웃도어",
+    "featured": false,
+    "summary": "스완 캐노피 야외 정원 차양막 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "스완 캐노피 야외 정원 차양막 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/swan-garden-canopy/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 716
+            },
+            {
+              "src": "work/swan-garden-canopy/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1145
+            },
+            {
+              "src": "work/swan-garden-canopy/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1163
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "스완 캐노피 야외 정원 차양막 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/swan-garden-canopy/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 662
+            },
+            {
+              "src": "work/swan-garden-canopy/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1058
+            },
+            {
+              "src": "work/swan-garden-canopy/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1075
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "스완 캐노피 야외 정원 차양막 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/swan-garden-canopy/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 691
+            },
+            {
+              "src": "work/swan-garden-canopy/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1106
+            },
+            {
+              "src": "work/swan-garden-canopy/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1123
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0621-04",
+    "order": 37,
+    "slug": "solar-aluminum-pergola",
+    "title": "태양광 알루미늄 합금 차양 퍼골라",
+    "category": "아웃도어",
+    "featured": true,
+    "summary": "태양광 알루미늄 합금 차양 퍼골라 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "태양광 알루미늄 합금 차양 퍼골라 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/solar-aluminum-pergola/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 690
+            },
+            {
+              "src": "work/solar-aluminum-pergola/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1105
+            },
+            {
+              "src": "work/solar-aluminum-pergola/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1122
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "태양광 알루미늄 합금 차양 퍼골라 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/solar-aluminum-pergola/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 600
+            },
+            {
+              "src": "work/solar-aluminum-pergola/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 960
+            },
+            {
+              "src": "work/solar-aluminum-pergola/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 975
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "태양광 알루미늄 합금 차양 퍼골라 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/solar-aluminum-pergola/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 750
+            },
+            {
+              "src": "work/solar-aluminum-pergola/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1200
+            },
+            {
+              "src": "work/solar-aluminum-pergola/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1219
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0713",
+    "order": 38,
+    "slug": "electric-beauty-bed",
+    "title": "다기능 전동 미용 베드",
+    "category": "뷰티·리빙",
+    "featured": true,
+    "summary": "다기능 전동 미용 베드 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "다기능 전동 미용 베드 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/electric-beauty-bed/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 698
+            },
+            {
+              "src": "work/electric-beauty-bed/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1117
+            },
+            {
+              "src": "work/electric-beauty-bed/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1134
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "다기능 전동 미용 베드 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/electric-beauty-bed/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 772
+            },
+            {
+              "src": "work/electric-beauty-bed/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1236
+            },
+            {
+              "src": "work/electric-beauty-bed/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1255
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "다기능 전동 미용 베드 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/electric-beauty-bed/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 803
+            },
+            {
+              "src": "work/electric-beauty-bed/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1285
+            },
+            {
+              "src": "work/electric-beauty-bed/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1305
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

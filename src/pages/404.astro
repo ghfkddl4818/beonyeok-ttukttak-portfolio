@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {withBase} from '../lib/paths';
+---
+
+<BaseLayout
+  title="페이지를 찾을 수 없습니다 | 번역뚝딱"
+  description="요청한 페이지를 찾을 수 없습니다. 번역뚝딱 홈이나 작업 사례로 이동해 주세요."
+  canonicalPath="/404.html"
+  noindex
+>
+  <section class="not-found shell section-space">
+    <p class="eyebrow">404</p>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>주소를 다시 확인하거나 아래 링크에서 작업 사례를 살펴보세요.</p>
+    <div class="hero-actions">
+      <a href={withBase('/')}>홈으로</a>
+      <a href={withBase('/work/')}>작업 사례 보기</a>
+    </div>
+  </section>
+</BaseLayout>

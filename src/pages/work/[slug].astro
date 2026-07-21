@@ -1,0 +1,78 @@
+---
+import InstagramCta from '../../components/InstagramCta.astro';
+import ResponsiveWorkImage from '../../components/ResponsiveWorkImage.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {withBase} from '../../lib/paths';
+import works from '../../data/public-works.json';
+
+export function getStaticPaths() {
+  return works.map((work) => ({params: {slug: work.slug}, props: {work}}));
+}
+
+const {work} = Astro.props;
+const modeLabel = work.mode === 'before-after' ? 'BEFORE / AFTER' : '한글 완성본';
+const relationshipLabel: Record<string, string> = {direct: '직접 대응', partial: '부분 대응', composite: '합성 대응'};
+const comparisonGroups = work.comparisonGroups ?? [];
+const completionGroups = work.completionGroups ?? [];
+---
+
+<BaseLayout
+  title={`${work.title} | 번역뚝딱`}
+  description={work.summary}
+  canonicalPath={`/work/${work.slug}/`}
+>
+  <article class="work-detail shell section-space">
+    <header class="detail-header">
+      <a class="back-link" href={withBase('/work/')}>← 작업 사례로 돌아가기</a>
+      <div class="card-labels">
+        <span class="eyebrow">{work.category}</span>
+        <span class="mode-badge">{modeLabel}</span>
+      </div>
+      <h1>{work.title}</h1>
+      <p>{work.summary}</p>
+    </header>
+
+    <section class="improvements" aria-labelledby="improvements-title">
+      <h2 id="improvements-title">작업에서 확인할 점</h2>
+      <ul>{work.improvements.map((improvement) => <li>{improvement}</li>)}</ul>
+    </section>
+
+    {work.mode === 'before-after' ? (
+      <div class="comparison-list">
+        {comparisonGroups.map((group, index) => (
+          <section class="comparison-group" data-group-id={group.groupId} aria-labelledby={`${group.groupId}-title`}>
+            <div class="group-heading">
+              <h2 id={`${group.groupId}-title`}>비교 구간 {index + 1}</h2>
+              <span>{relationshipLabel[group.relationship]}</span>
+            </div>
+            <div class="comparison-columns">
+              <div class="image-block before-block">
+                <h3>BEFORE</h3>
+                {group.before.map((image) => <ResponsiveWorkImage image={image} eager={index === 0} />)}
+              </div>
+              <div class="image-block after-block">
+                <h3>AFTER</h3>
+                {group.after.map((image) => <ResponsiveWorkImage image={image} eager={index === 0} />)}
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+    ) : (
+      <div class="comparison-list">
+        {completionGroups.map((group, index) => (
+          <section class="comparison-group completion-group" data-group-id={group.groupId} aria-labelledby={`${group.groupId}-title`}>
+            <div class="group-heading">
+              <h2 id={`${group.groupId}-title`}>한글 완성본 {index + 1}</h2>
+            </div>
+            <div class="image-block after-block">
+              <ResponsiveWorkImage image={group.after} eager={index === 0} />
+            </div>
+          </section>
+        ))}
+      </div>
+    )}
+  </article>
+
+  <div class="shell section-space"><InstagramCta /></div>
+</BaseLayout>

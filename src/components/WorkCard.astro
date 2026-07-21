@@ -1,0 +1,28 @@
+---
+import {withBase} from '../lib/paths';
+import ResponsiveWorkImage from './ResponsiveWorkImage.astro';
+
+const {work, eager = false} = Astro.props;
+const preview = work.mode === 'before-after'
+  ? work.comparisonGroups[0].after[0]
+  : work.completionGroups[0].after;
+const modeLabel = work.mode === 'before-after' ? 'BEFORE / AFTER' : '한글 완성본';
+---
+
+<article
+  class="work-card"
+  data-work-id={work.id}
+  data-mode={work.mode}
+  data-category={work.category}
+>
+  <ResponsiveWorkImage image={preview} eager={eager} />
+  <div class="work-card-body">
+    <div class="card-labels">
+      <span class="eyebrow">{work.category}</span>
+      <span class="mode-badge">{modeLabel}</span>
+    </div>
+    <h3><a href={withBase(`/work/${work.slug}/`)}>{work.title}</a></h3>
+    <p>{work.summary}</p>
+    <a class="text-link" href={withBase(`/work/${work.slug}/`)}>사례 자세히 보기</a>
+  </div>
+</article>

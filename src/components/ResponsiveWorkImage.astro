@@ -1,0 +1,40 @@
+---
+import {withBase} from '../lib/paths';
+
+interface Source {
+  src: string;
+  width: number;
+  height: number;
+}
+
+interface Props {
+  image: {
+    assetId: string;
+    alt: string;
+    sources: Source[];
+  };
+  eager?: boolean;
+}
+
+const {image, eager = false} = Astro.props;
+const sources = [...image.sources].sort((a, b) => a.width - b.width);
+const largest = sources.at(-1);
+if (!largest) throw new Error(`Responsive image ${image.assetId} has no sources`);
+const src = withBase(`/${largest.src}`);
+const srcset = sources.map((source) => `${withBase(`/${source.src}`)} ${source.width}w`).join(', ');
+---
+
+<a class="image-link" href={src} target="_blank" rel="noopener noreferrer" aria-label="이미지 크게 보기">
+  <img
+    class="work-image"
+    src={src}
+    srcset={srcset}
+    sizes="(max-width: 760px) 100vw, 720px"
+    width={largest.width}
+    height={largest.height}
+    alt={image.alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    style={`--native-width: ${largest.width}px`}
+  />
+</a>

@@ -1,0 +1,82 @@
+---
+import InstagramCta from '../../components/InstagramCta.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import works from '../../data/public-works.json';
+
+const sortedWorks = [...works].sort((a, b) => b.order - a.order);
+const categories = ['산업·공구', '가구·인테리어', '주방·가전', '운동·헬스', '아웃도어', '모빌리티', '뷰티·리빙'];
+---
+
+<BaseLayout
+  title="작업 사례 | 번역뚝딱"
+  description="중국 상세페이지의 BEFORE / AFTER와 한글 완성본 작업 사례 38개를 제품군별로 살펴보세요."
+  canonicalPath="/work/"
+>
+  <section class="page-intro shell section-space">
+    <p class="eyebrow">PORTFOLIO</p>
+    <h1>작업 사례</h1>
+    <p>원본과 번역본을 함께 확인할 수 있는 사례와 한글 완성본 사례를 모았습니다.</p>
+  </section>
+
+  <section class="shell work-browser" aria-labelledby="work-filter-title">
+    <h2 id="work-filter-title" class="visually-hidden">작업 사례 필터</h2>
+    <div class="filters" role="group" aria-label="작업 사례 필터">
+      <button type="button" data-filter data-filter-type="all" data-filter-value="all" aria-pressed="true">전체</button>
+      <button type="button" data-filter data-filter-type="mode" data-filter-value="before-after" aria-pressed="false">BEFORE / AFTER</button>
+      <button type="button" data-filter data-filter-type="mode" data-filter-value="localized-only" aria-pressed="false">한글 완성본</button>
+      {categories.map((category) => (
+        <button type="button" data-filter data-filter-type="category" data-filter-value={category} aria-pressed="false">{category}</button>
+      ))}
+    </div>
+    <p class="result-count" data-result-count aria-live="polite">38개 작업 사례</p>
+    <div class="work-grid" data-work-grid>
+      {sortedWorks.map((work) => <WorkCard work={work} />)}
+    </div>
+    <div class="load-more-wrap">
+      <button class="button button-secondary" type="button" data-load-more hidden>더보기</button>
+    </div>
+  </section>
+
+  <div class="shell section-space"><InstagramCta /></div>
+</BaseLayout>
+
+<script is:inline>
+  const PAGE_SIZE = 12;
+  const cards = Array.from(document.querySelectorAll('[data-work-id]'));
+  const filters = Array.from(document.querySelectorAll('[data-filter]'));
+  const resultCount = document.querySelector('[data-result-count]');
+  const loadMore = document.querySelector('[data-load-more]');
+  let activeType = 'all';
+  let activeValue = 'all';
+  let visibleLimit = PAGE_SIZE;
+
+  const applyFilter = () => {
+    const matches = cards.filter((card) => activeType === 'all' || card.dataset[activeType] === activeValue);
+    let shown = 0;
+    cards.forEach((card) => {
+      const matchesActive = matches.includes(card);
+      card.hidden = !matchesActive || shown >= visibleLimit;
+      if (matchesActive) shown += 1;
+    });
+    if (resultCount) resultCount.textContent = `${matches.length}개 작업 사례`;
+    if (loadMore) loadMore.hidden = visibleLimit >= matches.length;
+  };
+
+  filters.forEach((filter) => {
+    filter.addEventListener('click', () => {
+      activeType = filter.dataset.filterType;
+      activeValue = filter.dataset.filterValue;
+      visibleLimit = PAGE_SIZE;
+      filters.forEach((item) => item.setAttribute('aria-pressed', String(item === filter)));
+      applyFilter();
+    });
+  });
+
+  loadMore?.addEventListener('click', () => {
+    visibleLimit += PAGE_SIZE;
+    applyFilter();
+  });
+
+  applyFilter();
+</script>

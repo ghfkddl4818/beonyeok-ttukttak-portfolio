@@ -1,0 +1,256 @@
+// @ts-nocheck -- this contract test inspects Astro's emitted static HTML.
+import {createHash} from 'node:crypto';
+import {readFile, readdir, rm} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
+
+import {beforeAll, describe, expect, it} from 'vitest';
+
+import works from '../src/data/public-works.json';
+
+const repoRoot = resolve(import.meta.dirname, '..');
+const distRoot = resolve(repoRoot, 'dist');
+const base = '/beonyeok-ttukttak-portfolio/';
+const instagram = 'https://www.instagram.com/beonyeok.ttukttak/';
+
+let pages = new Map<string, string>();
+let sitemap = '';
+
+const collectHtml = async (root: string, relative = '') => {
+  for (const entry of await readdir(resolve(root, relative), {withFileTypes: true})) {
+    const child = relative ? `${relative}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) await collectHtml(root, child);
+    else if (entry.name.endsWith('.html')) pages.set(child.replaceAll('\\', '/'), await readFile(resolve(root, child), 'utf8'));
+  }
+};
+
+const attrs = (tag: string) => Object.fromEntries(
+  [...tag.matchAll(/([:\w-]+)=(?:"([^"]*)"|'([^']*)')/g)].map((match) => [match[1], match[2] ?? match[3]]),
+);
+
+const sha256 = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex').toUpperCase();
+
+beforeAll(async () => {
+  await rm(distRoot, {recursive: true, force: true});
+  const build = spawnSync(process.execPath, [resolve(repoRoot, 'node_modules/astro/bin/astro.mjs'), 'build'], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+  });
+  expect(build.status, `${build.stdout}\n${build.stderr}`).toBe(0);
+  await collectHtml(distRoot);
+  sitemap = await readFile(resolve(distRoot, 'sitemap.xml'), 'utf8');
+});
+
+describe('static route and semantic contract', () => {
+  it('emits home, hub, 38 exact details and one 404', () => {
+    const expected = new Set([
+      'index.html',
+      'work/index.html',
+      '404.html',
+      ...works.map(({slug}) => `work/${slug}/index.html`),
+    ]);
+    expect(pages.size).toBe(41);
+    expect(new Set(pages.keys())).toEqual(expected);
+    expect(works.filter(({mode}) => mode === 'before-after')).toHaveLength(28);
+    expect(works.filter(({mode}) => mode === 'localized-only')).toHaveLength(10);
+  });
+
+  it('uses one h1 and the shared landmark/skip-link structure on every page', () => {
+    for (const [path, html] of pages) {
+      expect(html.match(/<h1(?:\s|>)/g), path).toHaveLength(1);
+      for (const landmark of ['header', 'nav', 'main', 'footer']) {
+        expect(html, `${path}: ${landmark}`).toMatch(new RegExp(`<${landmark}(?:\\s|>)`));
+      }
+      expect(html, path).toContain('href="#main-content"');
+      expect(html, path).toContain('id="main-content"');
+    }
+  });
+
+  it('renders approved public-facing service copy and rejects unsupported claims', () => {
+    const home = pages.get('index.html')!;
+    for (const copy of [
+      '중국 상세페이지, 한국에서 바로 쓸 수 있게.',
+      '타오바오·1688 상세페이지의 번역부터 판매용 카피 정리와 이미지 반영까지.',
+      '작업 사례 보기',
+      'Instagram에서 문의하기',
+      '스마트스토어·쿠팡 셀러용 상세페이지',
+      '타오바오·1688 번역 · 상세페이지 카피 교체',
+      '20,000px 이내 9,900~15,000원',
+      '당일~익일',
+      '첫 거래 · 완성본 확인 후 결제',
+      '상품 링크를 DM으로 보내주세요',
+    ]) expect(home).toContain(copy);
+    const all = [...pages.values()].join('\n');
+    for (const forbidden of ['번역할 상품 링크', '최저가', '매출 상승', '전환율', '고객 수', '누적 주문']) {
+      expect(all).not.toContain(forbidden);
+    }
+    expect(home).toMatch(/38[\s\S]{0,80}정리된 작업 사례/);
+    expect(home).toMatch(/28[\s\S]{0,80}원본·번역 연결 가능/);
+    expect(home).toMatch(/10[\s\S]{0,80}한글 완성본 사례/);
+  });
+});
+
+describe('navigation, ordering and progressive interaction', () => {
+  it('renders featured cards in exact order and the hub in descending order', () => {
+    const featuredIds = ['case-2026-0324-01', 'case-2026-0713', 'case-2026-0507-01', 'case-2026-0621-04'];
+    const home = pages.get('index.html')!;
+    const homeIds = [...home.matchAll(/data-work-id="([^"]+)"/g)].map((match) => match[1]);
+    expect(homeIds).toEqual(featuredIds);
+    const hub = pages.get('work/index.html')!;
+    const hubIds = [...hub.matchAll(/data-work-id="([^"]+)"/g)].map((match) => match[1]);
+    expect(hubIds).toEqual([...works].sort((a, b) => b.order - a.order).map(({id}) => id));
+    expect(hub).not.toMatch(/<article[^>]*\shidden(?:\s|>)/);
+  });
+
+  it('server-renders all 38 cards and enhances with native filters and 12-card batches', () => {
+    const hub = pages.get('work/index.html')!;
+    expect(hub.match(/data-work-id=/g)).toHaveLength(38);
+    const buttonLabels = [...hub.matchAll(/<button[^>]*data-filter[^>]*>([^<]+)<\/button>/g)].map((match) => match[1].trim());
+    expect(buttonLabels).toEqual([
+      '전체', 'BEFORE / AFTER', '한글 완성본',
+      '산업·공구', '가구·인테리어', '주방·가전', '운동·헬스', '아웃도어', '모빌리티', '뷰티·리빙',
+    ]);
+    expect(hub.match(/aria-pressed=/g)?.length).toBeGreaterThanOrEqual(10);
+    expect(hub).toContain('aria-live="polite"');
+    expect(hub).toContain('data-load-more');
+    expect(hub).toMatch(/PAGE_SIZE\s*=\s*12/);
+    expect(hub).toMatch(/visibleLimit\s*\+=\s*PAGE_SIZE/);
+    expect(hub).toMatch(/visibleLimit\s*=\s*PAGE_SIZE/);
+    expect(hub).toMatch(/card\.hidden\s*=/);
+    expect(hub).not.toMatch(/addEventListener\(["']keydown["']/);
+  });
+
+  it('uses base-aware internal URLs exactly once and leaves Instagram external', () => {
+    for (const [path, html] of pages) {
+      const localUrls = [...html.matchAll(/(?:href|src)="(\/[^"#]*)"/g)].map((match) => match[1]);
+      for (const url of localUrls) {
+        expect(url, `${path}: ${url}`).toMatch(/^\/beonyeok-ttukttak-portfolio\//);
+        expect(url.match(/beonyeok-ttukttak-portfolio/g), `${path}: ${url}`).toHaveLength(1);
+      }
+    }
+    const all = [...pages.values()].join('\n');
+    const instagramLinks = [...all.matchAll(/<a[^>]+href="https:\/\/www\.instagram\.com\/[^"?]+\/"[^>]*>/g)].map((match) => match[0]);
+    expect(instagramLinks.length).toBeGreaterThan(0);
+    for (const link of instagramLinks) {
+      expect(link).toContain(`href="${instagram}"`);
+      expect(link).toContain('target="_blank"');
+      expect(link).toContain('rel="noopener noreferrer"');
+      expect(link).toMatch(/aria-label="Instagram에서 문의하기"/);
+    }
+  });
+
+  it('provides a click-only, keyboard-accessible handle copy control with status feedback', () => {
+    const all = [...pages.values()].join('\n');
+    expect(all).toContain('@beonyeok.ttukttak');
+    expect(all).toMatch(/<button[^>]*data-copy-handle[^>]*>/);
+    expect(all).toMatch(/data-copy-status[^>]*aria-live="polite"/);
+    const listener = all.indexOf("addEventListener('click'");
+    const clipboard = all.indexOf('clipboard.writeText');
+    expect(listener).toBeGreaterThan(-1);
+    expect(clipboard).toBeGreaterThan(listener);
+    expect(all).toContain('복사했습니다');
+    expect(all).toContain('복사하지 못했습니다');
+  });
+});
+
+describe('work imagery and relationship rendering', () => {
+  it('renders ordered comparison/completion groups and exact relationship labels', () => {
+    for (const work of works) {
+      const html = pages.get(`work/${work.slug}/index.html`)!;
+      if (work.mode === 'before-after') {
+        let cursor = -1;
+        for (const group of work.comparisonGroups) {
+          const next = html.indexOf(`data-group-id="${group.groupId}"`);
+          expect(next, work.slug).toBeGreaterThan(cursor);
+          cursor = next;
+          expect(html).toContain({direct: '직접 대응', partial: '부분 대응', composite: '합성 대응'}[group.relationship]);
+          expect(html.slice(next)).toMatch(/BEFORE[\s\S]*AFTER/);
+        }
+      } else {
+        for (const group of work.completionGroups) {
+          expect(html).toContain(`data-group-id="${group.groupId}"`);
+        }
+        expect(html).toContain('한글 완성본');
+      }
+    }
+    const all = [...pages.values()].join('\n').toLowerCase();
+    for (const forbidden of ['crossfade', 'split-wipe', '<video', 'autoplay']) expect(all).not.toContain(forbidden);
+  });
+
+  it('uses only actual ascending sources, the largest intrinsic source, and safe largest-image links', () => {
+    for (const work of works) {
+      const html = pages.get(`work/${work.slug}/index.html`)!;
+      const images = work.mode === 'before-after'
+        ? work.comparisonGroups.flatMap((group) => [...group.before, ...group.after])
+        : work.completionGroups.map((group) => group.after);
+      for (const image of images) {
+        const sorted = [...image.sources].sort((a, b) => a.width - b.width);
+        const largest = sorted.at(-1)!;
+        const expectedSrc = `${base}${largest.src}`;
+        const imgTag = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]).find((tag) => attrs(tag).alt === image.alt);
+        expect(imgTag, `${work.slug}: ${image.assetId}`).toBeDefined();
+        const parsed = attrs(imgTag!);
+        expect(parsed.src).toBe(expectedSrc);
+        expect(Number(parsed.width)).toBe(largest.width);
+        expect(Number(parsed.height)).toBe(largest.height);
+        expect(parsed.srcset).toBe(sorted.map(({src, width}) => `${base}${src} ${width}w`).join(', '));
+        expect(Number(parsed.width)).not.toBeGreaterThan(largest.width);
+        const escapedSrc = expectedSrc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        expect(html).toMatch(new RegExp(`<a[^>]+href="${escapedSrc}"[^>]+(?:aria-label="이미지 크게 보기"|class="[^"]*image-link)[^>]*>[\\s\\S]*?<img[^>]+alt="${image.alt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
+      }
+    }
+  });
+});
+
+describe('SEO, 404 and public support contracts', () => {
+  it('emits deterministic canonical/OG/Twitter metadata without premature og:image', () => {
+    const expectedTitles = new Map([
+      ['index.html', '번역뚝딱 | 중국 상세페이지 번역'],
+      ['work/index.html', '작업 사례 | 번역뚝딱'],
+      ['404.html', '페이지를 찾을 수 없습니다 | 번역뚝딱'],
+      ...works.map(({slug, title}) => [`work/${slug}/index.html`, `${title} | 번역뚝딱`]),
+    ]);
+    for (const [path, html] of pages) {
+      expect(html).toContain(`<title>${expectedTitles.get(path)}</title>`);
+      expect(html).toMatch(/<meta name="description" content="[^"]+">/);
+      expect(html).toMatch(/<link rel="canonical" href="https:\/\/ghfkddl4818\.github\.io\/beonyeok-ttukttak-portfolio\/[^"]*">/);
+      for (const property of ['og:title', 'og:description', 'og:url']) expect(html).toContain(`property="${property}"`);
+      expect(html).toContain('name="twitter:card" content="summary_large_image"');
+      expect(html).not.toContain('property="og:image"');
+    }
+    expect(pages.get('404.html')).toContain('name="robots" content="noindex"');
+  });
+
+  it('renders base-aware 404 recovery links', () => {
+    const notFound = pages.get('404.html')!;
+    expect(notFound).toContain(`<a href="${base}">홈으로</a>`);
+    expect(notFound).toContain(`<a href="${base}work/">작업 사례 보기</a>`);
+  });
+
+  it('emits the exact 40-entry sitemap at sitemap.xml without a trailing slash endpoint', () => {
+    const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+    expect(locations).toHaveLength(40);
+    expect(locations).toEqual([
+      'https://ghfkddl4818.github.io/beonyeok-ttukttak-portfolio/',
+      'https://ghfkddl4818.github.io/beonyeok-ttukttak-portfolio/work/',
+      ...works.map(({slug}) => `https://ghfkddl4818.github.io/beonyeok-ttukttak-portfolio/work/${slug}/`),
+    ]);
+    expect(sitemap).not.toContain('404');
+  });
+
+  it('has exact support bytes and no unreferenced public files', async () => {
+    const expected = {
+      'public/fonts/WantedSansVariable.woff2': '4259E7E9A172E634C2CB419D793B84148990316341E910443E5D10965B2C8F16',
+      'public/fonts/WantedSans-OFL.txt': 'ED7F0782830714D3C05EF2076A98694EE5D53D931FF5C1779FD1A6C7587F0A88',
+      'public/robots.txt': '0A84873938B8FEB1AEFAEAB446B95DF07507C3E22A7B153DD3E7CE08226ACCF4',
+    };
+    for (const [path, digest] of Object.entries(expected)) {
+      expect(sha256(await readFile(resolve(repoRoot, path))), path).toBe(digest);
+    }
+    const license = await readFile(resolve(repoRoot, 'public/fonts/WantedSans-OFL.txt'), 'utf8');
+    expect(license.startsWith('Copyright 2024 The Wanted Sans Project Authors')).toBe(true);
+    expect(license).toContain('SIL OPEN FONT LICENSE Version 1.1');
+    const verify = spawnSync(process.execPath, [resolve(repoRoot, 'scripts/verify-public-content.mjs')], {cwd: repoRoot, encoding: 'utf8'});
+    expect(verify.status, `${verify.stdout}\n${verify.stderr}`).toBe(0);
+  }, 30_000);
+});
