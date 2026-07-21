@@ -218,7 +218,7 @@ describe('work imagery and relationship rendering', () => {
 });
 
 describe('SEO, 404 and public support contracts', () => {
-  it('emits deterministic canonical/OG/Twitter metadata without premature og:image', () => {
+  it('emits deterministic canonical/OG/Twitter metadata with the accepted og:image', () => {
     const expectedTitles = new Map([
       ['index.html', '번역뚝딱 | 중국 상세페이지 번역'],
       ['work/index.html', '작업 사례 | 번역뚝딱'],
@@ -231,7 +231,7 @@ describe('SEO, 404 and public support contracts', () => {
       expect(html).toMatch(/<link rel="canonical" href="https:\/\/ghfkddl4818\.github\.io\/beonyeok-ttukttak-portfolio\/[^"]*">/);
       for (const property of ['og:title', 'og:description', 'og:url']) expect(html).toContain(`property="${property}"`);
       expect(html).toContain('name="twitter:card" content="summary_large_image"');
-      expect(html).not.toContain('property="og:image"');
+      expect(html.match(/<meta property="og:image" content="https:\/\/ghfkddl4818\.github\.io\/beonyeok-ttukttak-portfolio\/og\.png">/g), path).toHaveLength(1);
     }
     expect(pages.get('404.html')).toContain('name="robots" content="noindex"');
   });
@@ -258,6 +258,7 @@ describe('SEO, 404 and public support contracts', () => {
       'public/fonts/WantedSansVariable.woff2': '4259E7E9A172E634C2CB419D793B84148990316341E910443E5D10965B2C8F16',
       'public/fonts/WantedSans-OFL.txt': 'ED7F0782830714D3C05EF2076A98694EE5D53D931FF5C1779FD1A6C7587F0A88',
       'public/robots.txt': '0A84873938B8FEB1AEFAEAB446B95DF07507C3E22A7B153DD3E7CE08226ACCF4',
+      'public/og.png': 'BA2F6A84E568A8EC95DEFEB8F9CCFD5D2B4C823DC6604EACB3B999FCD3EF029E',
     };
     for (const [path, digest] of Object.entries(expected)) {
       expect(sha256(await readFile(resolve(repoRoot, path))), path).toBe(digest);

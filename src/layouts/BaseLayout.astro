@@ -13,6 +13,7 @@ interface Props {
 const {title, description, canonicalPath, noindex = false} = Astro.props;
 if (!Astro.site) throw new Error('Astro.site is required for canonical URLs');
 const canonical = new URL(withBase(canonicalPath), Astro.site).href;
+const ogImage = new URL(withBase('/og.png'), Astro.site).href;
 ---
 
 <!doctype html>
@@ -27,6 +28,7 @@ const canonical = new URL(withBase(canonicalPath), Astro.site).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
