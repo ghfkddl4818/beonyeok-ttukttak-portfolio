@@ -195,10 +195,25 @@ describe('work imagery and relationship rendering', () => {
         expect(Number(parsed.height)).toBe(largest.height);
         expect(parsed.srcset).toBe(sorted.map(({src, width}) => `${base}${src} ${width}w`).join(', '));
         expect(Number(parsed.width)).not.toBeGreaterThan(largest.width);
-        const escapedSrc = expectedSrc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        expect(html).toMatch(new RegExp(`<a[^>]+href="${escapedSrc}"[^>]+(?:aria-label="이미지 크게 보기"|class="[^"]*image-link)[^>]*>[\\s\\S]*?<img[^>]+alt="${image.alt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
+        const imageLink = [...html.matchAll(/<a\b[^>]*>/g)]
+          .map((match) => match[0])
+          .find((tag) => {
+            const parsedLink = attrs(tag);
+            return parsedLink.href === expectedSrc && parsedLink.class?.split(/\s+/).includes('image-link');
+          });
+        expect(imageLink, `${work.slug}: ${image.assetId} enlarged-image link`).toBeDefined();
+        expect(attrs(imageLink!)['aria-label']).toBe(`${image.alt} 이미지 크게 보기`);
       }
+      expect(html).not.toContain('aria-label="이미지 크게 보기"');
     }
+  });
+
+  it('keeps Korean headings and service-note values together with an overflow fallback', async () => {
+    const css = await readFile(resolve(repoRoot, 'src/styles/global.css'), 'utf8');
+    const rule = css.match(/h1,\s*h2,\s*h3,\s*\.service-note li strong\s*\{([^}]*)\}/)?.[1];
+    expect(rule).toBeDefined();
+    expect(rule).toMatch(/word-break:\s*keep-all\s*;/);
+    expect(rule).toMatch(/overflow-wrap:\s*anywhere\s*;/);
   });
 });
 

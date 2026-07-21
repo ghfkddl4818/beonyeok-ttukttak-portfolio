@@ -24,7 +24,7 @@ const src = withBase(`/${largest.src}`);
 const srcset = sources.map((source) => `${withBase(`/${source.src}`)} ${source.width}w`).join(', ');
 ---
 
-<a class="image-link" href={src} target="_blank" rel="noopener noreferrer" aria-label="이미지 크게 보기">
+<a class="image-link" href={src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 이미지 크게 보기`}>
   <img
     class="work-image"
     src={src}
