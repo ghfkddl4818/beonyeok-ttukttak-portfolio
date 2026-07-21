@@ -52,6 +52,29 @@ const fixtureResponse = (url, record) => {
         record.bodyCanceled = true;
       },
     })
+    : record.slowDripChunks
+      ? (() => {
+        const chunks = Array.from({length: record.slowDripChunks}, (_value, index) => {
+          const start = Math.floor(bytes.length * index / record.slowDripChunks);
+          const end = Math.floor(bytes.length * (index + 1) / record.slowDripChunks);
+          return bytes.slice(start, end);
+        });
+        let cursor = 0;
+        let canceled = false;
+        return new ReadableStream({
+          async pull(controller) {
+            await new Promise((resolve) => setTimeout(resolve, record.chunkDelayMs));
+            if (canceled) return;
+            controller.enqueue(chunks[cursor]);
+            cursor += 1;
+            if (cursor === chunks.length) controller.close();
+          },
+          cancel() {
+            canceled = true;
+            record.bodyCanceled = true;
+          },
+        });
+      })()
     : new ReadableStream({
       start(controller) {
         controller.enqueue(bytes);
@@ -91,6 +114,20 @@ const createFixture = () => {
     requests.push({url: href, options});
     const record = records.get(href);
     if (record) record.requestSignal = options.signal;
+    if (record?.headerDelayMs) {
+      await new Promise((resolve, reject) => {
+        const onAbort = () => {
+          clearTimeout(timer);
+          reject(new DOMException('aborted', 'AbortError'));
+        };
+        const timer = setTimeout(() => {
+          options.signal?.removeEventListener('abort', onAbort);
+          resolve();
+        }, record.headerDelayMs);
+        if (options.signal?.aborted) onAbort();
+        else options.signal?.addEventListener('abort', onAbort, {once: true});
+      });
+    }
     if (record?.hang) {
       return new Promise((_resolve, reject) => {
         options.signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')), {once: true});
@@ -186,6 +223,29 @@ describe('bounded deployed HTTP verification', () => {
     expect(fixture.requests.filter(({url}) => url === ORIGIN)).toHaveLength(4);
   });
 
+  it.each([
+    ['WebP', () => sourceUrls[0]],
+    ['CSS', () => `${ORIGIN}_astro/site.abcdefgh.css`],
+    ['JavaScript', () => `${ORIGIN}_astro/site.abcdefgh.js`],
+    ['font', () => `${ORIGIN}fonts/WantedSansVariable.woff2`],
+  ])('rejects a %s resource redirected to an HTML contract', async (label, requestedUrlFor) => {
+    const fixture = createFixture();
+    const requestedUrl = requestedUrlFor();
+    const redirectUrl = `${ORIGIN}redirected-${label.toLowerCase()}/`;
+    fixture.records.set(requestedUrl, {status: 302, location: redirectUrl, body: '', contentType: 'text/plain'});
+    fixture.records.set(redirectUrl, {body: '<!doctype html><p>redirected</p>', contentType: 'text/html; charset=utf-8'});
+    await expect(verifyFixture(fixture)).rejects.toThrow(/redirect|content|contract|deployed/i);
+  });
+
+  it('allows a same-origin redirect that preserves the requested resource contract', async () => {
+    const fixture = createFixture();
+    const requestedUrl = sourceUrls[0];
+    const redirectUrl = `${ORIGIN}work/canonical/image-w480.webp`;
+    fixture.records.set(requestedUrl, {status: 302, location: redirectUrl, body: '', contentType: 'text/plain'});
+    fixture.records.set(redirectUrl, {body: new Uint8Array([82, 73, 70, 70]), contentType: 'image/webp'});
+    await expect(verifyFixture(fixture)).resolves.toMatchObject({catalogAssets: 468});
+  });
+
   it('rejects wrong content types and oversized responses', async () => {
     const wrongType = createFixture();
     wrongType.records.get(ORIGIN).contentType = 'application/octet-stream';
@@ -215,6 +275,30 @@ describe('bounded deployed HTTP verification', () => {
     expect(home.bodyCanceled).toBe(true);
   });
 
+  it('uses one absolute request deadline across headers and a slow-drip body', async () => {
+    const fixture = createFixture();
+    const home = fixture.records.get(ORIGIN);
+    home.headerDelayMs = 10;
+    home.slowDripChunks = 3;
+    home.chunkDelayMs = 10;
+    await expect(verifyFixture(fixture, {timeoutMs: 25, overallTimeoutMs: 2_000})).rejects.toThrow(/timeout|deadline|deployed/i);
+    expect(home.requestSignal.aborted).toBe(true);
+    expect(home.bodyCanceled).toBe(true);
+  });
+
+  it('bounds the complete verifier independently of the per-resource deadline', async () => {
+    const fixture = createFixture();
+    fixture.records.get(ORIGIN).headerDelayMs = 40;
+    await expect(verifyFixture(fixture, {timeoutMs: 100, overallTimeoutMs: 20})).rejects.toThrow(/timeout|deadline|deployed/i);
+    expect(fixture.records.get(ORIGIN).requestSignal.aborted).toBe(true);
+  });
+
+  it('does not allow callers to disable the overall verifier bound', async () => {
+    const fixture = createFixture();
+    await expect(verifyFixture(fixture, {overallTimeoutMs: 900_001})).rejects.toThrow(/option|timeout|deployed/i);
+    expect(fixture.requests).toHaveLength(0);
+  });
+
   it('rejects private and internal response markers built only at runtime', async () => {
     const privateFixture = createFixture();
     privateFixture.records.get(ORIGIN).body = htmlFor(ORIGIN, `<p>${PRIVATE_MARKERS[0]}</p>`);
@@ -230,6 +314,21 @@ describe('bounded deployed HTTP verification', () => {
     expect(String(internalError)).not.toContain(internalKey);
   });
 
+  it.each([
+    ['private', () => PRIVATE_MARKERS[0]],
+    ['internal', () => ['source', 'Path'].join('')],
+  ])('fatally rejects malformed UTF-8 before scanning a runtime-built %s marker', async (_label, markerFor) => {
+    const fixture = createFixture();
+    const marker = markerFor();
+    const validPrefix = bytesOf(htmlFor(ORIGIN, '<p>'));
+    const malformed = new Uint8Array([...validPrefix, 0xc3, 0x28, ...bytesOf(marker), ...bytesOf('</p>')]);
+    fixture.records.get(ORIGIN).body = malformed;
+    const error = await verifyFixture(fixture).then(() => null, (caught) => caught);
+    expect(error).toBeInstanceOf(Error);
+    expect(String(error)).toMatch(/utf-8/i);
+    expect(String(error)).not.toContain(marker);
+  });
+
   it('requires the random missing route to return 404', async () => {
     const fixture = createFixture();
     const originalFetch = fixture.fetchImpl;
@@ -237,6 +336,18 @@ describe('bounded deployed HTTP verification', () => {
       ? fixtureResponse(String(url), {status: 200, body: 'wrong', contentType: 'text/html; charset=utf-8'})
       : originalFetch(url, options);
     await expect(verifyFixture(fixture)).rejects.toThrow(/missing|404|deployed/i);
+  });
+
+  it.each([
+    ['private policy marker', () => bytesOf(`not found ${PRIVATE_MARKERS[0]}`)],
+    ['malformed UTF-8', () => new Uint8Array([...bytesOf('not found '), 0xc3, 0x28])],
+  ])('inspects the exact random 404 body for %s', async (_label, bodyFor) => {
+    const fixture = createFixture();
+    const originalFetch = fixture.fetchImpl;
+    fixture.fetchImpl = async (url, options) => String(url).startsWith(`${ORIGIN}__missing-`)
+      ? fixtureResponse(String(url), {status: 404, body: bodyFor(), contentType: 'text/html; charset=utf-8'})
+      : originalFetch(url, options);
+    await expect(verifyFixture(fixture)).rejects.toThrow(/policy|utf-8|deployed/i);
   });
 });
 
@@ -256,6 +367,7 @@ describe('immutable Pages workflow contract', () => {
       'jobs:',
       '  build:',
       '    runs-on: ubuntu-latest',
+      '    timeout-minutes: 30',
       '    permissions:',
       '      contents: read',
       '    steps:',

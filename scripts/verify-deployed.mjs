@@ -11,13 +11,15 @@ const EXPECTED_HOST_ORIGIN = 'https://ghfkddl4818.github.io';
 const EXPECTED_BASE_PATH = '/beonyeok-ttukttak-portfolio/';
 const INSTAGRAM_URL = 'https://www.instagram.com/beonyeok.ttukttak/';
 const DEFAULT_TIMEOUT_MS = 15_000;
+const DEFAULT_OVERALL_TIMEOUT_MS = 10 * 60_000;
+const MAX_OVERALL_TIMEOUT_MS = 15 * 60_000;
 const DEFAULT_MAX_RESPONSE_BYTES = 16 * 1024 * 1024;
 const DEFAULT_MAX_TOTAL_BYTES = 128 * 1024 * 1024;
 const DEFAULT_CONCURRENCY = 6;
 const MAX_REQUESTS = 700;
 const MAX_REDIRECTS = 3;
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
-const TEXT_EXTENSIONS = new Set(['.css', '.html', '.js', '.json', '.txt', '.xml']);
+const TEXT_MEDIA_TYPES = new Set(['application/javascript', 'application/json', 'application/xml']);
 
 const fingerprint = (value) => createHash('sha256').update(String(value)).digest('hex').slice(0, 12);
 const deployedError = (kind, identity = '') => new Error(`deployed ${kind} failure [${fingerprint(identity)}]`);
@@ -217,55 +219,112 @@ const expectedTypesFor = (url) => {
   })[extension] ?? (() => { throw deployedError('content-type', 'unknown-extension'); })();
 };
 
-const withTimeout = async (operation, {timeoutMs, controller, identity}) => {
-  let timer;
-  const timeout = new Promise((_resolve, reject) => {
-    timer = setTimeout(() => {
-      controller?.abort();
-      reject(deployedError('timeout', identity));
-    }, timeoutMs);
+const resourceContractFor = (url) => {
+  const expectedTypes = expectedTypesFor(url);
+  return {expectedTypes, identity: expectedTypes.join('|')};
+};
+
+const createDeadline = ({timeoutMs, identity, parentSignal}) => {
+  const controller = new AbortController();
+  let disposed = false;
+  let deadlineError = null;
+  let rejectDeadline;
+  const deadlinePromise = new Promise((_resolve, reject) => {
+    rejectDeadline = reject;
   });
+  void deadlinePromise.catch(() => {});
+
+  const expire = (reason) => {
+    if (disposed || deadlineError) return;
+    deadlineError = reason instanceof Error && reason.message.startsWith('deployed ')
+      ? reason
+      : deployedError('timeout', identity);
+    controller.abort(deadlineError);
+    rejectDeadline(deadlineError);
+  };
+  const timer = setTimeout(() => expire(), timeoutMs);
+  const onParentAbort = () => expire(parentSignal?.reason);
+  if (parentSignal?.aborted) onParentAbort();
+  else parentSignal?.addEventListener('abort', onParentAbort, {once: true});
+
+  return {
+    signal: controller.signal,
+    async race(operation, requestIdentity) {
+      try {
+        return await Promise.race([Promise.resolve(operation), deadlinePromise]);
+      } catch (error) {
+        if (error instanceof Error && error.message.startsWith('deployed ')) throw error;
+        if (deadlineError) throw deadlineError;
+        throw deployedError('request', requestIdentity);
+      }
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      clearTimeout(timer);
+      parentSignal?.removeEventListener('abort', onParentAbort);
+      if (!controller.signal.aborted) controller.abort();
+    },
+  };
+};
+
+const cancelResponseBody = async (response) => {
   try {
-    return await Promise.race([operation, timeout]);
-  } catch (error) {
-    if (error instanceof Error && error.message.startsWith('deployed ')) throw error;
-    throw deployedError('request', identity);
-  } finally {
-    clearTimeout(timer);
+    await response?.body?.cancel?.();
+  } catch {
+    // Cancellation is best-effort and must never expose response details.
   }
 };
 
-const requestWithRedirects = async (url, context) => {
+const requestWithRedirects = async (url, context, deadline, requestedContract) => {
   let current = url;
   for (let redirectCount = 0; redirectCount <= MAX_REDIRECTS; redirectCount += 1) {
     context.requests += 1;
     if (context.requests > MAX_REQUESTS) throw deployedError('request-limit', 'request-count');
-    const controller = new AbortController();
-    const response = await withTimeout(
+    const response = await deadline.race(
       Promise.resolve().then(() => context.fetchImpl(current, {
         method: 'GET',
         redirect: 'manual',
-        signal: controller.signal,
+        signal: deadline.signal,
         headers: {accept: '*/*'},
       })),
-      {timeoutMs: context.timeoutMs, controller, identity: 'fetch'},
+      'fetch',
     );
-    if (!response || !Number.isInteger(response.status) || !response.headers) throw deployedError('response', 'response-shape');
-    if (response.url && response.url !== current) throw deployedError('redirect', 'implicit-redirect');
-    if (!REDIRECT_STATUSES.has(response.status)) return {response, finalUrl: current, controller};
-    if (redirectCount === MAX_REDIRECTS) throw deployedError('redirect-limit', 'redirect-count');
+    if (!response || !Number.isInteger(response.status) || !response.headers) {
+      await cancelResponseBody(response);
+      throw deployedError('response', 'response-shape');
+    }
+    if (response.url && response.url !== current) {
+      await cancelResponseBody(response);
+      throw deployedError('redirect', 'implicit-redirect');
+    }
+    if (!REDIRECT_STATUSES.has(response.status)) return {response, finalUrl: current};
+    if (redirectCount === MAX_REDIRECTS) {
+      await cancelResponseBody(response);
+      throw deployedError('redirect-limit', 'redirect-count');
+    }
     const location = response.headers.get('location');
-    if (!location) throw deployedError('redirect', 'redirect-location');
-    const next = safeReference(location, {documentUrl: current, origin: context.origin, kind: 'asset'});
-    if (!next) throw deployedError('redirect', 'redirect-target');
-    await response.body?.cancel?.().catch(() => {});
-    controller.abort();
+    if (!location) {
+      await cancelResponseBody(response);
+      throw deployedError('redirect', 'redirect-location');
+    }
+    let next;
+    try {
+      next = safeReference(location, {documentUrl: current, origin: context.origin, kind: 'asset'});
+      if (!next || resourceContractFor(next).identity !== requestedContract.identity) {
+        throw deployedError('redirect', 'redirect-contract');
+      }
+    } catch (error) {
+      await cancelResponseBody(response);
+      throw error;
+    }
+    await cancelResponseBody(response);
     current = next;
   }
   throw deployedError('redirect-limit', 'redirect-unreachable');
 };
 
-const readBoundedBody = async (response, context, identity, fetchController) => {
+const readBoundedBody = async (response, context, identity, deadline) => {
   const lengthHeader = response.headers.get('content-length');
   if (lengthHeader !== null) {
     if (!/^\d+$/.test(lengthHeader) || Number(lengthHeader) > context.maxResponseBytes) {
@@ -278,7 +337,7 @@ const readBoundedBody = async (response, context, identity, fetchController) => 
     const reader = response.body.getReader();
     try {
       while (true) {
-        const {done, value} = await withTimeout(reader.read(), {timeoutMs: context.timeoutMs, controller: fetchController, identity: 'body'});
+        const {done, value} = await deadline.race(reader.read(), 'body');
         if (done) break;
         const chunk = Buffer.from(value);
         responseBytes += chunk.length;
@@ -289,12 +348,17 @@ const readBoundedBody = async (response, context, identity, fetchController) => 
         chunks.push(chunk);
       }
     } catch (error) {
-      fetchController?.abort();
       await reader.cancel().catch(() => {});
       throw error;
+    } finally {
+      try {
+        reader.releaseLock?.();
+      } catch {
+        // A canceled stream can already have released its lock.
+      }
     }
   } else if (typeof response.arrayBuffer === 'function') {
-    const buffer = Buffer.from(await withTimeout(response.arrayBuffer(), {timeoutMs: context.timeoutMs, controller: fetchController, identity: 'body'}));
+    const buffer = Buffer.from(await deadline.race(response.arrayBuffer(), 'body'));
     responseBytes = buffer.length;
     context.totalBytes += buffer.length;
     if (responseBytes > context.maxResponseBytes || context.totalBytes > context.maxTotalBytes) throw deployedError('response-size', identity);
@@ -329,13 +393,33 @@ const inspectResponseBytes = async ({url, bytes, mediaType, context}) => {
   }
 };
 
+const decodeTextResponse = (bytes) => {
+  try {
+    return new TextDecoder('utf-8', {fatal: true}).decode(bytes);
+  } catch {
+    throw deployedError('utf-8', 'response-text');
+  }
+};
+
 const getResource = async (url, context, {status = 200, inspect = true} = {}) => {
-  const {response, finalUrl, controller} = await requestWithRedirects(url, context);
-  if (response.status !== status) throw deployedError(status === 404 ? 'missing-404' : 'status', 'response-status');
-  const mediaType = strictContentType(response.headers.get('content-type'), expectedTypesFor(finalUrl), 'response-content-type');
-  const bytes = await readBoundedBody(response, context, 'response-body', controller);
-  if (inspect) await inspectResponseBytes({url: finalUrl, bytes, mediaType, context});
-  return {url, finalUrl, mediaType, bytes, text: TEXT_EXTENSIONS.has(extensionFor(new URL(finalUrl).pathname)) || mediaType.startsWith('text/') ? bytes.toString('utf8') : null};
+  const requestedContract = resourceContractFor(url);
+  const deadline = createDeadline({timeoutMs: context.timeoutMs, identity: 'resource', parentSignal: context.overallSignal});
+  let response;
+  try {
+    const result = await requestWithRedirects(url, context, deadline, requestedContract);
+    ({response} = result);
+    if (response.status !== status) throw deployedError(status === 404 ? 'missing-404' : 'status', 'response-status');
+    const mediaType = strictContentType(response.headers.get('content-type'), requestedContract.expectedTypes, 'response-content-type');
+    const bytes = await readBoundedBody(response, context, 'response-body', deadline);
+    const text = mediaType.startsWith('text/') || TEXT_MEDIA_TYPES.has(mediaType) ? decodeTextResponse(bytes) : null;
+    if (inspect) await inspectResponseBytes({url, bytes, mediaType, context});
+    return {url, finalUrl: result.finalUrl, mediaType, bytes, text};
+  } catch (error) {
+    await cancelResponseBody(response);
+    throw error;
+  } finally {
+    deadline.dispose();
+  }
 };
 
 const mapLimit = async (items, limit, operation) => {
@@ -414,6 +498,7 @@ export async function verifyDeployed({
   randomUUID = createRandomUUID,
   verifyBinary = true,
   timeoutMs = DEFAULT_TIMEOUT_MS,
+  overallTimeoutMs = DEFAULT_OVERALL_TIMEOUT_MS,
   maxResponseBytes = DEFAULT_MAX_RESPONSE_BYTES,
   maxTotalBytes = DEFAULT_MAX_TOTAL_BYTES,
   concurrency = DEFAULT_CONCURRENCY,
@@ -421,10 +506,13 @@ export async function verifyDeployed({
   const normalizedOrigin = normalizeOrigin(origin);
   if (typeof fetchImpl !== 'function' || typeof randomUUID !== 'function') throw deployedError('option', 'runtime-function');
   assertIntegerOption(timeoutMs, {name: 'timeout', max: 60_000});
+  assertIntegerOption(overallTimeoutMs, {name: 'overall-timeout', max: MAX_OVERALL_TIMEOUT_MS});
   assertIntegerOption(maxResponseBytes, {name: 'response-size', max: 32 * 1024 * 1024});
   assertIntegerOption(maxTotalBytes, {name: 'total-size', max: 256 * 1024 * 1024});
   assertIntegerOption(concurrency, {name: 'concurrency', max: 12});
 
+  const overallDeadline = createDeadline({timeoutMs: overallTimeoutMs, identity: 'overall'});
+  const verification = (async () => {
   const catalog = await loadCatalog(providedCatalog);
   const images = catalogImages(catalog);
   const catalogSourceUrls = [...new Set(images.flatMap((image) => image.sources.map(({src}) => safeReference(src, {
@@ -441,6 +529,7 @@ export async function verifyDeployed({
     maxResponseBytes,
     maxTotalBytes,
     verifyBinary: Boolean(verifyBinary),
+    overallSignal: overallDeadline.signal,
     requests: 0,
     totalBytes: 0,
   };
@@ -507,7 +596,7 @@ export async function verifyDeployed({
     throw deployedError('option', 'uuid');
   }
   const missingUrl = `${normalizedOrigin}__missing-${uuid}/`;
-  await getResource(missingUrl, context, {status: 404, inspect: false});
+  await getResource(missingUrl, context, {status: 404});
 
   return {
     requests: context.requests,
@@ -519,6 +608,12 @@ export async function verifyDeployed({
     catalogAssets: catalogSourceUrls.length,
     missingStatus: 404,
   };
+  })();
+  try {
+    return await overallDeadline.race(verification, 'overall');
+  } finally {
+    overallDeadline.dispose();
+  }
 }
 
 const isMain = process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url;
