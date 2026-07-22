@@ -17,6 +17,8 @@ npm run verify:security
 npm run test:e2e
 ```
 
+Maintenance: edit the home availability band in `src/data/home-availability.ts`. Verify the change with `npm test`, `npm run check`, `npm run build`, `npm run verify:security`, and `npm run test:e2e`.
+
 배포 후 HTTP 계약과 동일한 브라우저 행렬은 아래 명령으로 다시 확인합니다.
 
 ```powershell
