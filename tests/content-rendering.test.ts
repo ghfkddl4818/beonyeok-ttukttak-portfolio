@@ -90,6 +90,11 @@ describe('static route and semantic contract', () => {
       '당일 안내', '상품 링크 확인 후',
     ]) expect(home).toContain(copy);
     expect(home).toContain('<section class="metrics-band" aria-label="이번 주 작업 접수 현황">');
+    const availability = home.match(/<section class="metrics-band" aria-label="이번 주 작업 접수 현황">[\s\S]*?<\/section>/)?.[0];
+    expect(availability).toBeDefined();
+    expect(availability!.match(/class="metric-accent"/g)).toHaveLength(1);
+    expect(availability).toContain('<div class="metric-accent"><strong>2자리</strong><span>이번 주 남은 작업 일정</span></div>');
+    expect(availability).not.toMatch(/class="metric-accent"><strong>(?:접수 중|당일 안내)<\/strong>/);
     for (const removed of ['정리된 작업 사례', '원본·번역 연결 가능', '한글 완성본 사례']) {
       expect(home).not.toContain(removed);
     }
