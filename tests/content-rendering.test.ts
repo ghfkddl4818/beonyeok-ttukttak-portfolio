@@ -6,6 +6,7 @@ import {spawnSync} from 'node:child_process';
 
 import {beforeAll, describe, expect, it} from 'vitest';
 
+import {homeAvailability} from '../src/data/home-availability';
 import works from '../src/data/public-works.json';
 
 const repoRoot = resolve(import.meta.dirname, '..');
@@ -27,6 +28,14 @@ const collectHtml = async (root: string, relative = '') => {
 const attrs = (tag: string) => Object.fromEntries(
   [...tag.matchAll(/([:\w-]+)=(?:"([^"]*)"|'([^']*)')/g)].map((match) => [match[1], match[2] ?? match[3]]),
 );
+
+const escapeHtmlText = (value: string) => value.replace(/[&<>'"]/g, (character) => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  "'": '&#39;',
+  '"': '&quot;',
+})[character]!);
 
 const sha256 = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex').toUpperCase();
 
@@ -84,17 +93,22 @@ describe('static route and semantic contract', () => {
     for (const forbidden of ['번역할 상품 링크', '최저가', '매출 상승', '전환율', '고객 수', '누적 주문']) {
       expect(all).not.toContain(forbidden);
     }
-    for (const copy of [
-      '접수 중', '이번 주 신규 의뢰',
-      '2자리', '이번 주 남은 작업 일정',
-      '당일 안내', '상품 링크 확인 후',
-    ]) expect(home).toContain(copy);
-    expect(home).toContain('<section class="metrics-band" aria-label="이번 주 작업 접수 현황">');
-    const availability = home.match(/<section class="metrics-band" aria-label="이번 주 작업 접수 현황">[\s\S]*?<\/section>/)?.[0];
-    expect(availability).toBeDefined();
-    expect(availability!.match(/class="metric-accent"/g)).toHaveLength(1);
-    expect(availability).toContain('<div class="metric-accent"><strong>2자리</strong><span>이번 주 남은 작업 일정</span></div>');
-    expect(availability).not.toMatch(/class="metric-accent"><strong>(?:접수 중|당일 안내)<\/strong>/);
+    const availabilityStart = `<section class="metrics-band" aria-label="${homeAvailability.ariaLabel}">`;
+    const availabilityStartIndex = home.indexOf(availabilityStart);
+    expect(availabilityStartIndex).toBeGreaterThan(-1);
+    const availabilityEndIndex = home.indexOf('</section>', availabilityStartIndex);
+    expect(availabilityEndIndex).toBeGreaterThan(availabilityStartIndex);
+    const availability = home.slice(availabilityStartIndex, availabilityEndIndex + '</section>'.length);
+    const emphasizedItems = homeAvailability.items.filter(({emphasized}) => emphasized);
+    expect(availability.match(/class="metric-accent"/g) ?? []).toHaveLength(emphasizedItems.length);
+    let itemCursor = -1;
+    for (const item of homeAvailability.items) {
+      const classAttribute = item.emphasized ? ' class="metric-accent"' : '';
+      const expectedCell = `<div${classAttribute}><strong>${escapeHtmlText(item.value)}</strong><span>${escapeHtmlText(item.label)}</span></div>`;
+      const nextItem = availability.indexOf(expectedCell);
+      expect(nextItem, item.value).toBeGreaterThan(itemCursor);
+      itemCursor = nextItem;
+    }
     for (const removed of ['정리된 작업 사례', '원본·번역 연결 가능', '한글 완성본 사례']) {
       expect(home).not.toContain(removed);
     }

@@ -4,13 +4,16 @@ import {homeAvailability} from '../src/data/home-availability';
 import {withBase} from '../src/lib/paths';
 
 describe('homeAvailability', () => {
-  it('defines the approved availability copy in display order', () => {
+  it('defines the stable availability structure in display order', () => {
     expect(homeAvailability.ariaLabel).toBe('이번 주 작업 접수 현황');
-    expect(homeAvailability.items).toEqual([
-      {value: '접수 중', label: '이번 주 신규 의뢰', emphasized: false},
-      {value: '2자리', label: '이번 주 남은 작업 일정', emphasized: true},
-      {value: '당일 안내', label: '상품 링크 확인 후', emphasized: false},
-    ]);
+    expect(Array.isArray(homeAvailability.items)).toBe(true);
+    expect(homeAvailability.items).toHaveLength(3);
+    for (const item of homeAvailability.items) {
+      expect(item.value.trim()).not.toBe('');
+      expect(item.label.trim()).not.toBe('');
+      expect(typeof item.emphasized).toBe('boolean');
+    }
+    expect(homeAvailability.items.map(({emphasized}) => emphasized)).toEqual([false, true, false]);
   });
 });
 

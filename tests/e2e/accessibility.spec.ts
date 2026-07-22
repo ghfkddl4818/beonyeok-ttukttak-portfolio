@@ -7,7 +7,7 @@ import works from '../../src/data/public-works.json' with {type: 'json'};
 const INSTAGRAM_URL = 'https://www.instagram.com/beonyeok.ttukttak/';
 
 const VIEWPORTS = [
-  {name: '360x800', width: 360, height: 800},
+  {name: '320x800', width: 320, height: 800},
   {name: '390x844', width: 390, height: 844},
   {name: '430x932', width: 430, height: 932},
   {name: '1440x900', width: 1440, height: 900},
