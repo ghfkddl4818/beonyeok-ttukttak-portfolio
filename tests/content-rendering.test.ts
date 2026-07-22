@@ -89,7 +89,7 @@ describe('static route and semantic contract', () => {
       '2자리', '이번 주 남은 작업 일정',
       '당일 안내', '상품 링크 확인 후',
     ]) expect(home).toContain(copy);
-    expect(home).toContain('aria-label="이번 주 작업 접수 현황"');
+    expect(home).toContain('<section class="metrics-band" aria-label="이번 주 작업 접수 현황">');
     for (const removed of ['정리된 작업 사례', '원본·번역 연결 가능', '한글 완성본 사례']) {
       expect(home).not.toContain(removed);
     }
