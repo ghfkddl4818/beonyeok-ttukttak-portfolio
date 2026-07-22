@@ -3,6 +3,7 @@ import InstagramCta from '../components/InstagramCta.astro';
 import WorkCard from '../components/WorkCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {withBase} from '../lib/paths';
+import {homeAvailability} from '../data/home-availability';
 import works from '../data/public-works.json';
 
 const FEATURED_IDS = [
@@ -46,11 +47,11 @@ if (featured.some((work) => !work)) throw new Error('Featured work is missing');
     </aside>
   </section>
 
-  <section class="metrics-band" aria-label="이번 주 작업 접수 현황">
+  <section class="metrics-band" aria-label={homeAvailability.ariaLabel}>
     <div class="shell metrics">
-      <div><strong>접수 중</strong><span>이번 주 신규 의뢰</span></div>
-      <div class="metric-accent"><strong>2자리</strong><span>이번 주 남은 작업 일정</span></div>
-      <div><strong>당일 안내</strong><span>상품 링크 확인 후</span></div>
+      {homeAvailability.items.map((item) => (
+        <div class={item.emphasized ? 'metric-accent' : undefined}><strong>{item.value}</strong><span>{item.label}</span></div>
+      ))}
     </div>
   </section>
 
