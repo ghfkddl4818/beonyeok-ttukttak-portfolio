@@ -84,9 +84,15 @@ describe('static route and semantic contract', () => {
     for (const forbidden of ['번역할 상품 링크', '최저가', '매출 상승', '전환율', '고객 수', '누적 주문']) {
       expect(all).not.toContain(forbidden);
     }
-    expect(home).toMatch(/38[\s\S]{0,80}정리된 작업 사례/);
-    expect(home).toMatch(/28[\s\S]{0,80}원본·번역 연결 가능/);
-    expect(home).toMatch(/10[\s\S]{0,80}한글 완성본 사례/);
+    for (const copy of [
+      '접수 중', '이번 주 신규 의뢰',
+      '2자리', '이번 주 남은 작업 일정',
+      '당일 안내', '상품 링크 확인 후',
+    ]) expect(home).toContain(copy);
+    expect(home).toContain('aria-label="이번 주 작업 접수 현황"');
+    for (const removed of ['정리된 작업 사례', '원본·번역 연결 가능', '한글 완성본 사례']) {
+      expect(home).not.toContain(removed);
+    }
   });
 });
 
