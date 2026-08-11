@@ -140,6 +140,10 @@ describe('navigation, ordering and progressive interaction', () => {
   it('server-renders all 38 cards and enhances with native filters and 12-card batches', () => {
     const hub = pages.get('work/index.html')!;
     expect(hub.match(/data-work-id=/g)).toHaveLength(38);
+    expect(hub).toContain('작업 사례를 살펴보세요.');
+    expect(hub).not.toContain('38개 작업 사례');
+    expect(hub).toContain('data-result-copy');
+    expect(hub).toMatch(/data-result-count[^>]*aria-live="polite"/);
     const buttonLabels = [...hub.matchAll(/<button[^>]*data-filter[^>]*>([^<]+)<\/button>/g)].map((match) => match[1].trim());
     expect(buttonLabels).toEqual([
       '전체', 'BEFORE / AFTER', '한글 완성본',

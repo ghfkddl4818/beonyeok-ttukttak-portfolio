@@ -10,7 +10,7 @@ const categories = ['산업·공구', '가구·인테리어', '주방·가전', 
 
 <BaseLayout
   title="작업 사례 | 번역뚝딱"
-  description="중국 상세페이지의 BEFORE / AFTER와 한글 완성본 작업 사례 38개를 제품군별로 살펴보세요."
+  description="중국 상세페이지의 BEFORE / AFTER와 한글 완성본 작업 사례를 제품군별로 살펴보세요."
   canonicalPath="/work/"
 >
   <section class="page-intro shell section-space">
@@ -29,7 +29,8 @@ const categories = ['산업·공구', '가구·인테리어', '주방·가전', 
         <button type="button" data-filter data-filter-type="category" data-filter-value={category} aria-pressed="false">{category}</button>
       ))}
     </div>
-    <p class="result-count" data-result-count aria-live="polite">38개 작업 사례</p>
+    <p class="result-copy" data-result-copy>작업 사례를 살펴보세요.</p>
+    <p class="visually-hidden" data-result-count aria-live="polite">전체 조건: 작업 사례 38건</p>
     <div class="work-grid" data-work-grid>
       {sortedWorks.map((work) => <WorkCard work={work} />)}
     </div>
@@ -45,10 +46,12 @@ const categories = ['산업·공구', '가구·인테리어', '주방·가전', 
   const PAGE_SIZE = 12;
   const cards = Array.from(document.querySelectorAll('[data-work-id]'));
   const filters = Array.from(document.querySelectorAll('[data-filter]'));
+  const resultCopy = document.querySelector('[data-result-copy]');
   const resultCount = document.querySelector('[data-result-count]');
   const loadMore = document.querySelector('[data-load-more]');
   let activeType = 'all';
   let activeValue = 'all';
+  let activeLabel = '전체';
   let visibleLimit = PAGE_SIZE;
 
   const applyFilter = () => {
@@ -59,7 +62,12 @@ const categories = ['산업·공구', '가구·인테리어', '주방·가전', 
       card.hidden = !matchesActive || shown >= visibleLimit;
       if (matchesActive) shown += 1;
     });
-    if (resultCount) resultCount.textContent = `${matches.length}개 작업 사례`;
+    if (resultCopy) {
+      resultCopy.textContent = activeType === 'all'
+        ? '작업 사례를 살펴보세요.'
+        : '선택한 조건의 작업 사례입니다.';
+    }
+    if (resultCount) resultCount.textContent = `${activeLabel} 조건: 작업 사례 ${matches.length}건`;
     if (loadMore) loadMore.hidden = visibleLimit >= matches.length;
   };
 
@@ -67,6 +75,7 @@ const categories = ['산업·공구', '가구·인테리어', '주방·가전', 
     filter.addEventListener('click', () => {
       activeType = filter.dataset.filterType;
       activeValue = filter.dataset.filterValue;
+      activeLabel = filter.textContent?.trim() || '선택';
       visibleLimit = PAGE_SIZE;
       filters.forEach((item) => item.setAttribute('aria-pressed', String(item === filter)));
       applyFilter();
