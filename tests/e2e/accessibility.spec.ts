@@ -157,6 +157,28 @@ const assertVisibleCards = async (page, {count, mode, category}) => {
   if (category) expect(visible.every((card) => card.category === category)).toBe(true);
 };
 
+const assertVisuallyHiddenResultCount = async (resultCount) => {
+  const state = await resultCount.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      hasVisuallyHiddenClass: element.classList.contains('visually-hidden'),
+      position: style.position,
+      width: style.width,
+      height: style.height,
+      overflow: style.overflow,
+      clip: style.clip,
+    };
+  });
+  expect(state).toEqual({
+    hasVisuallyHiddenClass: true,
+    position: 'absolute',
+    width: '1px',
+    height: '1px',
+    overflow: 'hidden',
+    clip: 'rect(0px, 0px, 0px, 0px)',
+  });
+};
+
 const assertFilterInteraction = async (page) => {
   const activeFilter = page.locator('[data-filter][aria-pressed="true"]');
   const resultCopy = page.locator('[data-result-copy]');
@@ -165,6 +187,7 @@ const assertFilterInteraction = async (page) => {
   await expect(page.locator('[data-work-id]')).toHaveCount(38);
   await expect(resultCopy).toHaveText('작업 사례를 살펴보세요.');
   await expect(resultCount).toHaveText('전체 조건: 작업 사례 38건');
+  await assertVisuallyHiddenResultCount(resultCount);
   await assertVisibleCards(page, {count: 12});
   await expect(loadMore).toBeVisible();
 
@@ -175,6 +198,7 @@ const assertFilterInteraction = async (page) => {
   await expect(activeFilter).toHaveCount(1);
   await expect(resultCopy).toHaveText('선택한 조건의 작업 사례입니다.');
   await expect(resultCount).toHaveText('한글 완성본 조건: 작업 사례 10건');
+  await assertVisuallyHiddenResultCount(resultCount);
   await assertVisibleCards(page, {count: 10, mode: 'localized-only'});
   await expect(loadMore).toBeHidden();
 
@@ -185,6 +209,7 @@ const assertFilterInteraction = async (page) => {
   await expect(activeFilter).toHaveCount(1);
   await expect(resultCopy).toHaveText('선택한 조건의 작업 사례입니다.');
   await expect(resultCount).toHaveText('BEFORE / AFTER 조건: 작업 사례 28건');
+  await assertVisuallyHiddenResultCount(resultCount);
   await assertVisibleCards(page, {count: 12, mode: 'before-after'});
   await expect(loadMore).toBeVisible();
 
@@ -203,6 +228,7 @@ const assertFilterInteraction = async (page) => {
   await expect(activeFilter).toHaveCount(1);
   await expect(resultCopy).toHaveText('작업 사례를 살펴보세요.');
   await expect(resultCount).toHaveText('전체 조건: 작업 사례 38건');
+  await assertVisuallyHiddenResultCount(resultCount);
   await assertVisibleCards(page, {count: 12});
   await expect(loadMore).toBeVisible();
 };

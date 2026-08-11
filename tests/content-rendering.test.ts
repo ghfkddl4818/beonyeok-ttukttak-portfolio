@@ -143,7 +143,13 @@ describe('navigation, ordering and progressive interaction', () => {
     expect(hub).toContain('작업 사례를 살펴보세요.');
     expect(hub).not.toContain('38개 작업 사례');
     expect(hub).toContain('data-result-copy');
-    expect(hub).toMatch(/data-result-count[^>]*aria-live="polite"/);
+    const resultCountTag = hub.match(/<[^>]*data-result-count[^>]*>/)?.[0];
+    expect(resultCountTag).toMatch(/class="[^"]*\bvisually-hidden\b[^"]*"/);
+    expect(resultCountTag).toMatch(/aria-live="polite"/);
+    const seoDescription = hub.match(/<meta name="description" content="([^"]+)">/)?.[1];
+    expect(seoDescription).toBe('중국 상세페이지의 BEFORE / AFTER와 한글 완성본 작업 사례를 제품군별로 살펴보세요.');
+    expect(seoDescription).not.toMatch(/\d+\s*개/);
+    expect(seoDescription).not.toContain('38개 작업 사례');
     const buttonLabels = [...hub.matchAll(/<button[^>]*data-filter[^>]*>([^<]+)<\/button>/g)].map((match) => match[1].trim());
     expect(buttonLabels).toEqual([
       '전체', 'BEFORE / AFTER', '한글 완성본',
