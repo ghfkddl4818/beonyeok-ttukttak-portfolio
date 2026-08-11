@@ -194,7 +194,9 @@ describe('navigation, ordering and progressive interaction', () => {
   it('server-renders all 38 cards and enhances with native filters and 12-card batches', () => {
     const hub = pages.get('work/index.html')!;
     expect(hub.match(/data-work-id=/g)).toHaveLength(38);
-    expect(hub).toContain('작업 사례를 살펴보세요.');
+    expect(hub).toContain('<p class="result-copy" data-result-copy>작업 사례를 살펴보세요</p>');
+    expect(hub).not.toContain('작업 사례를 살펴보세요.');
+    expect(hub).not.toContain('선택한 조건의 작업 사례입니다.');
     expect(hub).not.toContain('38개 작업 사례');
     expect(hub).toContain('data-result-copy');
     const resultCountTag = hub.match(/<[^>]*data-result-count[^>]*>/)?.[0];

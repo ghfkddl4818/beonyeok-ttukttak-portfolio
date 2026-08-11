@@ -203,7 +203,7 @@ const assertFilterInteraction = async (page) => {
   const resultCount = page.locator('[data-result-count]');
   const loadMore = page.getByRole('button', {name: '더보기', exact: true});
   await expect(page.locator('[data-work-id]')).toHaveCount(38);
-  await expect(resultCopy).toHaveText('작업 사례를 살펴보세요.');
+  await expect(resultCopy).toHaveText('작업 사례를 살펴보세요');
   await expect(resultCount).toHaveText('전체 조건: 작업 사례 38건');
   await assertVisuallyHiddenResultCount(resultCount);
   await assertVisibleCards(page, {count: 12});
@@ -214,7 +214,7 @@ const assertFilterInteraction = async (page) => {
   await page.keyboard.press('Enter');
   await expect(localized).toHaveAttribute('aria-pressed', 'true');
   await expect(activeFilter).toHaveCount(1);
-  await expect(resultCopy).toHaveText('선택한 조건의 작업 사례입니다.');
+  await expect(resultCopy).toHaveText('선택한 조건의 작업 사례입니다');
   await expect(resultCount).toHaveText('한글 완성본 조건: 작업 사례 10건');
   await assertVisuallyHiddenResultCount(resultCount);
   await assertVisibleCards(page, {count: 10, mode: 'localized-only'});
@@ -225,7 +225,7 @@ const assertFilterInteraction = async (page) => {
   await page.keyboard.press('Space');
   await expect(beforeAfter).toHaveAttribute('aria-pressed', 'true');
   await expect(activeFilter).toHaveCount(1);
-  await expect(resultCopy).toHaveText('선택한 조건의 작업 사례입니다.');
+  await expect(resultCopy).toHaveText('선택한 조건의 작업 사례입니다');
   await expect(resultCount).toHaveText('BEFORE / AFTER 조건: 작업 사례 28건');
   await assertVisuallyHiddenResultCount(resultCount);
   await assertVisibleCards(page, {count: 12, mode: 'before-after'});
@@ -239,12 +239,26 @@ const assertFilterInteraction = async (page) => {
   await assertVisibleCards(page, {count: 28, mode: 'before-after'});
   await expect(loadMore).toBeHidden();
 
+  const industrial = page.locator(
+    '[data-filter][data-filter-type="category"][data-filter-value="산업·공구"]',
+  );
+  await expect(industrial).toHaveCount(1);
+  await industrial.focus();
+  await page.keyboard.press('Enter');
+  await expect(industrial).toHaveAttribute('aria-pressed', 'true');
+  await expect(activeFilter).toHaveCount(1);
+  await expect(resultCopy).toHaveText('선택한 조건의 작업 사례입니다');
+  await expect(resultCount).toHaveText('산업·공구 조건: 작업 사례 5건');
+  await assertVisuallyHiddenResultCount(resultCount);
+  await assertVisibleCards(page, {count: 5, category: '산업·공구'});
+  await expect(loadMore).toBeHidden();
+
   const all = page.getByRole('button', {name: '전체', exact: true});
   await all.focus();
   await page.keyboard.press('Enter');
   await expect(all).toHaveAttribute('aria-pressed', 'true');
   await expect(activeFilter).toHaveCount(1);
-  await expect(resultCopy).toHaveText('작업 사례를 살펴보세요.');
+  await expect(resultCopy).toHaveText('작업 사례를 살펴보세요');
   await expect(resultCount).toHaveText('전체 조건: 작업 사례 38건');
   await assertVisuallyHiddenResultCount(resultCount);
   await assertVisibleCards(page, {count: 12});
