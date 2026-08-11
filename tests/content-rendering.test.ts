@@ -82,20 +82,20 @@ describe('static route and semantic contract', () => {
       '작업 사례 보기',
       'Instagram에서 문의하기',
       '스마트스토어·쿠팡 셀러용 상세페이지',
-      '이미 완성된 상세페이지 디자인은 그대로 두고, 현지 구매자에게 맞는 번역과 카피로 바꿔드립니다.',
+      '이미 완성된 상세페이지 디자인은 살리고, 한국 판매에 맞는 번역과 카피로 바꿉니다.',
       '20,000px까지',
-      '1만원',
+      '1만 원',
       '20,000px 초과',
-      '1.5만원',
+      '1.5만 원',
       '당일~익일',
-      '첫 거래 시 완성본 확인 후 결제',
-      '상품 링크와 원하는 결과 언어를 보내주세요',
+      '첫 거래 · 완성본 확인 후 결제',
+      '상품 링크와 원하는 결과 언어를 보내주세요.',
       '페이지 길이를 확인한 뒤 금액과 일정을 안내합니다.',
       '완성본을 확인한 뒤 첫 거래 비용을 결제합니다.',
       '상품 링크와 결과 언어를 DM으로 보내주세요',
     ]) expect(home).toContain(copy);
     const all = [...pages.values()].join('\n');
-    for (const forbidden of ['번역한 상품 링크', '최저가', '매출 상승', '전환율', '고객 수', '누적 주문']) {
+    for (const forbidden of ['번역할 상품 링크', '최저가', '매출 상승', '전환율', '고객 수', '누적 주문']) {
       expect(all).not.toContain(forbidden);
     }
     const availabilityStart = `<section class="metrics-band" aria-label="${homeAvailability.ariaLabel}">`;
