@@ -5,15 +5,12 @@ import {withBase} from '../src/lib/paths';
 
 describe('homeAvailability', () => {
   it('defines the stable availability structure in display order', () => {
-    expect(homeAvailability.ariaLabel).toBe('이번 주 작업 접수 현황');
-    expect(Array.isArray(homeAvailability.items)).toBe(true);
-    expect(homeAvailability.items).toHaveLength(3);
-    for (const item of homeAvailability.items) {
-      expect(item.value.trim()).not.toBe('');
-      expect(item.label.trim()).not.toBe('');
-      expect(typeof item.emphasized).toBe('boolean');
-    }
-    expect(homeAvailability.items.map(({emphasized}) => emphasized)).toEqual([false, true, false]);
+    expect(homeAvailability.ariaLabel).toBe('작업 문의 안내');
+    expect(homeAvailability.items).toEqual([
+      {value: '현재 접수 중', label: '상세페이지 번역 가능', emphasized: false},
+      {value: '링크 + 결과 언어', label: 'DM으로 보내주세요', emphasized: true},
+      {value: '일정 안내', label: '확인 후 금액·일정 안내', emphasized: false},
+    ]);
   });
 });
 

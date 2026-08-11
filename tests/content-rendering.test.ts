@@ -79,18 +79,23 @@ describe('static route and semantic contract', () => {
     const home = pages.get('index.html')!;
     for (const copy of [
       '중국 상세페이지, 한국에서 바로 쓸 수 있게.',
-      '타오바오·1688 상세페이지의 번역부터 판매용 카피 정리와 이미지 반영까지.',
       '작업 사례 보기',
       'Instagram에서 문의하기',
       '스마트스토어·쿠팡 셀러용 상세페이지',
-      '타오바오·1688 번역 · 상세페이지 카피 교체',
-      '20,000px 이내 9,900~15,000원',
+      '이미 완성된 상세페이지 디자인은 그대로 두고, 현지 구매자에게 맞는 번역과 카피로 바꿔드립니다.',
+      '20,000px까지',
+      '1만원',
+      '20,000px 초과',
+      '1.5만원',
       '당일~익일',
-      '첫 거래 · 완성본 확인 후 결제',
-      '상품 링크를 DM으로 보내주세요',
+      '첫 거래 시 완성본 확인 후 결제',
+      '상품 링크와 원하는 결과 언어를 보내주세요',
+      '페이지 길이를 확인한 뒤 금액과 일정을 안내합니다.',
+      '완성본을 확인한 뒤 첫 거래 비용을 결제합니다.',
+      '상품 링크와 결과 언어를 DM으로 보내주세요',
     ]) expect(home).toContain(copy);
     const all = [...pages.values()].join('\n');
-    for (const forbidden of ['번역할 상품 링크', '최저가', '매출 상승', '전환율', '고객 수', '누적 주문']) {
+    for (const forbidden of ['번역한 상품 링크', '최저가', '매출 상승', '전환율', '고객 수', '누적 주문']) {
       expect(all).not.toContain(forbidden);
     }
     const availabilityStart = `<section class="metrics-band" aria-label="${homeAvailability.ariaLabel}">`;
@@ -109,9 +114,14 @@ describe('static route and semantic contract', () => {
       expect(nextItem, item.value).toBeGreaterThan(itemCursor);
       itemCursor = nextItem;
     }
-    for (const removed of ['정리된 작업 사례', '원본·번역 연결 가능', '한글 완성본 사례']) {
-      expect(home).not.toContain(removed);
-    }
+    for (const removed of [
+      '20,000px 이내 9,900~15,000원',
+      '이번 주 순차 작업 일정',
+      '상품 링크와 원하는 작업 범위를 보내주세요',
+      '정리 후 작업 여부',
+      '원본·번역 연결 가능',
+      '최근 완성본 여부',
+    ]) expect(home).not.toContain(removed);
   });
 });
 
