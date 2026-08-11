@@ -46,6 +46,10 @@ const approvedCoralDeclarations = new Map([
   ['.metrics .metric-accent strong|color', {token: '--coral', value: 'var(--coral)'}],
 ]);
 
+const normalizeCoralValue = (value: string) => value
+  .replace(/\s+/g, ' ')
+  .replace(/var\(\s*(--coral(?:-ink)?)\s*\)/g, 'var($1)');
+
 const coralScopeViolations = (css: string): string[] => {
   const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)];
   const approvedCounts = new Map([...approvedCoralDeclarations.keys()].map((key) => [key, 0]));
@@ -58,9 +62,9 @@ const coralScopeViolations = (css: string): string[] => {
 
       const declarationViolations: string[] = [];
       const normalizedProperty = property.trim().toLowerCase();
-      const normalizedValue = value.replace(/\s+/g, ' ');
+      const normalizedValue = normalizeCoralValue(value);
       const approved = approvedCoralDeclarations.get(`${selector}|${normalizedProperty}`);
-      for (const token of value.matchAll(/var\((--coral(?:-ink)?)\)/g)) {
+      for (const token of value.matchAll(/var\(\s*(--coral(?:-ink)?)\s*\)/g)) {
         if (approved?.token === token[1] && approved.value === normalizedValue) {
           const key = `${selector}|${normalizedProperty}`;
           approvedCounts.set(key, approvedCounts.get(key)! + 1);
@@ -340,6 +344,7 @@ describe('work imagery and relationship rendering', () => {
       .price-value { color: var(--coral-ink); background: var(--coral-ink); }
       .metrics .metric-accent strong { color: var(--coral); }
       body { color: var(--coral); }
+      .eyebrow { color: var( --coral ); }
       .mobile-instagram-cta { background: var(--coral-ink); }
       .filters { border-color: #FF5B3F; }
       .metrics-band { background: #B83422; }
@@ -348,11 +353,22 @@ describe('work imagery and relationship rendering', () => {
       '.service-note must not consume --coral from color',
       '.price-value must not consume --coral-ink from background',
       'body must not consume --coral',
+      '.eyebrow must not consume --coral',
       '.mobile-instagram-cta must not consume --coral-ink',
       '.filters must not use raw #FF5B3F',
       '.metrics-band must not use raw #B83422',
       '.brand-period color must declare --coral exactly once',
     ]);
+  });
+
+  it('accepts whitespace-only formatting differences in approved coral declarations', () => {
+    expect(coralScopeViolations(`
+      :root { --coral: #FF5B3F; --coral-ink: #B83422; }
+      .brand-period { color: var( --coral ); }
+      .service-note { border-top: 4px   solid var( --coral ); }
+      .price-value { color: var( --coral-ink ); }
+      .metrics .metric-accent strong { color: var( --coral ); }
+    `)).toEqual([]);
   });
 });
 
