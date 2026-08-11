@@ -136,6 +136,24 @@ const assertCtas = async (page, expectedCount) => {
   }
 };
 
+const assertConversionUx = async (page, viewport, route) => {
+  const sticky = page.getByRole('link', {name: 'Instagram에서 상품 링크 보내기', exact: true, includeHidden: true});
+  if (route.kind === 'not-found') {
+    await expect(sticky).toHaveCount(0);
+    return;
+  }
+  await expect(sticky).toHaveAttribute('href', INSTAGRAM_URL);
+  await expect(sticky).toHaveAttribute('target', '_blank');
+  await expect(sticky).toHaveAttribute('rel', 'noopener noreferrer');
+  if (viewport.width <= 580) {
+    await expect(sticky).toBeVisible();
+    await expect(sticky).toHaveCSS('position', 'fixed');
+    expect(await page.locator('body').evaluate((body) => Number.parseFloat(getComputedStyle(body).paddingBottom))).toBeGreaterThan(70);
+  } else {
+    await expect(sticky).toBeHidden();
+  }
+};
+
 const assertExactImageAlts = async (page, expected) => {
   const images = page.locator('img.work-image');
   await expect(images).toHaveCount(expected.length);
@@ -250,8 +268,17 @@ for (const viewport of VIEWPORTS) {
         await assertNoOverflow(page);
         await assertMotionAndMediaContract(page);
         await assertCtas(page, route.ctaCount);
+        await assertConversionUx(page, viewport, route);
         await assertExactImageAlts(page, expectedAltSequence(route));
-        if (route.kind === 'hub') await assertFilterInteraction(page);
+        if (route.kind === 'hub') {
+          await assertFilterInteraction(page);
+          if (viewport.width === 390) {
+            const filters = page.locator('.filters');
+            expect(await filters.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
+            await expect(page.locator('.work-card-body > p').first()).toBeHidden();
+            await expect(page.locator('.work-card-body .text-link').first()).toHaveCSS('min-height', '44px');
+          }
+        }
       });
     }
   });

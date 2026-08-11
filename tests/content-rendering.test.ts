@@ -180,8 +180,18 @@ describe('navigation, ordering and progressive interaction', () => {
       expect(link).toContain(`href="${instagram}"`);
       expect(link).toContain('target="_blank"');
       expect(link).toContain('rel="noopener noreferrer"');
-      expect(link).toMatch(/aria-label="Instagram에서 문의하기"/);
+      expect(['Instagram에서 문의하기', 'Instagram에서 상품 링크 보내기']).toContain(attrs(link)['aria-label']);
     }
+  });
+
+  it('renders one mobile Instagram conversion CTA on every CTA-bearing route', () => {
+    for (const path of ['index.html', 'work/index.html', ...works.map(({slug}) => `work/${slug}/index.html`)]) {
+      const html = pages.get(path)!;
+      expect(html.match(/class="mobile-instagram-cta"/g), path).toHaveLength(1);
+      expect(html, path).toContain('aria-label="Instagram에서 상품 링크 보내기"');
+      expect(html, path).toContain('상품 링크 보내기');
+    }
+    expect(pages.get('404.html')).not.toContain('mobile-instagram-cta');
   });
 
   it('provides a click-only, keyboard-accessible handle copy control with status feedback', () => {

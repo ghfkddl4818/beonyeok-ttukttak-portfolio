@@ -103,6 +103,7 @@ h3 { margin: 12px 0; font-size: 1.35rem; }
 .instagram-cta h2 { max-width: 620px; }
 .instagram-cta p { margin-bottom: 0; color: var(--muted); }
 .copy-status { display: block; min-height: 1.6em; width: 100%; color: var(--muted); font-size: 0.88rem; }
+.mobile-instagram-cta { display: none; }
 
 .page-intro { padding-bottom: 48px; }
 .work-browser { padding-bottom: 24px; }
@@ -140,6 +141,7 @@ h3 { margin: 12px 0; font-size: 1.35rem; }
 }
 
 @media (max-width: 580px) {
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .shell { width: min(100% - 28px, 1120px); }
   .section-space { padding-block: 54px; }
   .header-inner { min-height: 64px; }
@@ -154,5 +156,38 @@ h3 { margin: 12px 0; font-size: 1.35rem; }
   .section-heading { align-items: flex-start; flex-direction: column; }
   .work-grid, .featured-grid, .comparison-columns { grid-template-columns: 1fr; }
   .instagram-cta { padding: 24px 18px; }
+  .mobile-instagram-cta {
+    position: fixed;
+    z-index: 20;
+    right: 14px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 14px;
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--ink-deep);
+    padding: 12px 18px;
+    background: var(--ink-deep);
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 800;
+    box-shadow: 0 10px 28px rgb(11 12 14 / 22%);
+  }
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -14px;
+    padding-inline: 14px;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters button { flex: 0 0 auto; }
+  .work-card-body > p { display: none; }
+  .work-card-body .text-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
   .group-heading { align-items: flex-start; flex-direction: column; }
 }
