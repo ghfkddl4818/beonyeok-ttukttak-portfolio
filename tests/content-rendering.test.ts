@@ -39,35 +39,54 @@ const escapeHtmlText = (value: string) => value.replace(/[&<>'"]/g, (character) 
 
 const sha256 = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex').toUpperCase();
 
-const approvedCoralConsumers = new Map([
-  ['.brand-period', '--coral'],
-  ['.service-note', '--coral'],
-  ['.price-value', '--coral-ink'],
-  ['.metrics .metric-accent strong', '--coral'],
+const approvedCoralDeclarations = new Map([
+  ['.brand-period|color', {token: '--coral', value: 'var(--coral)'}],
+  ['.service-note|border-top', {token: '--coral', value: '4px solid var(--coral)'}],
+  ['.price-value|color', {token: '--coral-ink', value: 'var(--coral-ink)'}],
+  ['.metrics .metric-accent strong|color', {token: '--coral', value: 'var(--coral)'}],
 ]);
 
 const coralScopeViolations = (css: string): string[] => {
   const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)];
-  return rules.flatMap(([, rawSelector, body]) => {
+  const approvedCounts = new Map([...approvedCoralDeclarations.keys()].map((key) => [key, 0]));
+  const violations = rules.flatMap(([, rawSelector, body]) => {
     const selector = rawSelector.trim().replace(/\s+/g, ' ');
     return body.split(';').flatMap((rawDeclaration) => {
       const [property, ...valueParts] = rawDeclaration.split(':');
       const value = valueParts.join(':').trim();
       if (!property || !value) return [];
 
-      const violations: string[] = [];
+      const declarationViolations: string[] = [];
+      const normalizedProperty = property.trim().toLowerCase();
+      const normalizedValue = value.replace(/\s+/g, ' ');
+      const approved = approvedCoralDeclarations.get(`${selector}|${normalizedProperty}`);
       for (const token of value.matchAll(/var\((--coral(?:-ink)?)\)/g)) {
-        if (approvedCoralConsumers.get(selector) !== token[1]) violations.push(`${selector} must not consume ${token[1]}`);
+        if (approved?.token === token[1] && approved.value === normalizedValue) {
+          const key = `${selector}|${normalizedProperty}`;
+          approvedCounts.set(key, approvedCounts.get(key)! + 1);
+        } else if ([...approvedCoralDeclarations.keys()].some((key) => key.startsWith(`${selector}|`))) {
+          declarationViolations.push(`${selector} must not consume ${token[1]} from ${normalizedProperty}`);
+        } else {
+          declarationViolations.push(`${selector} must not consume ${token[1]}`);
+        }
       }
       for (const rawColor of value.matchAll(/#(?:FF5B3F|B83422)/gi)) {
         const expectedProperty = rawColor[0].toUpperCase() === '#FF5B3F' ? '--coral' : '--coral-ink';
-        if (selector !== ':root' || property.trim() !== expectedProperty || value.toUpperCase() !== rawColor[0].toUpperCase()) {
-          violations.push(`${selector} must not use raw ${rawColor[0].toUpperCase()}`);
+        if (selector !== ':root' || normalizedProperty !== expectedProperty || value.toUpperCase() !== rawColor[0].toUpperCase()) {
+          declarationViolations.push(`${selector} must not use raw ${rawColor[0].toUpperCase()}`);
         }
       }
-      return violations;
+      return declarationViolations;
     });
   });
+  for (const [key, count] of approvedCounts) {
+    if (count !== 1) {
+      const [selector, property] = key.split('|');
+      const {token} = approvedCoralDeclarations.get(key)!;
+      violations.push(`${selector} ${property} must declare ${token} exactly once`);
+    }
+  }
+  return violations;
 };
 
 beforeAll(async () => {
@@ -316,17 +335,23 @@ describe('work imagery and relationship rendering', () => {
   it('rejects coral leaks outside the approved declarations', () => {
     const violations = coralScopeViolations(`
       :root { --coral: #FF5B3F; --coral-ink: #B83422; }
-      .brand-period { color: var(--coral); }
+      .brand-period { color: var(--coral); color: var(--coral); }
+      .service-note { border-top: 4px solid var(--coral); color: var(--coral); }
+      .price-value { color: var(--coral-ink); background: var(--coral-ink); }
+      .metrics .metric-accent strong { color: var(--coral); }
       body { color: var(--coral); }
       .mobile-instagram-cta { background: var(--coral-ink); }
       .filters { border-color: #FF5B3F; }
       .metrics-band { background: #B83422; }
     `);
     expect(violations).toEqual([
+      '.service-note must not consume --coral from color',
+      '.price-value must not consume --coral-ink from background',
       'body must not consume --coral',
       '.mobile-instagram-cta must not consume --coral-ink',
       '.filters must not use raw #FF5B3F',
       '.metrics-band must not use raw #B83422',
+      '.brand-period color must declare --coral exactly once',
     ]);
   });
 });
