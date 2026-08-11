@@ -270,6 +270,16 @@ describe('work imagery and relationship rendering', () => {
     expect(rule).toMatch(/word-break:\s*keep-all\s*;/);
     expect(rule).toMatch(/overflow-wrap:\s*anywhere\s*;/);
   });
+
+  it('uses coral only for the intended brand accents and price emphasis', async () => {
+    const css = await readFile(resolve(repoRoot, 'src/styles/global.css'), 'utf8');
+    expect(css).toContain('--coral: #FF5B3F;');
+    expect(css).toContain('--coral-ink: #B83422;');
+    expect(css).toMatch(/\.price-value\s*\{[^}]*color:\s*var\(--coral-ink\)/s);
+    expect(css).toMatch(/\.brand-period\s*\{[^}]*color:\s*var\(--coral\)/s);
+    expect(css).toMatch(/\.service-note\s*\{[^}]*border-top:\s*4px solid var\(--coral\)/s);
+    expect(css).toMatch(/\.metrics \.metric-accent strong\s*\{[^}]*color:\s*var\(--coral\)/s);
+  });
 });
 
 describe('SEO, 404 and public support contracts', () => {
