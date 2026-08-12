@@ -372,6 +372,16 @@ describe('work imagery and relationship rendering', () => {
       .metrics .metric-accent strong { color: var( --coral ); }
     `)).toEqual([]);
   });
+
+  it('keeps the home hierarchy compact and the profile accent restrained', async () => {
+    const css = await readFile(resolve(repoRoot, 'src/styles/global.css'), 'utf8');
+    expect(css).toContain('--profile-accent: #5968A8;');
+    expect(css).toContain('--profile-accent-strong: #394778;');
+    expect(css).toMatch(/h1\s*\{[^}]*font-size:\s*clamp\(2\.25rem,\s*5vw,\s*4\.25rem\)/s);
+    expect(css).toMatch(/\.metrics strong\s*\{[^}]*font-size:\s*clamp\(1\.625rem,\s*3vw,\s*2rem\)/s);
+    expect(css).toMatch(/@media \(max-width:\s*580px\)[\s\S]*?h1\s*\{[^}]*font-size:\s*clamp\(2\.125rem,\s*10vw,\s*2\.375rem\)/s);
+    expect(css).toMatch(/@media \(max-width:\s*580px\)[\s\S]*?\.metrics strong\s*\{[^}]*font-size:\s*clamp\(1\.25rem,\s*6vw,\s*1\.5rem\)/s);
+  });
 });
 
 describe('SEO, 404 and public support contracts', () => {
