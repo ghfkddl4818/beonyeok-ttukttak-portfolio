@@ -10,6 +10,7 @@ export const EXPECTED_ORIGIN = 'https://ghfkddl4818.github.io/beonyeok-ttukttak-
 const EXPECTED_HOST_ORIGIN = 'https://ghfkddl4818.github.io';
 const EXPECTED_BASE_PATH = '/beonyeok-ttukttak-portfolio/';
 const INSTAGRAM_URL = 'https://www.instagram.com/beonyeok.ttukttak/';
+const KAKAO_URL = 'https://open.kakao.com/o/suADshri';
 const DEFAULT_TIMEOUT_MS = 15_000;
 const DEFAULT_OVERALL_TIMEOUT_MS = 10 * 60_000;
 const MAX_OVERALL_TIMEOUT_MS = 15 * 60_000;
@@ -90,7 +91,7 @@ const safeReference = (rawValue, {documentUrl, origin, kind}) => {
     throw deployedError('reference', 'reference-components');
   }
   if (resolved.origin !== new URL(origin).origin) {
-    if (kind === 'navigation' && resolved.href === INSTAGRAM_URL) return null;
+    if (kind === 'navigation' && [INSTAGRAM_URL, KAKAO_URL].includes(resolved.href)) return null;
     throw deployedError('reference', 'cross-origin-reference');
   }
   if (!resolved.pathname.startsWith(EXPECTED_BASE_PATH) || resolved.pathname.includes('//')) {

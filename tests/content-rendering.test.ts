@@ -134,7 +134,8 @@ describe('static route and semantic contract', () => {
     for (const copy of [
       '중국 상세페이지, 한국에서 바로 쓸 수 있게.',
       '작업 사례 보기',
-      'Instagram에서 문의하기',
+      '카카오톡으로 문의',
+      '인스타그램 작업 사례',
       '스마트스토어·쿠팡 셀러용 상세페이지',
       '이미 완성된 상세페이지 디자인은 살리고, 한국 판매에 맞는 번역과 카피로 바꿉니다.',
       '20,000px까지',
@@ -146,7 +147,7 @@ describe('static route and semantic contract', () => {
       '상품 링크와 원하는 결과 언어를 보내주세요.',
       '페이지 길이를 확인한 뒤 금액과 일정을 안내합니다.',
       '완성본을 확인한 뒤 첫 거래 비용을 결제합니다.',
-      '상품 링크와 결과 언어를 DM으로 보내주세요',
+      '상품 링크와 결과 언어를 카카오톡으로 보내주세요',
     ]) expect(home).toContain(copy);
     const all = [...pages.values()].join('\n');
     for (const forbidden of ['번역할 상품 링크', '최저가', '매출 상승', '전환율', '고객 수', '누적 주문']) {
@@ -236,16 +237,16 @@ describe('navigation, ordering and progressive interaction', () => {
       expect(link).toContain(`href="${instagram}"`);
       expect(link).toContain('target="_blank"');
       expect(link).toContain('rel="noopener noreferrer"');
-      expect(['Instagram에서 문의하기', 'Instagram에서 상품 링크 보내기']).toContain(attrs(link)['aria-label']);
+      expect(attrs(link)['aria-label']).toBe('인스타그램 작업 사례');
     }
   });
 
-  it('renders one mobile Instagram conversion CTA on every CTA-bearing route', () => {
+  it('renders one mobile Kakao conversion CTA on every CTA-bearing route', () => {
     for (const path of ['index.html', 'work/index.html', ...works.map(({slug}) => `work/${slug}/index.html`)]) {
       const html = pages.get(path)!;
       expect(html.match(/class="mobile-instagram-cta"/g), path).toHaveLength(1);
-      expect(html, path).toContain('aria-label="Instagram에서 상품 링크 보내기"');
-      expect(html, path).toContain('상품 링크 보내기');
+      expect(html, path).toContain('href="https://open.kakao.com/o/suADshri"');
+      expect(html, path).toContain('aria-label="카카오톡으로 문의"');
     }
     expect(pages.get('404.html')).not.toContain('mobile-instagram-cta');
   });

@@ -126,7 +126,7 @@ const assertAxe = async (page) => {
 };
 
 const assertCtas = async (page, expectedCount) => {
-  const ctas = page.getByRole('link', {name: 'Instagram에서 문의하기', exact: true});
+  const ctas = page.getByRole('link', {name: '인스타그램 작업 사례', exact: true});
   await expect(ctas).toHaveCount(expectedCount);
   for (let index = 0; index < expectedCount; index += 1) {
     const cta = ctas.nth(index);
@@ -137,12 +137,12 @@ const assertCtas = async (page, expectedCount) => {
 };
 
 const assertConversionUx = async (page, viewport, route) => {
-  const sticky = page.getByRole('link', {name: 'Instagram에서 상품 링크 보내기', exact: true, includeHidden: true});
+  const sticky = page.locator('.mobile-instagram-cta');
   if (route.kind === 'not-found') {
     await expect(sticky).toHaveCount(0);
     return;
   }
-  await expect(sticky).toHaveAttribute('href', INSTAGRAM_URL);
+  await expect(sticky).toHaveAttribute('href', 'https://open.kakao.com/o/suADshri');
   await expect(sticky).toHaveAttribute('target', '_blank');
   await expect(sticky).toHaveAttribute('rel', 'noopener noreferrer');
   if (viewport.width <= 580) {

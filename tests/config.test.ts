@@ -8,7 +8,7 @@ describe('homeAvailability', () => {
     expect(homeAvailability.ariaLabel).toBe('작업 문의 안내');
     expect(homeAvailability.items).toEqual([
       {value: '현재 접수 중', label: '상세페이지 번역 의뢰', emphasized: false},
-      {value: '링크 + 결과 언어', label: 'DM으로 보내주세요', emphasized: true},
+      {value: '링크 + 결과 언어', label: '카카오톡으로 보내주세요', emphasized: true},
       {value: '당일 안내', label: '확인 후 금액·일정 안내', emphasized: false},
     ]);
   });
