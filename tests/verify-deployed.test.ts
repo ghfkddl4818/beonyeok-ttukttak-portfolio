@@ -1,4 +1,5 @@
 // @ts-nocheck -- HTTP fixtures exercise the runtime verifier without Node types in Astro's tsconfig.
+import {readFileSync} from 'node:fs';
 import {readFile} from 'node:fs/promises';
 
 import {describe, expect, it} from 'vitest';
@@ -18,7 +19,7 @@ const INSTAGRAM = 'https://www.instagram.com/beonyeok.ttukttak/';
 const textEncoder = new TextEncoder();
 
 const detailUrls = works.map(({slug}) => `${ORIGIN}work/${slug}/`);
-const sitemapUrls = [ORIGIN, `${ORIGIN}work/`, ...detailUrls];
+const sitemapUrls = [ORIGIN, `${ORIGIN}translation/`, `${ORIGIN}work/`, ...detailUrls];
 const sourceUrls = [...new Set(works.flatMap((work) => {
   const images = work.mode === 'before-after'
     ? work.comparisonGroups.flatMap((group) => [...group.before, ...group.after])
@@ -35,7 +36,7 @@ const htmlFor = (canonical, extra = '') => `<!doctype html>
 <meta property="og:title" content="번역뚝딱">
 <meta property="og:description" content="중국 상세페이지 번역 포트폴리오">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${ORIGIN}og.png">
+<meta property="og:image" content="${ORIGIN}${canonical===ORIGIN?'media/share.webp':'og.png'}">
 </head><body><main><h1>번역뚝딱.</h1>${extra}</main></body></html>`;
 
 const bytesOf = (body) => body instanceof Uint8Array ? body : textEncoder.encode(String(body));
@@ -97,6 +98,7 @@ const createFixture = () => {
   const put = (url, body, contentType, extra = {}) => records.set(url, {body, contentType, ...extra});
 
   put(ORIGIN, htmlFor(ORIGIN, `<link rel="stylesheet" href="${ORIGIN}_astro/site.abcdefgh.css"><script src="${ORIGIN}_astro/site.abcdefgh.js"></script><a href="${INSTAGRAM}">Instagram</a><a href="https://open.kakao.com/o/suADshri">카카오톡으로 문의</a>`), 'text/html; charset=utf-8');
+  put(`${ORIGIN}translation/`, htmlFor(`${ORIGIN}translation/`), 'text/html; charset=utf-8');
   put(`${ORIGIN}work/`, htmlFor(`${ORIGIN}work/`), 'text/html; charset=utf-8');
   for (const url of detailUrls) put(url, htmlFor(url), 'text/html; charset=utf-8');
   put(`${ORIGIN}404.html`, htmlFor(`${ORIGIN}404.html`, '<meta name="robots" content="noindex">'), 'text/html; charset=utf-8');
@@ -104,6 +106,7 @@ const createFixture = () => {
   put(`${ORIGIN}robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}sitemap.xml\n`, 'text/plain; charset=utf-8');
   put(`${ORIGIN}fonts/WantedSansVariable.woff2`, new Uint8Array([1, 2, 3]), 'font/woff2');
   put(`${ORIGIN}fonts/WantedSans-OFL.txt`, 'SIL OPEN FONT LICENSE Version 1.1\n', 'text/plain; charset=utf-8');
+  put(`${ORIGIN}media/share.webp`, readFileSync(new URL('../public/media/share.webp', import.meta.url)), 'image/webp');
   put(`${ORIGIN}og.png`, new Uint8Array([137, 80, 78, 71]), 'image/png');
   put(`${ORIGIN}_astro/site.abcdefgh.css`, `@font-face{src:url("${ORIGIN}fonts/WantedSansVariable.woff2") format("woff2")}`, 'text/css; charset=utf-8');
   put(`${ORIGIN}_astro/site.abcdefgh.js`, 'document.documentElement.dataset.ready="true";', 'text/javascript; charset=utf-8');
@@ -180,7 +183,7 @@ describe('reference parsing', () => {
       `${ORIGIN}_astro/site.abcdefgh.css`,
       `${ORIGIN}work/item/a-w480.webp`,
       `${ORIGIN}work/item/a-w768.webp`,
-      `${ORIGIN}og.png`,
+      `${ORIGIN}media/share.webp`,
     ]));
     expect(collectCssReferences(`@import "${ORIGIN}_astro/more.abcdefgh.css";a{background:url(${ORIGIN}og.png)}`, {documentUrl: `${ORIGIN}_astro/site.abcdefgh.css`, origin: ORIGIN})).toEqual([
       `${ORIGIN}_astro/more.abcdefgh.css`,
@@ -199,7 +202,7 @@ describe('bounded deployed HTTP verification', () => {
   it('verifies the full route, catalog asset, metadata and missing-route contract', async () => {
     const fixture = createFixture();
     const result = await verifyFixture(fixture);
-    expect(result).toMatchObject({html: 41, sitemapUrls: 40, catalogWorks: 38, catalogAssets: 468, missingStatus: 404});
+    expect(result).toMatchObject({html: 42, sitemapUrls: 41, catalogWorks: 38, catalogAssets: 468, missingStatus: 404});
     expect(fixture.requests.every(({options}) => options.redirect === 'manual')).toBe(true);
     expect(new Set(fixture.requests.map(({url}) => url)).size).toBe(fixture.requests.length);
     for (const url of sourceUrls) expect(fixture.requests.some((request) => request.url === url)).toBe(true);

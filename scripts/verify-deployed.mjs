@@ -91,7 +91,7 @@ const safeReference = (rawValue, {documentUrl, origin, kind}) => {
     throw deployedError('reference', 'reference-components');
   }
   if (resolved.origin !== new URL(origin).origin) {
-    if (kind === 'navigation' && [INSTAGRAM_URL, KAKAO_URL].includes(resolved.href)) return null;
+    if (kind === 'navigation' && [INSTAGRAM_URL, KAKAO_URL, "https://commons.wikimedia.org/wiki/File:Fantastic_Contraption_-_Greg's_Monorail_Hugger.webm", 'https://creativecommons.org/licenses/by-sa/3.0/'].includes(resolved.href)) return null;
     throw deployedError('reference', 'cross-origin-reference');
   }
   if (!resolved.pathname.startsWith(EXPECTED_BASE_PATH) || resolved.pathname.includes('//')) {
@@ -216,6 +216,7 @@ const expectedTypesFor = (url) => {
     '.json': ['application/json'],
     '.webp': ['image/webp'],
     '.png': ['image/png'],
+    '.svg': ['image/svg+xml'],
     '.woff2': ['font/woff2'],
   })[extension] ?? (() => { throw deployedError('content-type', 'unknown-extension'); })();
 };
@@ -451,7 +452,7 @@ const verifyHtmlMetadata = (html, {canonical, origin, is404}) => {
   const ogImage = oneAttribute(html, {tag: 'meta', key: 'property', value: 'og:image', attribute: 'content', identity: 'og-image'});
   const ogTitle = oneAttribute(html, {tag: 'meta', key: 'property', value: 'og:title', attribute: 'content', identity: 'og-title'});
   const ogDescription = oneAttribute(html, {tag: 'meta', key: 'property', value: 'og:description', attribute: 'content', identity: 'og-description'});
-  if (ogUrl !== canonical || ogImage !== `${origin}og.png` || !ogTitle.trim() || !ogDescription.trim()) throw deployedError('metadata', 'og-contract');
+  if (ogUrl !== canonical || ogImage !== `${origin}${canonical===origin?'media/share.webp':'og.png'}` || !ogTitle.trim() || !ogDescription.trim()) throw deployedError('metadata', 'og-contract');
   if (is404) {
     const robots = tagAttributes(html, 'meta').filter(({attributes}) => (attributes.name ?? '').toLowerCase() === 'robots');
     if (robots.length !== 1 || !(robots[0].attributes.content ?? '').toLowerCase().split(/[\s,]+/).includes('noindex')) {
@@ -536,6 +537,7 @@ export async function verifyDeployed({
   };
   const htmlRoutes = [
     {url: normalizedOrigin, is404: false},
+    {url: `${normalizedOrigin}translation/`, is404: false},
     {url: `${normalizedOrigin}work/`, is404: false},
     ...catalog.map(({slug}) => ({url: `${normalizedOrigin}work/${slug}/`, is404: false})),
     {url: `${normalizedOrigin}404.html`, is404: true},

@@ -108,11 +108,12 @@ describe('static route and semantic contract', () => {
   it('emits home, hub, 38 exact details and one 404', () => {
     const expected = new Set([
       'index.html',
+      'translation/index.html',
       'work/index.html',
       '404.html',
       ...works.map(({slug}) => `work/${slug}/index.html`),
     ]);
-    expect(pages.size).toBe(41);
+    expect(pages.size).toBe(42);
     expect(new Set(pages.keys())).toEqual(expected);
     expect(works.filter(({mode}) => mode === 'before-after')).toHaveLength(28);
     expect(works.filter(({mode}) => mode === 'localized-only')).toHaveLength(10);
@@ -130,7 +131,7 @@ describe('static route and semantic contract', () => {
   });
 
   it('renders approved public-facing service copy and rejects unsupported claims', () => {
-    const home = pages.get('index.html')!;
+    const home = pages.get('translation/index.html')!;
     for (const copy of [
       '중국 상세페이지, 한국에서 바로 쓸 수 있게.',
       '작업 사례 보기',
@@ -183,7 +184,7 @@ describe('static route and semantic contract', () => {
 describe('navigation, ordering and progressive interaction', () => {
   it('renders featured cards in exact order and the hub in descending order', () => {
     const featuredIds = ['case-2026-0324-01', 'case-2026-0713', 'case-2026-0507-01', 'case-2026-0621-04'];
-    const home = pages.get('index.html')!;
+    const home = pages.get('translation/index.html')!;
     const homeIds = [...home.matchAll(/data-work-id="([^"]+)"/g)].map((match) => match[1]);
     expect(homeIds).toEqual(featuredIds);
     const hub = pages.get('work/index.html')!;
@@ -242,7 +243,7 @@ describe('navigation, ordering and progressive interaction', () => {
   });
 
   it('renders one mobile Kakao conversion CTA on every CTA-bearing route', () => {
-    for (const path of ['index.html', 'work/index.html', ...works.map(({slug}) => `work/${slug}/index.html`)]) {
+    for (const path of ['index.html', 'translation/index.html', 'work/index.html', ...works.map(({slug}) => `work/${slug}/index.html`)]) {
       const html = pages.get(path)!;
       expect(html.match(/class="mobile-instagram-cta"/g), path).toHaveLength(1);
       expect(html, path).toContain('href="https://open.kakao.com/o/suADshri"');
@@ -286,7 +287,10 @@ describe('work imagery and relationship rendering', () => {
       }
     }
     const all = [...pages.values()].join('\n').toLowerCase();
-    for (const forbidden of ['crossfade', 'split-wipe', '<video', 'autoplay']) expect(all).not.toContain(forbidden);
+    expect(pages.get('index.html')).toContain('<video controls');
+    expect(pages.get('index.html')).toContain('preload="none"');
+    expect(all.match(/<video\b/g)).toHaveLength(1);
+    for (const forbidden of ['crossfade', 'split-wipe', 'autoplay']) expect(all).not.toContain(forbidden);
   });
 
   it('uses only actual ascending sources, the largest intrinsic source, and safe largest-image links', () => {
@@ -388,7 +392,8 @@ describe('work imagery and relationship rendering', () => {
 describe('SEO, 404 and public support contracts', () => {
   it('emits deterministic canonical/OG/Twitter metadata with the accepted og:image', () => {
     const expectedTitles = new Map([
-      ['index.html', '번역뚝딱 | 중국 상세페이지 번역'],
+      ['index.html', 'CUTFRAME | 디테일러 영상 편집 · 상세페이지 포트폴리오'],
+      ['translation/index.html', '번역뚝딱 | 중국 상세페이지 번역'],
       ['work/index.html', '작업 사례 | 번역뚝딱'],
       ['404.html', '페이지를 찾을 수 없습니다 | 번역뚝딱'],
       ...works.map(({slug, title}) => [`work/${slug}/index.html`, `${title} | 번역뚝딱`]),
@@ -399,7 +404,8 @@ describe('SEO, 404 and public support contracts', () => {
       expect(html).toMatch(/<link rel="canonical" href="https:\/\/ghfkddl4818\.github\.io\/beonyeok-ttukttak-portfolio\/[^"]*">/);
       for (const property of ['og:title', 'og:description', 'og:url']) expect(html).toContain(`property="${property}"`);
       expect(html).toContain('name="twitter:card" content="summary_large_image"');
-      expect(html.match(/<meta property="og:image" content="https:\/\/ghfkddl4818\.github\.io\/beonyeok-ttukttak-portfolio\/og\.png">/g), path).toHaveLength(1);
+      if (path === 'index.html') expect(html).toContain('property="og:image" content="https://ghfkddl4818.github.io/beonyeok-ttukttak-portfolio/media/share.webp"');
+      else expect(html.match(/<meta property="og:image" content="https:\/\/ghfkddl4818\.github\.io\/beonyeok-ttukttak-portfolio\/og\.png">/g), path).toHaveLength(1);
     }
     expect(pages.get('404.html')).toContain('name="robots" content="noindex"');
   });
@@ -410,11 +416,12 @@ describe('SEO, 404 and public support contracts', () => {
     expect(notFound).toContain(`<a href="${base}work/">작업 사례 보기</a>`);
   });
 
-  it('emits the exact 40-entry sitemap at sitemap.xml without a trailing slash endpoint', () => {
+  it('emits the exact 41-entry sitemap at sitemap.xml without a trailing slash endpoint', () => {
     const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-    expect(locations).toHaveLength(40);
+    expect(locations).toHaveLength(41);
     expect(locations).toEqual([
       'https://ghfkddl4818.github.io/beonyeok-ttukttak-portfolio/',
+      'https://ghfkddl4818.github.io/beonyeok-ttukttak-portfolio/translation/',
       'https://ghfkddl4818.github.io/beonyeok-ttukttak-portfolio/work/',
       ...works.map(({slug}) => `https://ghfkddl4818.github.io/beonyeok-ttukttak-portfolio/work/${slug}/`),
     ]);

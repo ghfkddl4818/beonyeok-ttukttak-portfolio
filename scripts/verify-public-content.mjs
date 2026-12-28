@@ -1,3 +1,4 @@
+import {portfolioPaths} from './video-assets.mjs';
 import {createHash} from 'node:crypto';
 import {lstat, readFile, readdir} from 'node:fs/promises';
 import {join, relative, resolve, sep} from 'node:path';
@@ -35,7 +36,7 @@ const listPublicFiles = async (publicRoot) => {
 
 export async function verifyPublicStaticAllowlist({repoRoot, sourcePaths}) {
   const publicRoot = join(repoRoot, 'public');
-  const expected = new Set([...sourcePaths, ...REQUIRED_SUPPORT.keys()]);
+  const expected = new Set([...sourcePaths, ...REQUIRED_SUPPORT.keys(), ...portfolioPaths]);
   const files = await listPublicFiles(publicRoot);
   const hasOg = files.includes('og.png');
   if (hasOg) {

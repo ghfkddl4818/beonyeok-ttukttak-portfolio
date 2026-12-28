@@ -1,3 +1,4 @@
+import {media, portfolioPaths} from './video-assets.mjs';
 import {createHash} from 'node:crypto';
 import {lstat, readFile, readdir, stat} from 'node:fs/promises';
 import {isAbsolute, join, relative, resolve, sep} from 'node:path';
@@ -274,6 +275,7 @@ const featuredThumbnailPaths = (catalog) => catalog.filter(({featured}) => featu
 
 const expectedHtmlPaths = (catalog) => [
   'index.html',
+  'translation/index.html',
   'work/index.html',
   ...catalog.map(({slug}) => `work/${slug}/index.html`),
   '404.html',
@@ -309,6 +311,14 @@ const verifyHtml = async ({html, htmlPath, expectedCanonical, distRoot, fileSet,
       }
     }
     if (!['img', 'source'].includes(name)) continue;
+    if (name === 'img' && htmlPath === 'index.html' && !attrs.srcset) {
+      const target = resolveDistReference({value: attrs.src, documentPath: htmlPath, distRoot});
+      const asset = target?.relativeTarget;
+      if (asset === 'mark.svg') continue;
+      if (!media[asset] || !asset.endsWith('.webp')) throw safeError('unknown video poster');
+      await verifyDistImageFile(target.absoluteTarget, {format: 'webp',width: Number(attrs.width),height: Number(attrs.height)});
+      continue;
+    }
     if (name === 'img') assertWorkImageAttributes(attrs);
     else if (!attrs.srcset) throw safeError('source image attribute contract mismatch');
     for (const candidate of parseSrcset(attrs.srcset)) {
@@ -338,7 +348,8 @@ const verifyHtml = async ({html, htmlPath, expectedCanonical, distRoot, fileSet,
 
 const heroImageCountForHtml = (htmlPath, catalog) => {
   if (htmlPath === '404.html') return 0;
-  if (htmlPath === 'index.html') return 2;
+  if (htmlPath === 'translation/index.html') return 2;
+  if (htmlPath === 'index.html') return 0;
   if (htmlPath === 'work/index.html') return 0;
   const match = /^work\/([^/]+)\/index\.html$/.exec(htmlPath);
   const work = match ? catalog.find(({slug}) => slug === match[1]) : null;
@@ -365,19 +376,20 @@ export async function verifyDist({repoRoot = REPO_ROOT, distRoot = join(repoRoot
   const fileSet = new Set(files.map(({path}) => path));
   const htmlPaths = files.filter(({path}) => path.endsWith('.html')).map(({path}) => path);
   const expectedHtml = expectedHtmlPaths(catalog);
-  if (htmlPaths.length !== 41 || expectedHtml.length !== 41 || htmlPaths.some((path) => !expectedHtml.includes(path)) || expectedHtml.some((path) => !fileSet.has(path))) {
+  if (htmlPaths.length !== 42 || expectedHtml.length !== 42 || htmlPaths.some((path) => !expectedHtml.includes(path)) || expectedHtml.some((path) => !fileSet.has(path))) {
     throw safeError('HTML route contract mismatch');
   }
 
   const expectedSitemapUrls = expectedHtml
     .filter((path) => path !== '404.html')
     .map(expectedCanonicalForHtml);
-  if (expectedSitemapUrls.length !== 40) throw safeError('sitemap route count mismatch');
+  if (expectedSitemapUrls.length !== 41) throw safeError('sitemap route count mismatch');
   assertSitemapContract(await readFile(join(outputRoot, 'sitemap.xml'), 'utf8'), expectedSitemapUrls);
   if (await readFile(join(outputRoot, 'robots.txt'), 'utf8') !== ROBOTS) throw safeError('robots sitemap contract mismatch');
 
   const hasOg = fileSet.has('og.png');
   const staticPaths = [
+    ...portfolioPaths,
     ...sources.map(({src}) => src),
     'fonts/WantedSansVariable.woff2',
     'fonts/WantedSans-OFL.txt',
@@ -449,7 +461,12 @@ export async function verifyDist({repoRoot = REPO_ROOT, distRoot = join(repoRoot
   ]);
   if (expectedFiles.size !== files.length || files.some(({path}) => !expectedFiles.has(path))) throw safeError('file allowlist mismatch');
 
-  const home = htmlByPath.get('index.html');
+  const videoHome = htmlByPath.get('index.html');
+  const videoIds = [...videoHome.matchAll(/data-key="([a-z0-9]+)"/g)].map(m => m[1]);
+  if (new Set(videoIds).size !== 16 || videoIds.length !== 16 || !videoIds.every(id => media[`media/${id}.mp4`] && media[`media/${id}.webp`]) || !media['media/reel.mp4']) throw safeError('video catalog mismatch');
+  const videoLoad = ['studio.js','studio.css','fonts/WantedSansVariable.woff2','mark.svg','media/banner.webp',...videoIds.slice(0,3).map(id => `media/${id}.webp`), ...cssPaths];
+  assertInitialHomeBudget((await Promise.all(videoLoad.map(async file => (await stat(join(outputRoot,file))).size))).reduce((a,b)=>a+b,0));
+  const home = htmlByPath.get('translation/index.html');
   const homeTags = extractTags(home);
   const homeCss = homeTags
     .filter(({name, attrs}) => name === 'link' && (attrs.rel ?? '').split(/\s+/).includes('stylesheet'))
@@ -457,7 +474,7 @@ export async function verifyDist({repoRoot = REPO_ROOT, distRoot = join(repoRoot
     .map((target) => target?.relativeTarget);
   const homeStylesheet = assertHomeStylesheetContract(homeCss);
   const thumbnails = featuredThumbnailPaths(catalog);
-  const homeImageReferences = imageReferencesByHtml.get('index.html');
+  const homeImageReferences = imageReferencesByHtml.get('translation/index.html');
   if (thumbnails.length !== 4 || thumbnails.some((path) => !homeImageReferences?.has(path))) {
     throw safeError('home featured thumbnail contract mismatch');
   }

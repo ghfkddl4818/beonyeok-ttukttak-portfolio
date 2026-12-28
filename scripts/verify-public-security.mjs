@@ -1,3 +1,4 @@
+import {media, portfolioPaths} from './video-assets.mjs';
 import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
@@ -15,7 +16,7 @@ const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const MAX_IMAGE_PIXELS = 100_000_000;
 const RAW_PATH_EXTENSION = /\.(?:zip|7z|rar|xls|xlsx|doc|docx|pdf|ai|psd|jpg|jpeg|gif|tif|tiff|bmp)$/i;
 const PUBLISHED_TEXT_EXTENSION = /\.(?:json|html|xml|txt|js|css|svg)$/i;
-const BINARY_EXTENSION = /\.(?:webp|png|woff2|zip|7z|rar|xls|xlsx|doc|docx|pdf|ai|psd|jpg|jpeg|gif|tif|tiff|bmp)$/i;
+const BINARY_EXTENSION = /\.(?:mp4|webp|png|woff2|zip|7z|rar|xls|xlsx|doc|docx|pdf|ai|psd|jpg|jpeg|gif|tif|tiff|bmp)$/i;
 const APPROVED_TEXT_EXTENSION = /\.(?:astro|css|html|js|json|md|mjs|svg|ts|tsx|txt|xml|yaml|yml)$/i;
 const APPROVED_EXTENSIONLESS_TEXT = new Set(['.gitattributes', '.gitignore', '.npmrc', '.nvmrc', 'LICENSE', 'README']);
 const APPROVED_WOFF2_SHA256 = '4259E7E9A172E634C2CB419D793B84148990316341E910443E5D10965B2C8F16';
@@ -151,7 +152,9 @@ export function assertPublishedSafeBytes(bytes, {scope = 'published', identity =
 
 const normalizedRepositoryPath = (path) => String(path);
 
+const portfolioDigest = path => /^(public|dist)\/media\//.test(path) ? media[path.slice(path.indexOf('/') + 1)] : undefined;
 const allowedBinary = (path) => {
+  if (portfolioDigest(path)) return true;
   const normalized = normalizedRepositoryPath(path);
   return /^(?:public|dist)\/work\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/.test(normalized) ||
     normalized === 'public/og.png' ||
@@ -227,6 +230,14 @@ const readArtifactFile = async (path, scope, identity) => {
 
 export const scanArtifactBytes = async ({path, bytes, scope, published = false, verifyBinary = true}) => {
   assertSafeRepositoryPath(path, {scope});
+  const expected = portfolioDigest(path);
+  if (expected) {
+    if (createHash('sha256').update(bytes).digest('hex') !== expected) throw policyError('media-digest', scope, path);
+    if (path.endsWith('.mp4')) {
+      if (bytes.toString('ascii',4,8) !== 'ftyp' || bytes.length >= 50_000_000) throw policyError('media-format', scope, path);
+      return {binary: true, metadata: {format: 'mp4'}};
+    }
+  }
   if (allowedBinary(path)) {
     let metadata;
     if (verifyBinary) {
@@ -520,10 +531,11 @@ const collectPublicSources = (catalog) => {
   return sources;
 };
 
-export function assertExactStagedPublicPaths({sources, publicPaths, hasOg}) {
+export function assertExactStagedPublicPaths({sources, publicPaths, hasOg, portfolio = []}) {
   const sourcePaths = sources.map((source) => typeof source === 'string' ? source : source.src);
   const expected = [
     ...sourcePaths.map((path) => `public/${path}`),
+    ...portfolio.map((path) => `public/${path}`),
     ...REQUIRED_PUBLIC_SUPPORT.keys(),
     ...(hasOg ? ['public/og.png'] : []),
   ];
@@ -555,7 +567,7 @@ const verifyStagedPublicSnapshot = ({entries, artifacts}) => {
   if (sources.length !== 468) throw policyError('catalog-source-count', 'staged index', sources.length);
   const publicPaths = entries.map(({path}) => path).filter((path) => path.startsWith('public/'));
   const hasOg = publicPaths.includes('public/og.png');
-  assertExactStagedPublicPaths({sources, publicPaths, hasOg});
+  assertExactStagedPublicPaths({sources, publicPaths, hasOg, portfolio: portfolioPaths});
   for (const source of sources) {
     const artifact = requiredArtifact(artifacts, `public/${source.src}`, 'catalog-source-missing');
     if (artifact.metadata?.format !== 'webp' || artifact.metadata?.width !== source.width || artifact.metadata?.height !== source.height) {

@@ -1,92 +1,87 @@
 ---
-import InstagramCta from '../components/InstagramCta.astro';
-import WorkCard from '../components/WorkCard.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkBrowser from '../components/WorkBrowser.astro';
+import ServiceNote from '../components/ServiceNote.astro';
+import videos from '../data/video.json';
+import '../styles/global.css';
 import {withBase} from '../lib/paths';
-import {homeAvailability} from '../data/home-availability';
-import works from '../data/public-works.json';
-
-const FEATURED_IDS = [
-  'case-2026-0324-01',
-  'case-2026-0713',
-  'case-2026-0507-01',
-  'case-2026-0621-04',
-];
-const featured = FEATURED_IDS.map((id) => works.find((work) => work.id === id));
-if (featured.some((work) => !work)) throw new Error('Featured work is missing');
+const art: Record<string,string> = {moru:'MORU',ice:'ICELAND',hatch:'HATCH',oree:'orée'};
+const canonical = new URL(withBase('/'), Astro.site).href;
+const title = 'CUTFRAME | 디테일러 영상 편집 · 상세페이지 포트폴리오';
+const description = '브랜드 광고, 유튜브 영상, 쇼츠, 게임 하이라이트와 상세페이지 번역 작업을 소개합니다.';
 ---
-
-<BaseLayout
-  title="번역뚝딱 | 중국 상세페이지 번역"
-  description="타오바오·1688 중국 상세페이지 번역과 판매용 카피 정리 작업 사례를 확인하세요."
-  canonicalPath="/"
->
-  <section class="hero shell section-space">
-    <div class="hero-copy">
-      <p class="eyebrow">스마트스토어·쿠팡 셀러용 상세페이지</p>
-      <h1>중국 상세페이지, 한국에서 바로 쓸 수 있게.</h1>
-      <p class="hero-lead">이미 완성된 상세페이지 디자인은 살리고, 한국 판매에 맞는 번역과 카피로 바꿉니다.</p>
-      <div class="hero-actions">
-        <a
-          class="button button-primary"
-          href="https://open.kakao.com/o/suADshri"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="카카오톡으로 문의"
-        >카카오톡으로 문의</a>
-        <a class="button button-secondary" href={withBase('/work/')}>작업 사례 보기</a>
-        <a
-          class="button button-secondary"
-          href="https://www.instagram.com/beonyeok.ttukttak/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="인스타그램 작업 사례"
-        >인스타그램 작업 사례</a>
-      </div>
-    </div>
-    <aside class="service-note" aria-label="서비스 안내">
-      <p>타오바오·1688 번역 · 상세페이지 카피 교체</p>
-      <ul>
-        <li><span>20,000px까지</span><strong class="price-value">1만 원</strong></li>
-        <li><span>20,000px 초과</span><strong class="price-value">1.5만 원</strong></li>
-        <li><span>작업 일정</span><strong>당일~익일</strong></li>
-        <li><span>결제 안내</span><strong>첫 거래 · 완성본 확인 후 결제</strong></li>
-      </ul>
-    </aside>
-  </section>
-
-  <section class="metrics-band" aria-label={homeAvailability.ariaLabel}>
-    <div class="shell metrics">
-      {homeAvailability.items.map((item) => (
-        <div class={item.emphasized ? 'metric-accent' : undefined}><strong>{item.value}</strong><span>{item.label}</span></div>
-      ))}
-    </div>
-  </section>
-
-  <section class="shell section-space" aria-labelledby="featured-title">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">대표 작업</p>
-        <h2 id="featured-title">먼저 살펴볼 작업 사례</h2>
-      </div>
-      <a class="text-link" href={withBase('/work/')}>전체 사례 보기</a>
-    </div>
-    <div class="work-grid featured-grid">
-      {featured.map((work, index) => <WorkCard work={work} eager={index < 2} />)}
-    </div>
-  </section>
-
-  <section class="shell process section-space" aria-labelledby="process-title">
-    <div>
-      <p class="eyebrow">진행 방식</p>
-      <h2 id="process-title">링크 확인부터 완성본 전달까지</h2>
-    </div>
-    <ol>
-      <li><strong>01</strong><span>상품 링크와 원하는 결과 언어를 보내주세요.</span></li>
-      <li><strong>02</strong><span>페이지 길이를 확인한 뒤 금액과 일정을 안내합니다.</span></li>
-      <li><strong>03</strong><span>완성본을 확인한 뒤 첫 거래 비용을 결제합니다.</span></li>
-    </ol>
-  </section>
-
-  <div class="shell section-space"><InstagramCta /></div>
-</BaseLayout>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <link rel="canonical" href={canonical}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={canonical}/>
+  <meta property="og:image" content={canonical+'media/share.webp'}/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="mark.svg"/>
+  <link rel="stylesheet" href="studio.css"/>
+</head>
+<body class="movie">
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <header class="mast"><div class="rail"><a aria-label="컷프레임 영상 포트폴리오 홈" class="word" href={withBase("/")}><img alt="" height="30" src="mark.svg" width="37"/>CUTFRAME</a>
+<nav aria-label="주요 메뉴"><a data-nav="video" href="#video">영상 편집</a><a data-nav="detail" href="#detail">상세페이지</a></nav>
+<button class="inquire" data-contact="">작업 문의 <svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></button></div></header>
+  <main id="main-content" tabindex="-1">
+    <section aria-label="영상 편집" id="cinema">
+<div aria-label="대표 영상" aria-roledescription="슬라이드" class="feature" role="region">
+<img alt="" class="backdrop" fetchpriority="high" height="1080" src="media/banner.webp" width="1920"/>
+<div class="rail hero-inner"><div aria-live="polite" class="copy">
+<div class="kicker" id="kicker">VIDEO PORTFOLIO</div>
+<h1 id="headline">Showreel</h1>
+<div class="watchline"><button class="watch" data-open="reel"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 3.6Q5 2 6.5 2.8l14 8.1q1.7 1.1 0 2.2l-14 8.1Q5 22 5 20.4Z" fill="currentColor" stroke="none"></path></svg> <span>쇼릴 재생</span></button><span class="length">00:30</span></div></div>
+<div class="pager"><span class="current">01</span><span class="track"><i></i></span><span>03</span>
+<button aria-label="이전 대표 영상" class="prev"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></button><button aria-label="다음 대표 영상" class="next"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></button></div></div></div>
+<section aria-labelledby="video-title" class="collection rail"><div class="tools">
+<h2 id="video-title">영상 작업 <small aria-live="polite">{videos.length}</small></h2>
+<div aria-label="영상 분야" class="categories" role="group"><a data-group="video" href="#video">전체</a><a data-group="shorts" href="#shorts">쇼츠</a><a data-group="commercial" href="#commercial">광고</a><a data-group="gaming" href="#gaming">게임</a><a data-group="documentary" href="#documentary">다큐·정보</a><a data-group="animation" href="#animation">애니메이션</a><a data-group="film" href="#film">여행</a></div></div>
+<div class="tiles">{videos.map(([key,title,tags,time,excerpt],i) => (
+          <article class="project" data-key={key} data-tags={tags}>
+            <button data-open={key} aria-label={title+(excerpt?' 발췌본':'')+' 재생'}>
+              <span class="still">
+                <img src={`media/${key}.webp`} width="800" height="450" alt="" loading={i<3?'eager':'lazy'} />
+                <span class="poster-word" aria-hidden="true">{art[String(key)] ?? ''}</span>
+                {excerpt && <span class="excerpt">발췌본</span>}
+                <span class="overplay"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 3.6Q5 2 6.5 2.8l14 8.1q1.7 1.1 0 2.2l-14 8.1Q5 22 5 20.4Z" fill="currentColor" stroke="none"></path></svg></span>
+                <span class="runtime">{time}</span>
+              </span>
+              <span class="caption"><b>{title}</b></span>
+            </button>
+          </article>
+        ))}</div>
+<div class="closing"><div><h2>영상 편집 문의</h2><p>원하시는 스타일에 맞춰 짧은 구간을 무료로 테스트해 드립니다.</p></div>
+<button class="inquire" data-contact="">작업 문의 <svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></button></div></section></section>
+    <dialog aria-labelledby="playing" id="viewer"><div class="stage"><button aria-label="닫기" autofocus="" class="exit"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 5l14 14M5 19 19 5"></path></svg></button>
+<video controls="" playsinline="" preload="none"></video></div>
+<div class="info"><div class="topline"><h2 id="playing"></h2><span class="excerpt" hidden="">발췌본</span><button aria-label="링크 복사" id="share" title="링크 복사"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><rect height="13" rx="2" width="12" x="8" y="8"></rect><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"></path></svg> <span role="status">링크 복사</span></button></div>
+<details hidden="" id="credit"><summary>출처 및 라이선스</summary>원작 <a href="https://commons.wikimedia.org/wiki/File:Fantastic_Contraption_-_Greg's_Monorail_Hugger.webm" rel="noopener noreferrer" target="_blank">Fantastic Contraption – Greg’s Monorail Hugger</a> · Sarah Northway, 2016. 원본과 재편집본 모두 <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 3.0</a> 적용. 화면 재구성, 영문 자막, 오디오 조정. <a href="media/credits.txt" rel="noopener" target="_blank">크레딧</a></details>
+<p id="problem" role="status"></p></div></dialog>
+    <script type="application/json" id="catalog" is:inline set:html={JSON.stringify(videos).replaceAll('<','\\u003c')}></script>
+    <section id="details-pane" aria-label="상세페이지 번역" hidden>
+      <section class="page-intro shell section-space">
+        <p class="eyebrow">번역뚝딱</p>
+        <h2 class="detail-title">상세페이지 번역</h2>
+        <p>타오바오·1688의 중국어 상세페이지를 국내 쇼핑몰에 맞는 문장으로 다듬었습니다.</p>
+        <details class="rates"><summary>번역 단가와 작업 안내</summary><ServiceNote /><a href={withBase('/translation/')}>번역 서비스 자세히 보기 →</a></details>
+      </section>
+      <WorkBrowser />
+    </section>
+  </main>
+  <footer class="tail"><div class="rail"><a aria-label="컷프레임 영상 포트폴리오 홈" class="word" href={withBase("/")}><img alt="" height="30" src="mark.svg" width="37"/>CUTFRAME</a><span>© 2026 디테일러 · CUTFRAME</span>
+<button aria-label="맨 위로" class="to-top" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M12 20V4M5 11l7-7 7 7"></path></svg></button></div></footer>
+  <dialog aria-labelledby="contact-title" id="contact"><button aria-label="닫기" autofocus="" class="exit"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 5l14 14M5 19 19 5"></path></svg></button>
+<span class="kicker">CONTACT</span><h2 id="contact-title">작업 문의</h2>
+<p data-offer="">원본 분량과 원하는 영상 길이, 참고 영상, 희망 납기를 보내주세요. 짧은 구간의 무료 테스트 편집도 가능합니다.</p>
+<a aria-label="카카오톡으로 문의" class="channel" href="https://open.kakao.com/o/suADshri" rel="noopener noreferrer" target="_blank">카카오톡으로 문의 <svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+<a aria-label="인스타그램 작업 사례" class="channel" href="https://www.instagram.com/beonyeok.ttukttak/" rel="noopener noreferrer" target="_blank">인스타그램 DM <svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></dialog>
+  <script src="studio.js" is:inline defer></script>
+</body>
+</html>

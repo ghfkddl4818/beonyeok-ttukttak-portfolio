@@ -24,7 +24,7 @@ const featuredWorks = FEATURED_IDS.map((id) => works.find((work) => work.id === 
 if (featuredWorks.some((work) => !work)) throw new Error('Featured browser fixture is missing');
 
 const sharedRoutes = [
-  {kind: 'home', label: 'home', path: './', ctaCount: 2},
+  {kind: 'home', label: 'translation home', path: 'translation/', ctaCount: 2},
   {kind: 'hub', label: 'work hub', path: 'work/', ctaCount: 1},
   ...featuredWorks.map((work) => ({
     kind: 'detail',
