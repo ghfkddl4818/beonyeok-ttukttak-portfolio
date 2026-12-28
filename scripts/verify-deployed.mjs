@@ -10,6 +10,7 @@ export const EXPECTED_ORIGIN = 'https://ghfkddl4818.github.io/beonyeok-ttukttak-
 const EXPECTED_HOST_ORIGIN = 'https://ghfkddl4818.github.io';
 const EXPECTED_BASE_PATH = '/beonyeok-ttukttak-portfolio/';
 const INSTAGRAM_URL = 'https://www.instagram.com/beonyeok.ttukttak/';
+const VIDEO_KAKAO_URL = 'https://open.kakao.com/o/s4ocAs3i';
 const KAKAO_URL = 'https://open.kakao.com/o/suADshri';
 const DEFAULT_TIMEOUT_MS = 15_000;
 const DEFAULT_OVERALL_TIMEOUT_MS = 10 * 60_000;
@@ -91,7 +92,7 @@ const safeReference = (rawValue, {documentUrl, origin, kind}) => {
     throw deployedError('reference', 'reference-components');
   }
   if (resolved.origin !== new URL(origin).origin) {
-    if (kind === 'navigation' && [INSTAGRAM_URL, KAKAO_URL, "https://commons.wikimedia.org/wiki/File:Fantastic_Contraption_-_Greg's_Monorail_Hugger.webm", 'https://creativecommons.org/licenses/by-sa/3.0/'].includes(resolved.href)) return null;
+    if (kind === 'navigation' && [INSTAGRAM_URL, KAKAO_URL, VIDEO_KAKAO_URL, "https://commons.wikimedia.org/wiki/File:Fantastic_Contraption_-_Greg's_Monorail_Hugger.webm", 'https://creativecommons.org/licenses/by-sa/3.0/'].includes(resolved.href)) return null;
     throw deployedError('reference', 'cross-origin-reference');
   }
   if (!resolved.pathname.startsWith(EXPECTED_BASE_PATH) || resolved.pathname.includes('//')) {

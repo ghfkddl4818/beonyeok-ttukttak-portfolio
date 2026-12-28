@@ -14,10 +14,18 @@ for (const width of [390, 1440]) {
     await expect(page.locator('video')).toHaveAttribute('src', 'media/tang.mp4');
     await page.keyboard.press('Escape');
     await page.locator('[data-nav="detail"]').click();
+    await page.locator('.mast [data-contact]').click();
+    await expect(page.locator('#contact a[href*="open.kakao.com"]:visible')).toHaveAttribute('href', 'https://open.kakao.com/o/suADshri');
+    await expect(page.locator('#contact [data-offer]')).not.toContainText('무료로 테스트 편집');
+    await page.keyboard.press('Escape');
     await expect(page.locator('[data-work-id]:visible')).toHaveCount(12);
     await page.locator('[data-load-more]').click();
     await expect(page.locator('[data-work-id]:visible')).toHaveCount(24);
     await page.locator('[data-nav="video"]').click();
+    await page.locator('.mast [data-contact]').click();
+    await expect(page.locator('#contact a[href*="open.kakao.com"]:visible')).toHaveAttribute('href', 'https://open.kakao.com/o/s4ocAs3i');
+    await expect(page.locator('#contact [data-offer]')).toContainText('무료로 테스트 편집');
+    await page.keyboard.press('Escape');
     await expect(page.locator('.project:visible')).toHaveCount(16);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });

@@ -130,6 +130,7 @@ dialog .exit:hover{background:#38383a}
 #contact{width:470px;padding:44px 30px 34px}
 #contact p{margin-bottom:24px}
 .channel{display:flex;align-items:center;justify-content:space-between;padding:16px 4px;border-top:1px solid #505054;font-weight:700;color:white;text-decoration:none}
+.movie #contact [data-inquiry="detail"],.detail-mode #contact [data-inquiry="video"]{display:none}
 .channel svg{color:var(--spark)}
 
 

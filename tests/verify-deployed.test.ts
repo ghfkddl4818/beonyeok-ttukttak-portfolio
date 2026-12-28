@@ -97,7 +97,7 @@ const createFixture = () => {
   const requests = [];
   const put = (url, body, contentType, extra = {}) => records.set(url, {body, contentType, ...extra});
 
-  put(ORIGIN, htmlFor(ORIGIN, `<link rel="stylesheet" href="${ORIGIN}_astro/site.abcdefgh.css"><script src="${ORIGIN}_astro/site.abcdefgh.js"></script><a href="${INSTAGRAM}">Instagram</a><a href="https://open.kakao.com/o/suADshri">카카오톡으로 문의</a>`), 'text/html; charset=utf-8');
+  put(ORIGIN, htmlFor(ORIGIN, `<link rel="stylesheet" href="${ORIGIN}_astro/site.abcdefgh.css"><script src="${ORIGIN}_astro/site.abcdefgh.js"></script><a href="${INSTAGRAM}">Instagram</a><a href="https://open.kakao.com/o/suADshri">번역 문의</a><a href="https://open.kakao.com/o/s4ocAs3i">영상 문의</a>`), 'text/html; charset=utf-8');
   put(`${ORIGIN}translation/`, htmlFor(`${ORIGIN}translation/`), 'text/html; charset=utf-8');
   put(`${ORIGIN}work/`, htmlFor(`${ORIGIN}work/`), 'text/html; charset=utf-8');
   for (const url of detailUrls) put(url, htmlFor(url), 'text/html; charset=utf-8');
