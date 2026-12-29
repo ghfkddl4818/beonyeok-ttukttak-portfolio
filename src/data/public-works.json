@@ -4519,5 +4519,1853 @@
         }
       }
     ]
+  },
+  {
+    "id": "case-2026-0821-01",
+    "order": 39,
+    "slug": "motor-assisted-bike",
+    "title": "디스크 브레이크 전기자전거",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "디스크 브레이크 전기자전거 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "디스크 브레이크 전기자전거 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/motor-assisted-bike/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 1279
+            },
+            {
+              "src": "work/motor-assisted-bike/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 2047
+            },
+            {
+              "src": "work/motor-assisted-bike/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 2079
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "디스크 브레이크 전기자전거 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/motor-assisted-bike/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 1228
+            },
+            {
+              "src": "work/motor-assisted-bike/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1965
+            },
+            {
+              "src": "work/motor-assisted-bike/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1996
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "디스크 브레이크 전기자전거 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/motor-assisted-bike/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 1020
+            },
+            {
+              "src": "work/motor-assisted-bike/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1632
+            },
+            {
+              "src": "work/motor-assisted-bike/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1657
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0806-01",
+    "order": 40,
+    "slug": "swivel-recliner",
+    "title": "회전형 전동 리클라이너 소파",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "회전형 전동 리클라이너 소파 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "회전형 전동 리클라이너 소파 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/swivel-recliner/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 703
+            },
+            {
+              "src": "work/swivel-recliner/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1124
+            },
+            {
+              "src": "work/swivel-recliner/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1142
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "회전형 전동 리클라이너 소파 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/swivel-recliner/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 862
+            },
+            {
+              "src": "work/swivel-recliner/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1378
+            },
+            {
+              "src": "work/swivel-recliner/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1400
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "회전형 전동 리클라이너 소파 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/swivel-recliner/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 718
+            },
+            {
+              "src": "work/swivel-recliner/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1149
+            },
+            {
+              "src": "work/swivel-recliner/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1167
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0821-02",
+    "order": 41,
+    "slug": "jianshe-city-bike",
+    "title": "젠서 도심형 전기자전거",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "젠서 도심형 전기자전거 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "젠서 도심형 전기자전거 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/jianshe-city-bike/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 795
+            },
+            {
+              "src": "work/jianshe-city-bike/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1272
+            },
+            {
+              "src": "work/jianshe-city-bike/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1292
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "젠서 도심형 전기자전거 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/jianshe-city-bike/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 1054
+            },
+            {
+              "src": "work/jianshe-city-bike/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1687
+            },
+            {
+              "src": "work/jianshe-city-bike/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1713
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "젠서 도심형 전기자전거 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/jianshe-city-bike/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 1071
+            },
+            {
+              "src": "work/jianshe-city-bike/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1713
+            },
+            {
+              "src": "work/jianshe-city-bike/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1740
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0905-02",
+    "order": 42,
+    "slug": "removable-battery-mtb",
+    "title": "26인치 탈착식 배터리 전기 산악자전거",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "26인치 탈착식 배터리 전기 산악자전거 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "26인치 탈착식 배터리 전기 산악자전거 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/removable-battery-mtb/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 597
+            },
+            {
+              "src": "work/removable-battery-mtb/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 955
+            },
+            {
+              "src": "work/removable-battery-mtb/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 970
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "26인치 탈착식 배터리 전기 산악자전거 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/removable-battery-mtb/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 700
+            },
+            {
+              "src": "work/removable-battery-mtb/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1120
+            },
+            {
+              "src": "work/removable-battery-mtb/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1137
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "26인치 탈착식 배터리 전기 산악자전거 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/removable-battery-mtb/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 663
+            },
+            {
+              "src": "work/removable-battery-mtb/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1061
+            },
+            {
+              "src": "work/removable-battery-mtb/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1078
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0806-02",
+    "order": 43,
+    "slug": "cloud-lounge-recliner",
+    "title": "쿠션형 전동 리클라이너 소파",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "쿠션형 전동 리클라이너 소파 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "쿠션형 전동 리클라이너 소파 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/cloud-lounge-recliner/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 727
+            },
+            {
+              "src": "work/cloud-lounge-recliner/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1163
+            },
+            {
+              "src": "work/cloud-lounge-recliner/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1181
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "쿠션형 전동 리클라이너 소파 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/cloud-lounge-recliner/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 788
+            },
+            {
+              "src": "work/cloud-lounge-recliner/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1260
+            },
+            {
+              "src": "work/cloud-lounge-recliner/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1280
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "쿠션형 전동 리클라이너 소파 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/cloud-lounge-recliner/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 444
+            },
+            {
+              "src": "work/cloud-lounge-recliner/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 711
+            },
+            {
+              "src": "work/cloud-lounge-recliner/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 722
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0824-01",
+    "order": 44,
+    "slug": "folding-bike-guide",
+    "title": "접이식 자전거 사이즈와 구성 안내",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "접이식 자전거 사이즈와 구성 안내 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "접이식 자전거 사이즈와 구성 안내 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/folding-bike-guide/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 960
+            },
+            {
+              "src": "work/folding-bike-guide/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1536
+            },
+            {
+              "src": "work/folding-bike-guide/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1560
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "접이식 자전거 사이즈와 구성 안내 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/folding-bike-guide/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 1236
+            },
+            {
+              "src": "work/folding-bike-guide/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1978
+            },
+            {
+              "src": "work/folding-bike-guide/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 2009
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "접이식 자전거 사이즈와 구성 안내 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/folding-bike-guide/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 1056
+            },
+            {
+              "src": "work/folding-bike-guide/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1690
+            },
+            {
+              "src": "work/folding-bike-guide/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1716
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0905-03",
+    "order": 45,
+    "slug": "commuter-basket-ebike",
+    "title": "바구니형 출퇴근 전기자전거",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "바구니형 출퇴근 전기자전거 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "바구니형 출퇴근 전기자전거 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/commuter-basket-ebike/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 692
+            },
+            {
+              "src": "work/commuter-basket-ebike/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1108
+            },
+            {
+              "src": "work/commuter-basket-ebike/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1125
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "바구니형 출퇴근 전기자전거 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/commuter-basket-ebike/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 788
+            },
+            {
+              "src": "work/commuter-basket-ebike/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1261
+            },
+            {
+              "src": "work/commuter-basket-ebike/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1281
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "바구니형 출퇴근 전기자전거 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/commuter-basket-ebike/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 673
+            },
+            {
+              "src": "work/commuter-basket-ebike/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1076
+            },
+            {
+              "src": "work/commuter-basket-ebike/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1093
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0729-01",
+    "order": 46,
+    "slug": "folding-fabric-sofa",
+    "title": "다용도 패브릭 소파베드",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "다용도 패브릭 소파베드 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "다용도 패브릭 소파베드 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/folding-fabric-sofa/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 710
+            },
+            {
+              "src": "work/folding-fabric-sofa/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1136
+            },
+            {
+              "src": "work/folding-fabric-sofa/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1154
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "다용도 패브릭 소파베드 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/folding-fabric-sofa/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 630
+            },
+            {
+              "src": "work/folding-fabric-sofa/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1007
+            },
+            {
+              "src": "work/folding-fabric-sofa/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1023
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "다용도 패브릭 소파베드 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/folding-fabric-sofa/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 761
+            },
+            {
+              "src": "work/folding-fabric-sofa/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1218
+            },
+            {
+              "src": "work/folding-fabric-sofa/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1237
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0905-04",
+    "order": 47,
+    "slug": "phoenix-low-step",
+    "title": "피닉스 저상형 전기자전거",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "피닉스 저상형 전기자전거 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "피닉스 저상형 전기자전거 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/phoenix-low-step/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 926
+            },
+            {
+              "src": "work/phoenix-low-step/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1482
+            },
+            {
+              "src": "work/phoenix-low-step/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1505
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "피닉스 저상형 전기자전거 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/phoenix-low-step/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 1004
+            },
+            {
+              "src": "work/phoenix-low-step/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1606
+            },
+            {
+              "src": "work/phoenix-low-step/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1631
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "피닉스 저상형 전기자전거 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/phoenix-low-step/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 841
+            },
+            {
+              "src": "work/phoenix-low-step/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1345
+            },
+            {
+              "src": "work/phoenix-low-step/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1366
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0731",
+    "order": 48,
+    "slug": "galvanized-pavilion",
+    "title": "아연도금 지붕 파고라",
+    "category": "아웃도어",
+    "featured": false,
+    "summary": "아연도금 지붕 파고라 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "아연도금 지붕 파고라 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/galvanized-pavilion/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 1071
+            },
+            {
+              "src": "work/galvanized-pavilion/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1713
+            },
+            {
+              "src": "work/galvanized-pavilion/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1740
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "아연도금 지붕 파고라 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/galvanized-pavilion/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 699
+            },
+            {
+              "src": "work/galvanized-pavilion/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1119
+            },
+            {
+              "src": "work/galvanized-pavilion/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1136
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "아연도금 지붕 파고라 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/galvanized-pavilion/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 1228
+            },
+            {
+              "src": "work/galvanized-pavilion/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1965
+            },
+            {
+              "src": "work/galvanized-pavilion/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1996
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0729-02",
+    "order": 49,
+    "slug": "curved-module-sofa",
+    "title": "곡선형 모듈 소파",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "곡선형 모듈 소파 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "곡선형 모듈 소파 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/curved-module-sofa/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 679
+            },
+            {
+              "src": "work/curved-module-sofa/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1086
+            },
+            {
+              "src": "work/curved-module-sofa/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1103
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "곡선형 모듈 소파 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/curved-module-sofa/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 785
+            },
+            {
+              "src": "work/curved-module-sofa/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1256
+            },
+            {
+              "src": "work/curved-module-sofa/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1276
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "곡선형 모듈 소파 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/curved-module-sofa/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 782
+            },
+            {
+              "src": "work/curved-module-sofa/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1250
+            },
+            {
+              "src": "work/curved-module-sofa/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1270
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0824-02",
+    "order": 50,
+    "slug": "phoenix-folding-mtb",
+    "title": "피닉스 접이식 산악자전거",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "피닉스 접이식 산악자전거 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "피닉스 접이식 산악자전거 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/phoenix-folding-mtb/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 865
+            },
+            {
+              "src": "work/phoenix-folding-mtb/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1384
+            },
+            {
+              "src": "work/phoenix-folding-mtb/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1406
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "피닉스 접이식 산악자전거 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/phoenix-folding-mtb/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 1203
+            },
+            {
+              "src": "work/phoenix-folding-mtb/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1925
+            },
+            {
+              "src": "work/phoenix-folding-mtb/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1955
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "피닉스 접이식 산악자전거 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/phoenix-folding-mtb/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 1133
+            },
+            {
+              "src": "work/phoenix-folding-mtb/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1813
+            },
+            {
+              "src": "work/phoenix-folding-mtb/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1841
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-1019-02",
+    "order": 51,
+    "slug": "wood-fireplace",
+    "title": "실내용 장작 벽난로",
+    "category": "뷰티·리빙",
+    "featured": false,
+    "summary": "실내용 장작 벽난로 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "실내용 장작 벽난로 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/wood-fireplace/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 480
+            },
+            {
+              "src": "work/wood-fireplace/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 768
+            },
+            {
+              "src": "work/wood-fireplace/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 780
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "실내용 장작 벽난로 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/wood-fireplace/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 480
+            },
+            {
+              "src": "work/wood-fireplace/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 768
+            },
+            {
+              "src": "work/wood-fireplace/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 780
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "실내용 장작 벽난로 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/wood-fireplace/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 480
+            },
+            {
+              "src": "work/wood-fireplace/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 768
+            },
+            {
+              "src": "work/wood-fireplace/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 780
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0821-03",
+    "order": 52,
+    "slug": "space-pod-office-chair",
+    "title": "스페이스팟 리클라이닝 사무용 의자",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "스페이스팟 리클라이닝 사무용 의자 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "스페이스팟 리클라이닝 사무용 의자 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/space-pod-office-chair/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 1158
+            },
+            {
+              "src": "work/space-pod-office-chair/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1853
+            },
+            {
+              "src": "work/space-pod-office-chair/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1882
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "스페이스팟 리클라이닝 사무용 의자 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/space-pod-office-chair/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 894
+            },
+            {
+              "src": "work/space-pod-office-chair/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1430
+            },
+            {
+              "src": "work/space-pod-office-chair/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1452
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "스페이스팟 리클라이닝 사무용 의자 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/space-pod-office-chair/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 1228
+            },
+            {
+              "src": "work/space-pod-office-chair/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1964
+            },
+            {
+              "src": "work/space-pod-office-chair/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1995
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0528",
+    "order": 53,
+    "slug": "magnetic-phone-mount",
+    "title": "다이얼 흡착식 차량용 휴대폰 거치대",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "다이얼 흡착식 차량용 휴대폰 거치대 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "다이얼 흡착식 차량용 휴대폰 거치대 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/magnetic-phone-mount/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 853
+            },
+            {
+              "src": "work/magnetic-phone-mount/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1365
+            },
+            {
+              "src": "work/magnetic-phone-mount/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1386
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "다이얼 흡착식 차량용 휴대폰 거치대 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/magnetic-phone-mount/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 678
+            },
+            {
+              "src": "work/magnetic-phone-mount/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1085
+            },
+            {
+              "src": "work/magnetic-phone-mount/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1102
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "다이얼 흡착식 차량용 휴대폰 거치대 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/magnetic-phone-mount/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 678
+            },
+            {
+              "src": "work/magnetic-phone-mount/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1085
+            },
+            {
+              "src": "work/magnetic-phone-mount/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1102
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0722",
+    "order": 54,
+    "slug": "double-roof-gazebo",
+    "title": "이중 지붕 방수 가제보",
+    "category": "아웃도어",
+    "featured": false,
+    "summary": "이중 지붕 방수 가제보 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "이중 지붕 방수 가제보 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/double-roof-gazebo/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 604
+            },
+            {
+              "src": "work/double-roof-gazebo/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 966
+            },
+            {
+              "src": "work/double-roof-gazebo/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 981
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "이중 지붕 방수 가제보 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/double-roof-gazebo/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 508
+            },
+            {
+              "src": "work/double-roof-gazebo/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 812
+            },
+            {
+              "src": "work/double-roof-gazebo/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 825
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "이중 지붕 방수 가제보 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/double-roof-gazebo/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 727
+            },
+            {
+              "src": "work/double-roof-gazebo/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1163
+            },
+            {
+              "src": "work/double-roof-gazebo/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1181
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-1018",
+    "order": 55,
+    "slug": "bingxiong-chest-freezer",
+    "title": "BingXiong 소형 냉동고",
+    "category": "주방·가전",
+    "featured": false,
+    "summary": "BingXiong 소형 냉동고 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "BingXiong 소형 냉동고 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/bingxiong-chest-freezer/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 914
+            },
+            {
+              "src": "work/bingxiong-chest-freezer/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1463
+            },
+            {
+              "src": "work/bingxiong-chest-freezer/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1486
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "BingXiong 소형 냉동고 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/bingxiong-chest-freezer/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 930
+            },
+            {
+              "src": "work/bingxiong-chest-freezer/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1488
+            },
+            {
+              "src": "work/bingxiong-chest-freezer/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1511
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "BingXiong 소형 냉동고 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/bingxiong-chest-freezer/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 961
+            },
+            {
+              "src": "work/bingxiong-chest-freezer/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1538
+            },
+            {
+              "src": "work/bingxiong-chest-freezer/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1562
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0824-03",
+    "order": 56,
+    "slug": "yunxiao-road-bike",
+    "title": "YUNXIAO 에어로 로드바이크",
+    "category": "모빌리티",
+    "featured": false,
+    "summary": "YUNXIAO 에어로 로드바이크 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "YUNXIAO 에어로 로드바이크 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/yunxiao-road-bike/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 985
+            },
+            {
+              "src": "work/yunxiao-road-bike/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1576
+            },
+            {
+              "src": "work/yunxiao-road-bike/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1601
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "YUNXIAO 에어로 로드바이크 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/yunxiao-road-bike/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 1073
+            },
+            {
+              "src": "work/yunxiao-road-bike/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1716
+            },
+            {
+              "src": "work/yunxiao-road-bike/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1743
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "YUNXIAO 에어로 로드바이크 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/yunxiao-road-bike/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 1082
+            },
+            {
+              "src": "work/yunxiao-road-bike/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 1732
+            },
+            {
+              "src": "work/yunxiao-road-bike/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1759
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-0905-01",
+    "order": 57,
+    "slug": "cloud-nest-sofa",
+    "title": "클라우드 네스트 패브릭 소파",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "클라우드 네스트 패브릭 소파 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "클라우드 네스트 패브릭 소파 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/cloud-nest-sofa/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 668
+            },
+            {
+              "src": "work/cloud-nest-sofa/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1068
+            },
+            {
+              "src": "work/cloud-nest-sofa/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1085
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "클라우드 네스트 패브릭 소파 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/cloud-nest-sofa/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 255
+            },
+            {
+              "src": "work/cloud-nest-sofa/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 409
+            },
+            {
+              "src": "work/cloud-nest-sofa/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 415
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "클라우드 네스트 패브릭 소파 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/cloud-nest-sofa/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 620
+            },
+            {
+              "src": "work/cloud-nest-sofa/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 992
+            },
+            {
+              "src": "work/cloud-nest-sofa/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 1008
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-1019-01",
+    "order": 58,
+    "slug": "portable-solar-panel",
+    "title": "캠핑용 접이식 태양광 충전 패널",
+    "category": "아웃도어",
+    "featured": false,
+    "summary": "캠핑용 접이식 태양광 충전 패널 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "캠핑용 접이식 태양광 충전 패널 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/portable-solar-panel/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 535
+            },
+            {
+              "src": "work/portable-solar-panel/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 856
+            },
+            {
+              "src": "work/portable-solar-panel/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 869
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "캠핑용 접이식 태양광 충전 패널 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/portable-solar-panel/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 463
+            },
+            {
+              "src": "work/portable-solar-panel/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 741
+            },
+            {
+              "src": "work/portable-solar-panel/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 753
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "캠핑용 접이식 태양광 충전 패널 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/portable-solar-panel/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 481
+            },
+            {
+              "src": "work/portable-solar-panel/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 769
+            },
+            {
+              "src": "work/portable-solar-panel/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 781
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "case-2026-1115",
+    "order": 59,
+    "slug": "studio-sound-booth",
+    "title": "조립식 방음·녹음 부스",
+    "category": "가구·인테리어",
+    "featured": false,
+    "summary": "조립식 방음·녹음 부스 상세페이지의 한국어 완성본을 확인할 수 있는 작업입니다.",
+    "improvements": [
+      "한국어 완성본 대표 구간 구성",
+      "모바일에서 확인하기 쉬운 이미지 순서 정리"
+    ],
+    "mode": "localized-only",
+    "completionGroups": [
+      {
+        "groupId": "done-01",
+        "after": {
+          "assetId": "done-01-after-01",
+          "alt": "조립식 방음·녹음 부스 한국어 완성본 1",
+          "sources": [
+            {
+              "src": "work/studio-sound-booth/done-01-after-01-w480.webp",
+              "width": 480,
+              "height": 782
+            },
+            {
+              "src": "work/studio-sound-booth/done-01-after-01-w768.webp",
+              "width": 768,
+              "height": 1251
+            },
+            {
+              "src": "work/studio-sound-booth/done-01-after-01-w780.webp",
+              "width": 780,
+              "height": 1271
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-02",
+        "after": {
+          "assetId": "done-02-after-01",
+          "alt": "조립식 방음·녹음 부스 한국어 완성본 2",
+          "sources": [
+            {
+              "src": "work/studio-sound-booth/done-02-after-01-w480.webp",
+              "width": 480,
+              "height": 778
+            },
+            {
+              "src": "work/studio-sound-booth/done-02-after-01-w768.webp",
+              "width": 768,
+              "height": 1246
+            },
+            {
+              "src": "work/studio-sound-booth/done-02-after-01-w780.webp",
+              "width": 780,
+              "height": 1265
+            }
+          ]
+        }
+      },
+      {
+        "groupId": "done-03",
+        "after": {
+          "assetId": "done-03-after-01",
+          "alt": "조립식 방음·녹음 부스 한국어 완성본 3",
+          "sources": [
+            {
+              "src": "work/studio-sound-booth/done-03-after-01-w480.webp",
+              "width": 480,
+              "height": 463
+            },
+            {
+              "src": "work/studio-sound-booth/done-03-after-01-w768.webp",
+              "width": 768,
+              "height": 740
+            },
+            {
+              "src": "work/studio-sound-booth/done-03-after-01-w780.webp",
+              "width": 780,
+              "height": 752
+            }
+          ]
+        }
+      }
+    ]
   }
 ]

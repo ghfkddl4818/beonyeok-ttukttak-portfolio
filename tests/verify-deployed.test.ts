@@ -202,7 +202,7 @@ describe('bounded deployed HTTP verification', () => {
   it('verifies the full route, catalog asset, metadata and missing-route contract', async () => {
     const fixture = createFixture();
     const result = await verifyFixture(fixture);
-    expect(result).toMatchObject({html: 42, sitemapUrls: 41, catalogWorks: 38, catalogAssets: 468, missingStatus: 404});
+    expect(result).toMatchObject({html: 63, sitemapUrls: 62, catalogWorks: 59, catalogAssets: 657, missingStatus: 404});
     expect(fixture.requests.every(({options}) => options.redirect === 'manual')).toBe(true);
     expect(new Set(fixture.requests.map(({url}) => url)).size).toBe(fixture.requests.length);
     for (const url of sourceUrls) expect(fixture.requests.some((request) => request.url === url)).toBe(true);
@@ -246,7 +246,7 @@ describe('bounded deployed HTTP verification', () => {
     const redirectUrl = `${ORIGIN}work/canonical/image-w480.webp`;
     fixture.records.set(requestedUrl, {status: 302, location: redirectUrl, body: '', contentType: 'text/plain'});
     fixture.records.set(redirectUrl, {body: new Uint8Array([82, 73, 70, 70]), contentType: 'image/webp'});
-    await expect(verifyFixture(fixture)).resolves.toMatchObject({catalogAssets: 468});
+    await expect(verifyFixture(fixture)).resolves.toMatchObject({catalogAssets: 657});
   });
 
   it('rejects wrong content types and oversized responses', async () => {

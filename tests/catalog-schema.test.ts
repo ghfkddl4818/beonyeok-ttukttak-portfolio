@@ -3,6 +3,7 @@ import {describe, expect, it} from 'vitest';
 import {
   APPROVED_IDS,
   ApprovalEvidenceSchema,
+  PublicationBatchesSchema,
   FEATURED_IDS,
   PrivateCatalogSchema,
   PrivateWorkSchema,
@@ -15,6 +16,7 @@ import {
 } from '../scripts/catalog-schema.mjs';
 
 const LOCALIZED_IDS = new Set([
+  ...WORK_CONTRACT.slice(38).map(({id}) => id),
   'case-2026-0207',
   'case-2026-0507-01',
   'case-2026-0507-02',
@@ -155,7 +157,7 @@ const validApproval = () => ({
   scope: 'organic-portfolio-publication',
   paidUse: 'not-approved',
   evidenceKind: 'user-chat',
-  approvedIds: [...APPROVED_IDS],
+  approvedIds: APPROVED_IDS.slice(0, 38),
 });
 
 const expectRejected = (schema: {safeParse(value: unknown): {success: boolean}}, value: unknown) => {
@@ -163,7 +165,7 @@ const expectRejected = (schema: {safeParse(value: unknown): {success: boolean}},
 };
 
 describe('private portfolio catalog schema', () => {
-  it('accepts the exact 38-work contract and exact topology totals', () => {
+  it('accepts the exact 59-work contract and exact topology totals', () => {
     const catalog = makePrivateCatalog();
     expect(PrivateCatalogSchema.parse(catalog)).toEqual(catalog);
     const groups = catalog.flatMap((work) => work.mode === 'before-after' ? work.comparisonGroups : []);
@@ -403,13 +405,23 @@ describe('public catalog schema and deterministic copy', () => {
 describe('private approval evidence schema', () => {
   it('accepts only the exact five-key approval and Appendix A allowlist order', () => {
     expect(ApprovalEvidenceSchema.parse(validApproval())).toEqual(validApproval());
-    expect(APPROVED_IDS).toHaveLength(38);
+    expect(APPROVED_IDS).toHaveLength(59);
     expect(FEATURED_IDS).toEqual([
       'case-2026-0324-01',
       'case-2026-0713',
       'case-2026-0507-01',
       'case-2026-0621-04',
     ]);
+  });
+
+  it('checks both publication dates and their respective case IDs', () => {
+    const first = validApproval();
+    const next = {...first, approvedAt: '2026-12-29', approvedIds: APPROVED_IDS.slice(38)};
+    expect(PublicationBatchesSchema.parse([first, next])).toEqual([first, next]);
+    expectRejected(PublicationBatchesSchema, [first]);
+    expectRejected(PublicationBatchesSchema, [first, {...next, approvedAt: first.approvedAt}]);
+    expectRejected(PublicationBatchesSchema, [first, {...next, paidUse: 'approved'}]);
+    expectRejected(PublicationBatchesSchema, [first, {...next, approvedIds: [first.approvedIds[0], ...next.approvedIds.slice(1)]}]);
   });
 
   it('rejects missing and unknown approval-evidence keys', () => {
@@ -422,10 +434,10 @@ describe('private approval evidence schema', () => {
 
   it('rejects duplicates, omissions, additions, reordering, or changed approval values', () => {
     const mutations = [
-      {...validApproval(), approvedIds: [...APPROVED_IDS, APPROVED_IDS[0]]},
-      {...validApproval(), approvedIds: APPROVED_IDS.slice(0, -1)},
-      {...validApproval(), approvedIds: [...APPROVED_IDS.slice(0, -1), 'case-2099-9999']},
-      {...validApproval(), approvedIds: [APPROVED_IDS[1], APPROVED_IDS[0], ...APPROVED_IDS.slice(2)]},
+      {...validApproval(), approvedIds: [...validApproval().approvedIds, APPROVED_IDS[0]]},
+      {...validApproval(), approvedIds: validApproval().approvedIds.slice(0, -1)},
+      {...validApproval(), approvedIds: [...validApproval().approvedIds.slice(0, -1), 'case-2099-9999']},
+      {...validApproval(), approvedIds: [APPROVED_IDS[1], APPROVED_IDS[0], ...validApproval().approvedIds.slice(2)]},
       {...validApproval(), paidUse: 'approved'},
     ];
     for (const mutation of mutations) expectRejected(ApprovalEvidenceSchema, mutation);

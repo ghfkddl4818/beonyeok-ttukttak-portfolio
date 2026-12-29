@@ -105,7 +105,7 @@ beforeAll(async () => {
 });
 
 describe('static route and semantic contract', () => {
-  it('emits home, hub, 38 exact details and one 404', () => {
+  it('emits home, hub, 59 exact details and one 404', () => {
     const expected = new Set([
       'index.html',
       'translation/index.html',
@@ -113,10 +113,10 @@ describe('static route and semantic contract', () => {
       '404.html',
       ...works.map(({slug}) => `work/${slug}/index.html`),
     ]);
-    expect(pages.size).toBe(42);
+    expect(pages.size).toBe(63);
     expect(new Set(pages.keys())).toEqual(expected);
     expect(works.filter(({mode}) => mode === 'before-after')).toHaveLength(28);
-    expect(works.filter(({mode}) => mode === 'localized-only')).toHaveLength(10);
+    expect(works.filter(({mode}) => mode === 'localized-only')).toHaveLength(31);
   });
 
   it('uses one h1 and the shared landmark/skip-link structure on every page', () => {
@@ -193,13 +193,17 @@ describe('navigation, ordering and progressive interaction', () => {
     expect(hub).not.toMatch(/<article[^>]*\shidden(?:\s|>)/);
   });
 
-  it('server-renders all 38 cards and enhances with native filters and 12-card batches', () => {
+  it('server-renders all 59 cards and enhances with native filters and 12-card batches', () => {
     const hub = pages.get('work/index.html')!;
-    expect(hub.match(/data-work-id=/g)).toHaveLength(38);
+    expect(hub.match(/data-work-id=/g)).toHaveLength(59);
+    for (const page of [hub, pages.get('translation/index.html')!, pages.get('index.html')!]) {
+      expect(page).toContain('총 번역 <b>100+</b>건');
+      expect(page).toContain('공개 사례 59건');
+    }
     expect(hub).toContain('<p class="result-copy" data-result-copy>작업 사례를 살펴보세요</p>');
     expect(hub).not.toContain('작업 사례를 살펴보세요.');
     expect(hub).not.toContain('선택한 조건의 작업 사례입니다.');
-    expect(hub).not.toContain('38개 작업 사례');
+    expect(hub).not.toContain('59개 작업 사례');
     expect(hub).toContain('data-result-copy');
     const resultCountTag = hub.match(/<[^>]*data-result-count[^>]*>/)?.[0];
     expect(resultCountTag).toMatch(/class="[^"]*\bvisually-hidden\b[^"]*"/);
@@ -207,7 +211,7 @@ describe('navigation, ordering and progressive interaction', () => {
     const seoDescription = hub.match(/<meta name="description" content="([^"]+)">/)?.[1];
     expect(seoDescription).toBe('중국 상세페이지의 BEFORE / AFTER와 한글 완성본 작업 사례를 제품군별로 살펴보세요.');
     expect(seoDescription).not.toMatch(/\d+\s*개/);
-    expect(seoDescription).not.toContain('38개 작업 사례');
+    expect(seoDescription).not.toContain('59개 작업 사례');
     const buttonLabels = [...hub.matchAll(/<button[^>]*data-filter[^>]*>([^<]+)<\/button>/g)].map((match) => match[1].trim());
     expect(buttonLabels).toEqual([
       '전체', 'BEFORE / AFTER', '한글 완성본',
@@ -416,9 +420,9 @@ describe('SEO, 404 and public support contracts', () => {
     expect(notFound).toContain(`<a href="${base}work/">작업 사례 보기</a>`);
   });
 
-  it('emits the exact 41-entry sitemap at sitemap.xml without a trailing slash endpoint', () => {
+  it('emits the exact 62-entry sitemap at sitemap.xml without a trailing slash endpoint', () => {
     const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-    expect(locations).toHaveLength(41);
+    expect(locations).toHaveLength(62);
     expect(locations).toEqual([
       'https://ghfkddl4818.github.io/beonyeok-ttukttak-portfolio/',
       'https://ghfkddl4818.github.io/beonyeok-ttukttak-portfolio/translation/',

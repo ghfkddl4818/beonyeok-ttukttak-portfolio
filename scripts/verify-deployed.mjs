@@ -18,7 +18,7 @@ const MAX_OVERALL_TIMEOUT_MS = 15 * 60_000;
 const DEFAULT_MAX_RESPONSE_BYTES = 16 * 1024 * 1024;
 const DEFAULT_MAX_TOTAL_BYTES = 128 * 1024 * 1024;
 const DEFAULT_CONCURRENCY = 6;
-const MAX_REQUESTS = 700;
+const MAX_REQUESTS = 900; // 657 images, 63 HTML pages, shared assets and redirects.
 const MAX_REDIRECTS = 3;
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
 const TEXT_MEDIA_TYPES = new Set(['application/javascript', 'application/json', 'application/xml']);
@@ -523,7 +523,7 @@ export async function verifyDeployed({
     origin: normalizedOrigin,
     kind: 'asset',
   }))))];
-  if (catalogSourceUrls.length !== 468) throw deployedError('catalog', 'catalog-source-count');
+  if (catalogSourceUrls.length !== 657) throw deployedError('catalog', 'catalog-source-count');
 
   const context = {
     origin: normalizedOrigin,

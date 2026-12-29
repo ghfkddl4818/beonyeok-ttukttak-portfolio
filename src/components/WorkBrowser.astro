@@ -18,7 +18,7 @@ const categories = ['산업·공구', '가구·인테리어', '주방·가전', 
       ))}
     </div>
     <p class="result-copy" data-result-copy>작업 사례를 살펴보세요</p>
-    <p class="visually-hidden" data-result-count aria-live="polite">전체 조건: 작업 사례 38건</p>
+    <p class="visually-hidden" data-result-count aria-live="polite">전체 조건: 작업 사례 {works.length}건</p>
     <div class="work-grid" data-work-grid>
       {sortedWorks.map((work) => <WorkCard work={work} />)}
     </div>

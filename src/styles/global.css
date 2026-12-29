@@ -112,6 +112,10 @@ h3 { margin: 12px 0; font-size: 1.35rem; }
 .copy-status { display: block; min-height: 1.6em; width: 100%; color: var(--muted); font-size: 0.88rem; }
 .mobile-instagram-cta { display: none; }
 
+.translation-stats { display: flex; align-items: center; gap: 14px; margin: 16px 0; color: var(--ink-deep); font-size: 1rem; font-weight: 650; }
+.translation-stats strong { font-weight: 750; }
+.translation-stats b { font-size: 1.45em; color: var(--accent); letter-spacing: -0.03em; font-weight: 850; vertical-align: -0.05em; }
+.translation-stats span { border-left: 1px solid currentColor; padding-left: 14px; line-height: 1.05; color: var(--muted); }
 .page-intro { padding-bottom: 48px; }
 .work-browser { padding-bottom: 24px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 18px; border-block: 1px solid var(--line); }

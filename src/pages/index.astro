@@ -1,4 +1,5 @@
 ---
+import TranslationStats from '../components/TranslationStats.astro';
 import WorkBrowser from '../components/WorkBrowser.astro';
 import Analytics from '../components/Analytics.astro';
 import ServiceNote from '../components/ServiceNote.astro';
@@ -70,6 +71,7 @@ const description = '브랜드 광고, 유튜브 영상, 쇼츠, 게임 하이�
       <section class="page-intro shell section-space">
         <p class="eyebrow">번역뚝딱</p>
         <h2 class="detail-title">상세페이지 번역</h2>
+        <TranslationStats />
         <p>타오바오·1688의 중국어 상세페이지를 국내 쇼핑몰에 맞는 문장으로 다듬었습니다.</p>
         <details class="rates"><summary>번역 단가와 작업 안내</summary><ServiceNote /><a href={withBase('/translation/')}>번역 서비스 자세히 보기 →</a></details>
       </section>

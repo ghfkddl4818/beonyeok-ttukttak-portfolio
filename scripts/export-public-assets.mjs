@@ -18,7 +18,7 @@ import {fileURLToPath} from 'node:url';
 import sharp from 'sharp';
 
 import {
-  ApprovalEvidenceSchema,
+  PublicationBatchesSchema,
   PrivateCatalogSchema,
   PublicCatalogSchema,
   altFor,
@@ -366,7 +366,7 @@ export const topologyTotals = (catalog) => {
 
 const assertAuthoritativeTotals = (catalog) => {
   const totals = topologyTotals(catalog);
-  const expected = {records: 38, beforeAfter: 28, localizedOnly: 10, comparisonGroups: 64, direct: 59, partial: 2, composite: 3, beforeAssets: 67, comparisonAfterAssets: 64, completionAssets: 30, crops: 0};
+  const expected = {records: 59, beforeAfter: 28, localizedOnly: 31, comparisonGroups: 64, direct: 59, partial: 2, composite: 3, beforeAssets: 67, comparisonAfterAssets: 64, completionAssets: 93, crops: 0};
   for (const [key, value] of Object.entries(expected)) {
     if (totals[key] !== value) throw new Error(`authoritative total mismatch: ${key}`);
   }
@@ -535,7 +535,7 @@ export async function runExport(options, {repoRoot = REPO_ROOT} = {}) {
     const sealed = await loadSealedCatalog(options.catalog);
     const approval = await loadStableJson(options.approval, 'approval evidence');
     const privateCatalog = PrivateCatalogSchema.parse(sealed.value);
-    ApprovalEvidenceSchema.parse(approval.value);
+    PublicationBatchesSchema.parse(approval.value);
     const sourceRootReal = await realpath(options.sourceRoot);
     const sourceInfo = await stat(sourceRootReal);
     if (!sourceInfo.isDirectory()) throw new Error('source root must be a directory');

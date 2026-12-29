@@ -48,6 +48,27 @@ export const WORK_CONTRACT = Object.freeze([
   {id: 'case-2026-0621-03', order: 36, slug: 'swan-garden-canopy', title: '스완 캐노피 야외 정원 차양막', category: '아웃도어', mode: 'localized-only', featured: false},
   {id: 'case-2026-0621-04', order: 37, slug: 'solar-aluminum-pergola', title: '태양광 알루미늄 합금 차양 퍼골라', category: '아웃도어', mode: 'localized-only', featured: true},
   {id: 'case-2026-0713', order: 38, slug: 'electric-beauty-bed', title: '다기능 전동 미용 베드', category: '뷰티·리빙', mode: 'localized-only', featured: true},
+  {id: 'case-2026-0821-01', order: 39, slug: 'motor-assisted-bike', title: '디스크 브레이크 전기자전거', category: '모빌리티', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0806-01', order: 40, slug: 'swivel-recliner', title: '회전형 전동 리클라이너 소파', category: '가구·인테리어', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0821-02', order: 41, slug: 'jianshe-city-bike', title: '젠서 도심형 전기자전거', category: '모빌리티', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0905-02', order: 42, slug: 'removable-battery-mtb', title: '26인치 탈착식 배터리 전기 산악자전거', category: '모빌리티', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0806-02', order: 43, slug: 'cloud-lounge-recliner', title: '쿠션형 전동 리클라이너 소파', category: '가구·인테리어', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0824-01', order: 44, slug: 'folding-bike-guide', title: '접이식 자전거 사이즈와 구성 안내', category: '모빌리티', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0905-03', order: 45, slug: 'commuter-basket-ebike', title: '바구니형 출퇴근 전기자전거', category: '모빌리티', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0729-01', order: 46, slug: 'folding-fabric-sofa', title: '다용도 패브릭 소파베드', category: '가구·인테리어', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0905-04', order: 47, slug: 'phoenix-low-step', title: '피닉스 저상형 전기자전거', category: '모빌리티', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0731', order: 48, slug: 'galvanized-pavilion', title: '아연도금 지붕 파고라', category: '아웃도어', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0729-02', order: 49, slug: 'curved-module-sofa', title: '곡선형 모듈 소파', category: '가구·인테리어', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0824-02', order: 50, slug: 'phoenix-folding-mtb', title: '피닉스 접이식 산악자전거', category: '모빌리티', mode: 'localized-only', featured: false},
+  {id: 'case-2026-1019-02', order: 51, slug: 'wood-fireplace', title: '실내용 장작 벽난로', category: '뷰티·리빙', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0821-03', order: 52, slug: 'space-pod-office-chair', title: '스페이스팟 리클라이닝 사무용 의자', category: '가구·인테리어', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0528', order: 53, slug: 'magnetic-phone-mount', title: '다이얼 흡착식 차량용 휴대폰 거치대', category: '모빌리티', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0722', order: 54, slug: 'double-roof-gazebo', title: '이중 지붕 방수 가제보', category: '아웃도어', mode: 'localized-only', featured: false},
+  {id: 'case-2026-1018', order: 55, slug: 'bingxiong-chest-freezer', title: 'BingXiong 소형 냉동고', category: '주방·가전', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0824-03', order: 56, slug: 'yunxiao-road-bike', title: 'YUNXIAO 에어로 로드바이크', category: '모빌리티', mode: 'localized-only', featured: false},
+  {id: 'case-2026-0905-01', order: 57, slug: 'cloud-nest-sofa', title: '클라우드 네스트 패브릭 소파', category: '가구·인테리어', mode: 'localized-only', featured: false},
+  {id: 'case-2026-1019-01', order: 58, slug: 'portable-solar-panel', title: '캠핑용 접이식 태양광 충전 패널', category: '아웃도어', mode: 'localized-only', featured: false},
+  {id: 'case-2026-1115', order: 59, slug: 'studio-sound-booth', title: '조립식 방음·녹음 부스', category: '가구·인테리어', mode: 'localized-only', featured: false},
 ]);
 
 export const APPROVED_IDS = Object.freeze(WORK_CONTRACT.map(({id}) => id));
@@ -149,7 +170,7 @@ const CompletionGroup = z.object({
 
 const Common = z.object({
   id: Id,
-  order: z.int().min(1).max(38),
+  order: z.int().min(1).max(WORK_CONTRACT.length),
   slug: Slug,
   title: z.string().trim().min(1),
   category: z.enum(['산업·공구', '가구·인테리어', '주방·가전', '운동·헬스', '아웃도어', '모빌리티', '뷰티·리빙']),
@@ -251,7 +272,7 @@ const addPrivateCropIssues = (catalog, ctx) => {
   if (cropCount !== 1) ctx.addIssue({code: 'custom', message: 'exactly one crop is required'});
 };
 
-export const PrivateCatalogSchema = z.array(PrivateWorkSchema).length(38).superRefine((catalog, ctx) => {
+export const PrivateCatalogSchema = z.array(PrivateWorkSchema).length(WORK_CONTRACT.length).superRefine((catalog, ctx) => {
   addCatalogContractIssues(catalog, ctx);
   addPrivateCropIssues(catalog, ctx);
 });
@@ -337,19 +358,25 @@ const PublicWorkSchema = z.discriminatedUnion('mode', [
   }).strict(),
 ]).superRefine(addAssetIdentityIssues).superRefine(addPublicCopyIssues);
 
-export const PublicCatalogSchema = z.array(PublicWorkSchema).length(38).superRefine(addCatalogContractIssues);
+export const PublicCatalogSchema = z.array(PublicWorkSchema).length(WORK_CONTRACT.length).superRefine(addCatalogContractIssues);
 
-export const ApprovalEvidenceSchema = z.object({
-  approvedAt: z.literal('2026-07-21'),
+const evidenceFor = (date, ids) => z.object({
+  approvedAt: z.literal(date),
   scope: z.literal('organic-portfolio-publication'),
   paidUse: z.literal('not-approved'),
   evidenceKind: z.literal('user-chat'),
-  approvedIds: z.array(Id).length(38),
+  approvedIds: z.array(Id).length(ids.length),
 }).strict().superRefine((approval, ctx) => {
-  if (approval.approvedIds.some((id, index) => id !== APPROVED_IDS[index])) {
+  if (approval.approvedIds.some((id, index) => id !== ids[index])) {
     ctx.addIssue({code: 'custom', message: 'approvedIds must exactly match Appendix A order'});
   }
 });
+
+export const ApprovalEvidenceSchema = evidenceFor('2026-07-21', APPROVED_IDS.slice(0, 38));
+export const PublicationBatchesSchema = z.tuple([
+  ApprovalEvidenceSchema,
+  evidenceFor('2026-12-29', APPROVED_IDS.slice(38)),
+]);
 
 export const summaryFor = ({title, mode}) => mode === 'before-after'
   ? `${title} 상세페이지의 중국어 원문과 한국어 완성본을 함께 확인할 수 있는 작업입니다.`

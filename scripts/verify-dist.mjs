@@ -376,14 +376,14 @@ export async function verifyDist({repoRoot = REPO_ROOT, distRoot = join(repoRoot
   const fileSet = new Set(files.map(({path}) => path));
   const htmlPaths = files.filter(({path}) => path.endsWith('.html')).map(({path}) => path);
   const expectedHtml = expectedHtmlPaths(catalog);
-  if (htmlPaths.length !== 42 || expectedHtml.length !== 42 || htmlPaths.some((path) => !expectedHtml.includes(path)) || expectedHtml.some((path) => !fileSet.has(path))) {
+  if (htmlPaths.length !== 63 || expectedHtml.length !== 63 || htmlPaths.some((path) => !expectedHtml.includes(path)) || expectedHtml.some((path) => !fileSet.has(path))) {
     throw safeError('HTML route contract mismatch');
   }
 
   const expectedSitemapUrls = expectedHtml
     .filter((path) => path !== '404.html')
     .map(expectedCanonicalForHtml);
-  if (expectedSitemapUrls.length !== 41) throw safeError('sitemap route count mismatch');
+  if (expectedSitemapUrls.length !== 62) throw safeError('sitemap route count mismatch');
   assertSitemapContract(await readFile(join(outputRoot, 'sitemap.xml'), 'utf8'), expectedSitemapUrls);
   if (await readFile(join(outputRoot, 'robots.txt'), 'utf8') !== ROBOTS) throw safeError('robots sitemap contract mismatch');
 
