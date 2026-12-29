@@ -1,4 +1,4 @@
-import {media, portfolioPaths} from './video-assets.mjs';
+import {media, portfolioPaths, previousMedia} from './video-assets.mjs';
 import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
@@ -232,7 +232,9 @@ export const scanArtifactBytes = async ({path, bytes, scope, published = false, 
   assertSafeRepositoryPath(path, {scope});
   const expected = portfolioDigest(path);
   if (expected) {
-    if (createHash('sha256').update(bytes).digest('hex') !== expected) throw policyError('media-digest', scope, path);
+    const digest = createHash('sha256').update(bytes).digest('hex');
+    const historical = scope === 'history' && previousMedia[path] === digest;
+    if (digest !== expected && !historical) throw policyError('media-digest', scope, path);
     if (path.endsWith('.mp4')) {
       if (bytes.toString('ascii',4,8) !== 'ftyp' || bytes.length >= 50_000_000) throw policyError('media-format', scope, path);
       return {binary: true, metadata: {format: 'mp4'}};

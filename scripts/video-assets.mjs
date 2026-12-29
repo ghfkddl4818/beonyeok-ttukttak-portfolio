@@ -64,3 +64,21 @@ export const media = Object.freeze({
   "media/yak.webp": "6fb012474d0c58586fcff098444a2b6780bf28ceca50a11d7ca6ee60004ca99a"
 });
 export const portfolioPaths = [...Object.keys(media), 'media/credits.txt', 'mark.svg', 'studio.js', 'studio.css'];
+
+// Superseded files from 22b5ac5. These are valid only at their original paths in Git history.
+export const previousMedia = Object.freeze({
+  "public/media/process-shorts.webp": "c584020b55a58975d0440905220a4bf46715b6c0dda5480dfefd88183109b629",
+  "public/media/process-shorts.mp4": "1c0489ef1ebff09bab49d45c046854f4fc6d3dd514c474e95b5ccae21c1e00ab",
+  "public/media/process-gaming.webp": "f95035b4cfff64aa05a06045c6886a3c2daf3cf642fc3d9707b4c14fd001bb0c",
+  "public/media/process-gaming.mp4": "5636d283450b5d66909b3046d34dc46cc34e54110d60e83bc65508bcf3346e4c",
+  "public/media/process-film.webp": "40fce069377f1f3469e951dbcc242d080852dbce27848851e3e78810735c733a",
+  "public/media/process-film.mp4": "cf97ab4bc27c2e14b7099896336a133e0622723f524e5763fe65ff476450e99a",
+  "public/media/process-documentary.webp": "4d9d23497efb0773836a8f02bd08a0e68cdfd1d02b8a66040ab47ad65768ac9d",
+  "public/media/process-documentary.mp4": "a0cfef2c55d5a8e9f7e7ad4f705c97134ba0521c3aa92866653aa44ee87b63a9",
+  "public/media/process-commercial.webp": "4cfe6fc78826326f5724178eb03332ed51f18d2573c21f29f09b41f38c9a6485",
+  "public/media/process-commercial.mp4": "586354cf472ba5a7870b849b030ed31994f5ff2deb86d4c7daefa6c2144fec7f",
+  "public/media/process-animation.webp": "61a056c0f62b16efcfacc2eb901e6fab3ed6dec03abc87a359270ceffd939d97",
+  "public/media/process-animation.mp4": "7c5007cc545a71002d717edefa6746e6261dc7407382b000d988356812845a8d",
+  "public/media/reel.mp4": "17f612b7e2666a63154e726fb569d3881e2c2a2cb4551d5681a3bb0a224f9e08",
+  "public/media/share.webp": "abddc9cda14d4a4e374fdabb24c42ede2d495e6886c70b713e3fe8fa31f1705e"
+});

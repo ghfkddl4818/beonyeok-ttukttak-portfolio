@@ -24,6 +24,19 @@ import {
 } from '../scripts/verify-public-security.mjs';
 import {verifyGitHistory} from '../scripts/verify-git-history.mjs';
 
+it('accepts a prior portfolio file only at its original historical path', async () => {
+  const path = 'public/media/share.webp';
+  const {stdout: bytes, status} = spawnSync('git', ['show', '22b5ac58c927f81dc30f53489229dbd65648a207:' + path]);
+  expect(status).toBe(0);
+  const file = {path, bytes, scope: 'history', published: true};
+  await expect(scanArtifactBytes(file)).resolves.toMatchObject({binary: true});
+  for (const scope of ['public', 'staged index', 'working tree', 'dist']) {
+    await expect(scanArtifactBytes({...file, scope})).rejects.toThrow(/media-digest/);
+  }
+  await expect(scanArtifactBytes({...file, path: 'public/media/ice.webp'})).rejects.toThrow(/media-digest/);
+  await expect(scanArtifactBytes({...file, bytes: bytes.subarray(1)})).rejects.toThrow(/media-digest/);
+});
+
 const roots: string[] = [];
 const bs = String.fromCharCode(92);
 const slash = '/';
