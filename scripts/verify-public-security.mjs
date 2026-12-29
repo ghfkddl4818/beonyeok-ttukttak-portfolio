@@ -233,7 +233,8 @@ export const scanArtifactBytes = async ({path, bytes, scope, published = false, 
   const expected = portfolioDigest(path);
   if (expected) {
     const digest = createHash('sha256').update(bytes).digest('hex');
-    const historical = scope === 'history' && previousMedia[path] === digest;
+    const prior = previousMedia[path];
+    const historical = scope === 'history' && (Array.isArray(prior) ? prior.includes(digest) : prior === digest);
     if (digest !== expected && !historical) throw policyError('media-digest', scope, path);
     if (path.endsWith('.mp4')) {
       if (bytes.toString('ascii',4,8) !== 'ftyp' || bytes.length >= 50_000_000) throw policyError('media-format', scope, path);
