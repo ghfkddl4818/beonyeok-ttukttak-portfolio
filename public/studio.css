@@ -249,3 +249,9 @@ dialog .exit:hover{background:#38383a}
 .start-demo span{display:grid;place-items:center;position:absolute;right:5%;bottom:17%;width:48px;height:48px;border-radius:50%;background:#fafafa;color:#121214;box-shadow:0 2px 20px #0005;font-size:17px;padding-left:3px}
 .start-demo:hover span{background:var(--spark);color:#111}
 @media(max-width:750px){.demo-screen{max-width:360px}}
+
+#viewer .companion{margin:8px 0 0;padding:4px 0;font:inherit;font-size:15px;font-weight:650;color:var(--spark);background:none;border:0;text-align:left;cursor:pointer}
+#viewer .companion:hover{text-decoration:underline}
+#viewer[data-key="arch"][open]{width:min(40dvh,93vw);max-height:94dvh;overflow:auto}
+#viewer[data-key="arch"] .info{padding:9px 14px}
+#viewer[data-key="arch"] #credit{margin-top:5px}

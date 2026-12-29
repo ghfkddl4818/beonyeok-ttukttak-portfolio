@@ -1,6 +1,6 @@
 # DETAILER · 디테일러
 
-첫 화면에는 영상 19편과 쇼릴을 표시합니다. 영상별 링크는 `#play-tang`처럼 영상 키를 사용합니다. 상세페이지는 `#detail`, 번역 서비스 소개는 `translation/`, 전체 사례는 `work/`에서 확인합니다.
+첫 화면에는 영상 23편과 쇼릴을 표시합니다. 영상별 링크는 `#play-tang`처럼 영상 키를 사용합니다. 상세페이지는 `#detail`, 번역 서비스 소개는 `translation/`, 전체 사례는 `work/`에서 확인합니다.
 
 영상 목록과 발췌 표시는 `src/data/video.json`에서 관리합니다. 공개용 MP4와 WebP는 `public/media/`에 있으며, 검토한 파일별 SHA-256은 `scripts/video-assets.mjs`에 기록합니다. 원본 파일, 지원용 문서, 메일 서명은 포함하지 않습니다. 게임 영상 두 편의 출처와 이용 조건은 `public/media/credits.txt`에 있습니다.
 

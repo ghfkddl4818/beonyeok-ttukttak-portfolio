@@ -1,5 +1,15 @@
 // Only the reviewed, compressed portfolio copies may be published.
 export const media = Object.freeze({
+  "media/bind-tall.webp": "b1bcaf0e7d3c3b60cf73d137751afab9a89a2a6cc1b3694d257cb996599de5b1",
+  "media/bind.mp4": "52b028c942699ea6f8997fb40a133095d834b7ba1c017ddd7e3a470e2424cd0f",
+  "media/bind.webp": "8b656cac7682b4ce97f8dcfca3fd48840d70bec46ab19183a2ab85fffe9945e0",
+  "media/bell.mp4": "71e8521f103a4e4747aae6fa507dc96f58ef675be34689ad6de74b3ae20f1160",
+  "media/bell.webp": "4d8a1e91470ac1e14a10c5ea26e918d7e364bb1c360a163f7fd6ef68dbb7ac51",
+  "media/push.mp4": "567caa18c742a81c4c81daedf9683d0f4bbdbec1aadf64ae23b9ed545ff9a366",
+  "media/push.webp": "7303a8b3e406642eb5962ad5de8352a68de6887cb9a99b0aafafe25e8253094c",
+  "media/arch-tall.webp": "86e4c1ce5ae99c6c2ef718bbeadfbfedf0ab2000b5271e42a4ea0ce13ffb9bf5",
+  "media/arch.mp4": "32e0574eab05ebffc8bd6eae40f43cf99faad36dbf1591f6c99c7dcda09290d7",
+  "media/arch.webp": "6cc0f17796a77e89a6ce509773de17e5b8f731c7a255501dfc54a27bd5c2880b",
   "media/b17.mp4": "038e57b4e6ceadb01d2901c8eb64fafa50b938abce4011f25feb600f4a30f6b9",
   "media/b17.webp": "ec3a0bc11e0a0e1ca6f74bb65d1e4339c21be62473af4d4485b190f6a4c40c67",
   "media/slice.mp4": "d54abecd85b67aa4588d0cb3220feab6477fc316e2fc58b43ad787467d4c9013",

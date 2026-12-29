@@ -463,7 +463,7 @@ export async function verifyDist({repoRoot = REPO_ROOT, distRoot = join(repoRoot
 
   const videoHome = htmlByPath.get('index.html');
   const videoIds = [...videoHome.matchAll(/data-key="([a-z0-9]+)"/g)].map(m => m[1]);
-  if (new Set(videoIds).size !== 19 || videoIds.length !== 19 || !videoIds.every(id => media[`media/${id}.mp4`] && media[`media/${id}.webp`]) || !media['media/reel.mp4']) throw safeError('video catalog mismatch');
+  if (new Set(videoIds).size !== 23 || videoIds.length !== 23 || !videoIds.every(id => media[`media/${id}.mp4`] && media[`media/${id}.webp`]) || !media['media/reel.mp4']) throw safeError('video catalog mismatch');
   const videoLoad = ['studio.js','studio.css','fonts/WantedSansVariable.woff2','mark.svg','media/banner.webp',...videoIds.slice(0,3).map(id => `media/${id}.webp`), ...cssPaths];
   assertInitialHomeBudget((await Promise.all(videoLoad.map(async file => (await stat(join(outputRoot,file))).size))).reduce((a,b)=>a+b,0));
   const home = htmlByPath.get('translation/index.html');

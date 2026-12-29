@@ -92,6 +92,21 @@
  const credit = one('#credit');
  const gameCredit = credit.innerHTML.split('</summary>').at(-1);
  filmCredits.game = filmCredits.low = gameCredit;
+ filmCredits.push = '<a href="https://commons.wikimedia.org/wiki/File:Fantastic_Contraption_-_Greg%27s_Monorail_Hugger.webm" target="_blank" rel="noopener noreferrer">Fantastic Contraption – Greg’s Monorail Hugger</a> · Sarah Northway, 2016. DETAILER 가로 재편집, 한글 자막, 화면 확대와 음향 편집. 원본과 편집본 모두 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> 적용. 효과음 Kenney Interface Sounds (CC0).';
+ filmCredits.bind = '가상 브랜드 광고 연습작 · Pexels 촬영 소재 <a href="https://www.pexels.com/video/5752372/" target="_blank" rel="noopener noreferrer">준비</a> · <a href="https://www.pexels.com/video/5752378/" target="_blank" rel="noopener noreferrer">핸드랩</a> · <a href="https://www.pexels.com/video/5752365/" target="_blank" rel="noopener noreferrer">훈련</a>. DETAILER 편집 및 로고 디자인. 출연자의 실제 제품 추천과 무관합니다.';
+ filmCredits.arch = filmCredits.bell = filmCredits.renfest;
+ const companion = document.createElement('button');
+ companion.type = 'button';
+ companion.className = 'companion';
+ companion.hidden = true;
+ credit.before(companion);
+ companion.onclick = () => {
+   const next = viewer.dataset.key === 'bell' ? 'arch' : 'bell';
+   if (location.hash.startsWith('#play-')) history.replaceState(null, '', '#play-'+next);
+   openPlayer(next,true);
+   viewer.scrollTop = 0;
+   companion.focus({preventScroll:true});
+ };
  const studyCredits = {
    gaming:gameCredit+'<br>원본과 세로 편집본을 비교한 이 시연에도 CC BY-SA 3.0을 적용합니다.',
    shorts:filmCredits.renfest, animation:filmCredits.school+' · 대사 간격을 바꾼 장면은 비교용입니다.',
@@ -201,6 +216,8 @@
    one('#credit').open = false;
    stopStudy();
    fullFilm.hidden = key !== 'b17';
+   companion.hidden = key !== 'bell' && key !== 'arch';
+   companion.textContent = key === 'bell' ? '같은 인터뷰의 쇼츠 보기 · 25초 →' : '인터뷰 본편 보기 · 2분 02초 →';
    credit.hidden = !filmCredits[key];
    credit.innerHTML = '<summary>출처 및 라이선스</summary>'+(filmCredits[key] || '');
    one('#problem').textContent = '';
