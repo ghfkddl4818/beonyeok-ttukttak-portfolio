@@ -92,6 +92,7 @@
  });
  one('#share').onclick = async () => {
    const link = new URL(location.href);
+   link.search = '';
    link.hash = 'play-'+viewer.dataset.key;
    try {await navigator.clipboard.writeText(link.href);
      one('#share span').textContent = location.protocol==='file:'?'내 PC 링크 복사됨':'복사 완료';

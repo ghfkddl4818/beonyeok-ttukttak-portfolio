@@ -206,3 +206,22 @@ h3 { margin: 12px 0; font-size: 1.35rem; }
   }
   .group-heading { align-items: flex-start; flex-direction: column; }
 }
+#stats-settings { padding: 0 0 20px; text-align: center; background: var(--paper-warm); }
+body:has(.tail) #stats-settings { background:#101012; color:#ddd; }
+#stats-settings > button { font-size:12px; background:none; border:0; color:inherit; text-decoration:underline; cursor:pointer; padding:6px; }
+#stats-choice { display:flex; align-items:center; gap:14px; padding:12px 16px; color:#f6f6f7; background:#222226; text-align:left; font-size:13px; line-height:1.5; }
+#stats-settings #stats-choice { position:fixed; z-index:21; bottom:16px; left:16px; width:min(500px, calc(100% - 32px)); border:1px solid #525258; border-radius:14px; box-shadow:0 6px 30px #0003; max-height:60dvh; overflow:auto; }
+#stats-choice summary { cursor:pointer; color:#ccc; font-size:12px; }
+#stats-choice a { color:white; text-decoration:underline; }
+.stats-actions { display:flex; gap:6px; flex-shrink:0; }
+#stats-choice button { border:1px solid #85858c; border-radius:20px; background:none; color:white; font-size:13px; line-height:1; padding:10px 13px; cursor:pointer; }
+#stats-choice button:hover { background:#44444a; }
+#stats-choice :focus-visible { outline:2px solid #ff9975; outline-offset:2px; }
+dialog #stats-choice { border-top:1px solid #444; }
+#viewer.portrait #stats-choice, #contact #stats-choice { flex-wrap:wrap; gap:6px; }
+@media(max-width:650px) {
+  #stats-choice { flex-wrap:wrap; gap:6px; }
+  #stats-settings #stats-choice { left:10px; width:calc(100% - 20px); bottom:calc(10px + env(safe-area-inset-bottom)); }
+  body:has(.mobile-instagram-cta:not([hidden])):not(.movie) #stats-settings #stats-choice { bottom:calc(72px + env(safe-area-inset-bottom)); }
+  .stats-actions { margin-left:auto; }
+}

@@ -1,5 +1,6 @@
 ---
 import BrandMark from '../components/BrandMark.astro';
+import Analytics from '../components/Analytics.astro';
 import {withBase} from '../lib/paths';
 import '../styles/global.css';
 
@@ -51,5 +52,6 @@ const ogImage = new URL(withBase('/og.png'), Astro.site).href;
         <p>중국 상세페이지를 한국 판매 환경에 맞게 정리합니다.</p>
       </div>
     </footer>
+    {!noindex && <Analytics />}
   </body>
 </html>

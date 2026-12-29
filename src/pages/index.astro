@@ -1,5 +1,6 @@
 ---
 import WorkBrowser from '../components/WorkBrowser.astro';
+import Analytics from '../components/Analytics.astro';
 import ServiceNote from '../components/ServiceNote.astro';
 import videos from '../data/video.json';
 import '../styles/global.css';
@@ -83,6 +84,7 @@ const description = '브랜드 광고, 유튜브 영상, 쇼츠, 게임 하이�
 <a aria-label="카카오톡으로 문의" class="channel" data-inquiry="video" href="https://open.kakao.com/o/s4ocAs3i" rel="noopener noreferrer" target="_blank">카카오톡으로 문의 <svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
 <a aria-label="카카오톡으로 문의" class="channel" data-inquiry="detail" href="https://open.kakao.com/o/suADshri" rel="noopener noreferrer" target="_blank">카카오톡으로 문의 <svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
 <a aria-label="인스타그램 작업 사례" class="channel" data-inquiry="detail" href="https://www.instagram.com/beonyeok.ttukttak/" rel="noopener noreferrer" target="_blank">인스타그램 DM <svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></dialog>
+  <Analytics />
   <script src="studio.js" is:inline defer></script>
 </body>
 </html>

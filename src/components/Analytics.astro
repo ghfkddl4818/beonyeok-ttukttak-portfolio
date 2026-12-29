@@ -1,0 +1,154 @@
+<div id="stats-settings" hidden>
+  <button type="button" aria-controls="stats-choice" aria-expanded="false">방문 통계 설정</button>
+  <aside id="stats-choice" aria-label="방문 통계 동의" hidden>
+    <div>
+      Google 애널리틱스 쿠키로 방문·영상 시청·문의 클릭을 집계해도 될까요?
+      <details>
+        <summary>자세히 보기</summary>
+        동의하면 브라우저 식별자와 이용 기록이 Google로 전송돼 국가별 방문과 작품별 반응을 분석합니다.
+        광고에 사용하지 않으며 거절해도 모든 기능을 이용할 수 있습니다.
+        선택은 90일간 기억하며 하단에서 변경할 수 있습니다.
+        <a href="https://policies.google.com/technologies/partner-sites?hl=ko" rel="noreferrer" target="_blank">Google 데이터 처리 안내</a>
+      </details>
+    </div>
+    <div class="stats-actions">
+      <button type="button" data-choice="no">거절</button>
+      <button type="button" data-choice="yes">동의</button>
+    </div>
+  </aside>
+</div>
+<script is:inline>
+(() => {
+  const base = '/beonyeok-ttukttak-portfolio/';
+  if (location.origin !== 'https://ghfkddl4818.github.io' || !location.pathname.startsWith(base)) return;
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || navigator.webdriver) return;
+  const id = 'G-LMT0KEGR45';
+  const key = 'cutframe.stats.v1';
+  const lifetime = 90 * 86400;
+  const settings = document.querySelector('#stats-settings');
+  const edit = settings.querySelector('button');
+  const choice = document.querySelector('#stats-choice');
+  const viewer = document.querySelector('#viewer');
+  const player = viewer?.querySelector('video');
+  let enabled = false;
+  let saved;
+  try {
+    const pref = JSON.parse(localStorage.getItem(key));
+    if (pref?.until > Date.now()) saved = pref.choice;
+  } catch {}
+  function showPrompt(show) {
+    choice.hidden = !show;
+    edit.setAttribute('aria-expanded', String(show));
+    if (!show) choice.querySelector('details').open = false;
+  }
+  settings.hidden = false;
+  edit.onclick = () => showPrompt(choice.hidden);
+  showPrompt(!saved);
+  // A direct video link opens a native modal. Keep the choice accessible inside it.
+  if (viewer) {
+    const place = () => {
+      const parent = document.querySelector('dialog[open]') || settings;
+      if (choice.parentElement !== parent) parent.append(choice);
+    };
+    const observer = new MutationObserver(place);
+    document.querySelectorAll('dialog').forEach(d => observer.observe(d,{attributes:true,attributeFilter:['open']}));
+    place();
+  }
+  function tag() { window.dataLayer.push(arguments); }
+  function event(name, params) {
+    if (enabled) tag('event', name, {...params, send_to:id});
+  }
+  function start() {
+    if (enabled) return;
+    enabled = true;
+    window.dataLayer = window.dataLayer || [];
+    tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    const config = {
+      allow_google_signals:false, allow_ad_personalization_signals:false,
+      cookie_domain:'none', cookie_path:base, cookie_expires:lifetime, cookie_update:false,
+      cookie_prefix:'cutframe', cookie_flags:'SameSite=Lax;Secure',
+      page_location:location.origin + location.pathname,
+      page_referrer:document.referrer ? new URL(document.referrer).origin : ''
+    };
+    // Use non-personal campaign labels only. Never pass arbitrary URLs or fragments.
+    const query = new URLSearchParams(location.search);
+    for (const field of ['source','medium','campaign']) {
+      const value = query.get('utm_'+field);
+      if (/^[a-z][a-z0-9_-]{0,31}$/i.test(value || ''))
+        config['campaign_'+(field === 'campaign' ? 'name' : field)] = value;
+    }
+    tag('set',config);
+    tag('js', new Date());
+    tag('config',id,config);
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'no-referrer';
+    script.src = 'https://www.googletagmanager.com/gtag/js?id='+id;
+    document.head.append(script);
+    if (player && !player.paused && player.readyState >= 3) play();
+  }
+  choice.querySelectorAll('button').forEach(button => button.onclick = () => {
+    const value = button.dataset.choice;
+    try { localStorage.setItem(key,JSON.stringify({choice:value,until:Date.now()+lifetime*1000})); } catch {}
+    showPrompt(false);
+    if (value === 'yes') start();
+    else if (enabled) {
+      enabled = false;
+      window['ga-disable-'+id] = true;
+      tag('consent','update',{analytics_storage:'denied'});
+      for (const item of document.cookie.split(';')) {
+        const name = item.split('=')[0].trim();
+        if (name.startsWith('cutframe_ga')) document.cookie = name+'=; Max-Age=0; Path='+base+'; Secure';
+      }
+      location.reload();
+    }
+  });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const channel = a.hostname === 'open.kakao.com' ? 'kakao' : a.hostname === 'www.instagram.com' ? 'instagram' : '';
+    if (channel) event('contact_click',{contact_channel:channel+'_'+(a.dataset.inquiry || 'detail')});
+  },true);
+
+  // Count wall-clock time only while a visible video is actually playing.
+  let work, since = null, elapsed = 0;
+  function flush() {
+    if (since !== null) elapsed += (performance.now()-since)/1000;
+    since = null;
+    const seconds = Math.floor(elapsed);
+    if (work && seconds > 0) {
+      event('watch_time',{...work,watched_seconds:seconds});
+      elapsed -= seconds;
+    }
+  }
+  function reset() { flush(); work = undefined; elapsed = 0; }
+  function play() {
+    if (!enabled || document.hidden || !viewer.open || player.paused || player.seeking || player.ended) return;
+    if (!work) {
+      work = {work_title:viewer.querySelector('#playing').textContent};
+      event('video_start',work);
+    }
+    if (since === null) since = performance.now();
+  }
+  if (player) {
+    player.addEventListener('playing',play);
+    for (const name of ['pause','waiting','seeking']) player.addEventListener(name,flush);
+    player.addEventListener('seeked',() => { if (player.readyState >= 3) play(); });
+    player.addEventListener('ended',() => {
+      if (work) event('video_complete',work);
+      reset();
+    });
+    player.addEventListener('emptied',reset);
+    viewer.addEventListener('close',reset);
+    player.addEventListener('timeupdate',() => {
+      if (since !== null && performance.now()-since >= 15000) { flush(); play(); }
+    });
+    window.addEventListener('pagehide',flush);
+    document.addEventListener('visibilitychange',() => {
+      if (document.hidden) flush();
+      else if (player.readyState >= 3) play();
+    });
+  }
+  if (saved === 'yes') start();
+})();
+</script>
