@@ -43,17 +43,17 @@ const description = '브랜드 광고, 유튜브 영상, 쇼츠, 게임 하이�
 <div class="pager"><span class="current">01</span><span class="track"><i></i></span><span>03</span>
 <button aria-label="이전 대표 영상" class="prev"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></button><button aria-label="다음 대표 영상" class="next"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></button></div></div></div>
 <section aria-labelledby="video-title" class="collection rail"><div class="tools">
-<h2 id="video-title">영상 작업 <small aria-live="polite">{videos.length}</small></h2>
+<h2 id="video-title">영상 작업 <small aria-live="polite">{videos.filter(([key]) => key !== "arch").length}</small></h2>
 <div aria-label="영상 분야" class="categories" role="group"><a data-group="video" href="#video">전체</a><a data-group="shorts" href="#shorts">쇼츠</a><a data-group="commercial" href="#commercial">광고</a><a data-group="gaming" href="#gaming">게임</a><a data-group="documentary" href="#documentary">다큐·정보</a><a data-group="animation" href="#animation">애니메이션</a><a data-group="film" href="#film">여행</a></div></div>
 <div class="tiles">{videos.map(([key,title,tags,time,excerpt],i) => (
-          <article class="project" data-key={key} data-tags={tags}>
+          <article class="project" hidden={key==="arch"} data-key={key} data-tags={tags}>
             <button data-open={key} aria-label={title+(excerpt?' 발췌본':'')+' 재생'}>
               <span class="still">
                 <img src={`media/${key}.webp`} width="800" height="450" alt="" loading={i<3?'eager':'lazy'} />
                 <span class="poster-word" aria-hidden="true">{art[String(key)] ?? ''}</span>
                 {excerpt && <span class="excerpt">발췌본</span>}
                 <span class="overplay"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22"><path d="M5 3.6Q5 2 6.5 2.8l14 8.1q1.7 1.1 0 2.2l-14 8.1Q5 22 5 20.4Z" fill="currentColor" stroke="none"></path></svg></span>
-                <span class="runtime">{time}</span>
+                <span class="runtime">{key==="bell" ? "본편 + 쇼츠 · " : ""}{time}</span>
               </span>
               <span class="caption"><b>{title}</b></span>
             </button>

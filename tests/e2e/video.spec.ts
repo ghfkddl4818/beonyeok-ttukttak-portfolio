@@ -4,11 +4,11 @@ for (const width of [390, 1440]) {
   test(`video portfolio, excerpts and translation tab at ${width}px`, async ({page}) => {
     await page.setViewportSize({width, height: 844});
     await page.goto('./');
-    await expect(page.locator('.project:visible')).toHaveCount(23);
+    await expect(page.locator('.project:visible')).toHaveCount(22);
     await expect(page.locator('.project .excerpt')).toHaveCount(4);
     await expect(page.locator('video')).not.toHaveAttribute('src');
     await page.locator('[data-group="documentary"]').click();
-    await expect(page.locator('.project:visible')).toHaveCount(9);
+    await expect(page.locator('.project:visible')).toHaveCount(8);
     await page.goto('./#play-bell');
     await page.locator('#viewer .companion').click();
     await expect(page.locator('#viewer.portrait video')).toHaveAttribute('src','media/arch.mp4');
@@ -47,7 +47,7 @@ for (const width of [390, 1440]) {
     await expect(page.locator('#contact a[href*="open.kakao.com"]:visible')).toHaveAttribute('href', 'https://open.kakao.com/o/s4ocAs3i');
     await expect(page.locator('#contact [data-offer]')).toContainText('무료로 테스트 편집');
     await page.keyboard.press('Escape');
-    await expect(page.locator('.project:visible')).toHaveCount(23);
+    await expect(page.locator('.project:visible')).toHaveCount(22);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }

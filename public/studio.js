@@ -204,7 +204,7 @@
      else a.removeAttribute('aria-current');
    });
    projects.forEach(el => {
-     el.hidden = key !== 'video' && !el.dataset.tags.split(' ').includes(key);
+     el.hidden = el.dataset.key === 'arch' ? key !== 'shorts' : key !== 'video' && !el.dataset.tags.split(' ').includes(key);
      if (!el.hidden) count++;
    });
    one('#video-title small').textContent = count;
@@ -217,7 +217,7 @@
    stopStudy();
    fullFilm.hidden = key !== 'b17';
    companion.hidden = key !== 'bell' && key !== 'arch';
-   companion.textContent = key === 'bell' ? '같은 인터뷰의 쇼츠 보기 · 25초 →' : '인터뷰 본편 보기 · 2분 02초 →';
+   companion.textContent = key === 'bell' ? '같은 인터뷰의 쇼츠 보기 · 18초 →' : '인터뷰 본편 보기 · 45초 →';
    credit.hidden = !filmCredits[key];
    credit.innerHTML = '<summary>출처 및 라이선스</summary>'+(filmCredits[key] || '');
    one('#problem').textContent = '';
