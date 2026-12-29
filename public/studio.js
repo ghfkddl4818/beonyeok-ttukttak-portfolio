@@ -72,7 +72,16 @@
    film: ['여행', '세로 화면으로 따라가는 물길', '풍경 컷 구성 · 리프레이밍 · 자막 배치',
      [[0,'가로 풍경'],[5,'세로 구도 선택'],[10,'세로 편집본']], ['ice']]
  };
+ const fullFilm = document.createElement('a');
+ fullFilm.href = 'https://youtu.be/pTV-TeVUqjA';
+ fullFilm.target = '_blank';
+ fullFilm.rel = 'noopener noreferrer';
+ fullFilm.textContent = 'YouTube에서 본편 보기 · 9분 08초 ↗';
+ fullFilm.hidden = true;
+ one('#credit').before(fullFilm);
  const filmCredits = {
+   b17:'노리쇠 · 멤피스 벨 도입부 36초. 기록 영상과 인물 사진의 출처는 본편 설명란에 있습니다.',
+   slice:'가상 매장 광고 · <a href="https://www.pexels.com/video/7172270/" target="_blank" rel="noopener noreferrer">피자 원본 영상</a>에 손동작 추적과 포장 모션을 더했습니다.',
    renfest: `<a href="https://cinestudy.org/2026/02/20/edit-this-podcast-documentary/" target="_blank" rel="noopener noreferrer">Cinestudy · EDIT THIS – Podcast/Documentary</a><br>Directed by Greg Sabo<br>Produced by Greg Sabo and Peter John Ross<br>A-Camera/Cinematography by Greg Sabo<br>B-Camera Operator – Peter John Ross<br>Hosted by Peter John Ross and Greg Sabo<br>Edited by DETAILER<br>© Copyright Sonnyboo™ All Rights Reserved ®<br>#CINESTUDY #SONNYBOO #SABOROSS`,
    school:'자체 제작 연습작 · AI 생성 이미지와 합성 음성 활용',
    moru:'가상 브랜드 광고 · Pexels 영상 소재, 자체 제작 타이포그래피와 로고 모션',
@@ -191,6 +200,7 @@
    one('#viewer .excerpt').hidden = !excerpt;
    one('#credit').open = false;
    stopStudy();
+   fullFilm.hidden = key !== 'b17';
    credit.hidden = !filmCredits[key];
    credit.innerHTML = '<summary>출처 및 라이선스</summary>'+(filmCredits[key] || '');
    one('#problem').textContent = '';

@@ -1,5 +1,10 @@
 // Only the reviewed, compressed portfolio copies may be published.
 export const media = Object.freeze({
+  "media/b17.mp4": "038e57b4e6ceadb01d2901c8eb64fafa50b938abce4011f25feb600f4a30f6b9",
+  "media/b17.webp": "ec3a0bc11e0a0e1ca6f74bb65d1e4339c21be62473af4d4485b190f6a4c40c67",
+  "media/slice.mp4": "d54abecd85b67aa4588d0cb3220feab6477fc316e2fc58b43ad787467d4c9013",
+  "media/slice.webp": "015551ba5ec46994392d58c9f70581983ed827b42a415d504f6df069261abfad",
+  "media/slice-tall.webp": "152df06027eaddf8b83137df74ca5698d9fee300d1736b55c3e5fd4ea750ae38",
   "media/renfest.webp": "bc9e772c02e09d855573bf69a5144f78a8c82abe28aa7b22660ea0f4b01650dd",
   "media/renfest.mp4": "00ce0f2fc03d70e90fbf3becb9d19a58a34e7a379d177a9a776d8674274e65b0",
   "media/renfest-tall.webp": "185f8875f8996a522e3221304d03996cdd3d3c9d295cdefd5be3ae27a9c7b5c2",

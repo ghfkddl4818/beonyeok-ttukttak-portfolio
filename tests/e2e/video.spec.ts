@@ -4,11 +4,18 @@ for (const width of [390, 1440]) {
   test(`video portfolio, excerpts and translation tab at ${width}px`, async ({page}) => {
     await page.setViewportSize({width, height: 844});
     await page.goto('./');
-    await expect(page.locator('.project:visible')).toHaveCount(17);
-    await expect(page.locator('.project .excerpt')).toHaveCount(3);
+    await expect(page.locator('.project:visible')).toHaveCount(19);
+    await expect(page.locator('.project .excerpt')).toHaveCount(4);
     await expect(page.locator('video')).not.toHaveAttribute('src');
     await page.locator('[data-group="documentary"]').click();
-    await expect(page.locator('.project:visible')).toHaveCount(6);
+    await expect(page.locator('.project:visible')).toHaveCount(7);
+    await page.goto('./#play-b17');
+    await expect(page.locator('#viewer a:visible')).toHaveAttribute('href', 'https://youtu.be/pTV-TeVUqjA');
+    await page.keyboard.press('Escape');
+    await page.goto('./#play-slice');
+    await expect(page.locator('#viewer.portrait video')).toHaveAttribute('src', 'media/slice.mp4');
+    await expect(page.locator('#viewer a[href*="youtu.be"]')).toBeHidden();
+    await page.keyboard.press('Escape');
     await page.goto('./#play-tang');
     await expect(page.locator('#viewer .excerpt')).toHaveText('발췌본');
     await expect(page.locator('video')).toHaveAttribute('src', 'media/tang.mp4');
@@ -26,7 +33,7 @@ for (const width of [390, 1440]) {
     await expect(page.locator('#contact a[href*="open.kakao.com"]:visible')).toHaveAttribute('href', 'https://open.kakao.com/o/s4ocAs3i');
     await expect(page.locator('#contact [data-offer]')).toContainText('무료로 테스트 편집');
     await page.keyboard.press('Escape');
-    await expect(page.locator('.project:visible')).toHaveCount(17);
+    await expect(page.locator('.project:visible')).toHaveCount(19);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
