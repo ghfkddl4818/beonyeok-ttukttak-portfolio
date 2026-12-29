@@ -394,9 +394,16 @@ describe('work imagery and relationship rendering', () => {
 });
 
 describe('SEO, 404 and public support contracts', () => {
+  it('uses the same Detailer identity in the header and footer', () => {
+    const html = pages.get('index.html')!;
+    expect(html.match(/aria-label="디테일러 영상 포트폴리오 홈"/g)).toHaveLength(2);
+    expect(html.match(/>DETAILER<\/a>/g)).toHaveLength(2);
+    expect(html).toContain('© 2026 DETAILER');
+  });
+
   it('emits deterministic canonical/OG/Twitter metadata with the accepted og:image', () => {
     const expectedTitles = new Map([
-      ['index.html', 'CUTFRAME | 디테일러 영상 편집 · 상세페이지 포트폴리오'],
+      ['index.html', 'DETAILER | 디테일러 영상 편집 · 상세페이지 포트폴리오'],
       ['translation/index.html', '번역뚝딱 | 중국 상세페이지 번역'],
       ['work/index.html', '작업 사례 | 번역뚝딱'],
       ['404.html', '페이지를 찾을 수 없습니다 | 번역뚝딱'],

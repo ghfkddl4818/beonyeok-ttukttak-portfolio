@@ -73,11 +73,11 @@
      [[0,'가로 풍경'],[5,'세로 구도 선택'],[10,'세로 편집본']], ['ice']]
  };
  const filmCredits = {
-   renfest: `<a href="https://cinestudy.org/2026/02/20/edit-this-podcast-documentary/" target="_blank" rel="noopener noreferrer">Cinestudy · EDIT THIS – Podcast/Documentary</a><br>Directed by Greg Sabo<br>Produced by Greg Sabo and Peter John Ross<br>A-Camera/Cinematography by Greg Sabo<br>B-Camera Operator – Peter John Ross<br>Hosted by Peter John Ross and Greg Sabo<br>Edited by CUTFRAME<br>© Copyright Sonnyboo™ All Rights Reserved ®<br>#CINESTUDY #SONNYBOO #SABOROSS`,
+   renfest: `<a href="https://cinestudy.org/2026/02/20/edit-this-podcast-documentary/" target="_blank" rel="noopener noreferrer">Cinestudy · EDIT THIS – Podcast/Documentary</a><br>Directed by Greg Sabo<br>Produced by Greg Sabo and Peter John Ross<br>A-Camera/Cinematography by Greg Sabo<br>B-Camera Operator – Peter John Ross<br>Hosted by Peter John Ross and Greg Sabo<br>Edited by DETAILER<br>© Copyright Sonnyboo™ All Rights Reserved ®<br>#CINESTUDY #SONNYBOO #SABOROSS`,
    school:'자체 제작 연습작 · AI 생성 이미지와 합성 음성 활용',
    moru:'가상 브랜드 광고 · Pexels 영상 소재, 자체 제작 타이포그래피와 로고 모션',
    timo:'가상 앱 소개 · 인터페이스와 모션 자체 제작',
-   ice:'Pexels 영상 소재 · CUTFRAME 편집',
+   ice:'Pexels 영상 소재 · DETAILER 편집',
    noris:'노리쇠 갈리폴리 본편 중 일부를 발췌했습니다.'
  };
  const credit = one('#credit');
