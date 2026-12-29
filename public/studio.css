@@ -195,3 +195,57 @@ dialog .exit:hover{background:#38383a}
 }
 @media(max-height:520px){.movie .mast{position:relative}.collection{scroll-margin-top:0}.stage video{max-height:78dvh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Per-category editing demos */
+.cf-process{scroll-margin-top:105px;margin:-6px 0 24px;border-top:1px solid #303033;border-bottom:1px solid #303033;color:#fafafa}
+.cf-process>summary,.cf-process .chooser,.cf-process .results{display:flex;align-items:center;gap:10px}
+.cf-process>summary{cursor:pointer;padding:15px 2px;list-style:none;font-size:16px;font-weight:730;letter-spacing:-.025em}
+.cf-process>summary::-webkit-details-marker{display:none}
+.cf-process>summary svg,.cf-process>summary:hover,.cf-process .chapters button.now span{color:var(--spark)}
+.cf-process>summary small{font-weight:520;color:#aaaab2;font-size:14px;margin-left:7px}
+.cf-process>summary i{width:10px;height:10px;border:solid #cdcdcf;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 7px 0 auto}
+.cf-process[open]>summary i{transform:rotate(225deg);margin-top:4px}
+.cf-process .process-body{padding:0 0 21px}
+.cf-process .chooser,.cf-process .results{flex-wrap:wrap}
+.cf-process .chooser{gap:6px;margin:0 0 18px}
+.cf-process [hidden]{display:none!important}
+.cf-process button{cursor:pointer;color:inherit;background:transparent;border:none;font:inherit;text-align:left}
+.cf-process .chooser button,.cf-process .results button{font-size:14px;font-weight:700;border-radius:30px;padding:9px 15px;border:1px solid #464648}
+.cf-process .chooser button[aria-pressed=true]{color:#ff896a;border-color:#ff7957}
+.cf-process .lesson{display:grid;grid-template-columns:minmax(280px,395px) minmax(0,1fr);align-items:center;gap:clamp(22px,5vw,76px);background:#1a1a1d;border-radius:14px;padding:24px clamp(22px,5vw,70px)}
+.cf-process .lesson video{display:block;width:100%;aspect-ratio:4/5;border-radius:9px;object-fit:contain;background:#111214}
+.cf-process .lesson-copy{width:100%;max-width:520px}
+.cf-process h3{margin:0;color:#fff;font-weight:800;line-height:1.25;letter-spacing:-.045em;font-size:clamp(23px,2.1vw,34px)}
+.cf-process .lesson-copy p{color:#c4c4cc;margin:10px 0 20px;font-weight:500;font-size:15px;line-height:1.6}
+.cf-process .chapters{border-top:1px solid #3d3d42;margin-bottom:21px}
+.cf-process .chapters button{width:100%;display:block;padding:12px 0;font-size:16px;font-weight:640;border-bottom:1px solid #3d3d42}
+.cf-process .chapters span{display:inline-block;font-size:14px;color:#aaaab3;font-variant-numeric:tabular-nums;width:64px;letter-spacing:.02em}
+.cf-process .results button{background:#fafafa;color:#171719;border-color:transparent}
+.cf-process .results button:hover{background:#ff9579}
+.cf-process .chapters button:hover,.cf-process .chooser button:hover{color:#ff9479}
+.cf-process :focus-visible{outline:2px solid #ff916c;outline-offset:3px}
+.source-note{color:#bfbfc6;font-size:14px;line-height:1.6;margin-top:15px}
+.source-note summary{cursor:pointer;margin:5px 0}
+.source-note a{text-decoration:underline}
+#credit{line-height:1.6;overflow-wrap:anywhere}
+#viewer:has(#credit[open]){overflow:auto;max-height:94dvh}
+@media(max-width:750px){
+ .cf-process{margin:-5px 0 18px}
+ .cf-process>summary{font-size:15px;padding:12px 0}
+ .cf-process>summary small{display:none}
+ .cf-process .lesson{grid-template-columns:1fr;gap:17px;padding:12px 12px 18px}
+ .cf-process .lesson video{max-width:360px;margin:auto}
+ .cf-process .lesson-copy{padding:3px 5px;margin:auto}
+ .cf-process .lesson-copy p{margin:6px 0 13px;font-size:14px}
+ .cf-process .chapters button{padding:11px 0;font-size:15px}
+ .cf-process .chooser button{padding:7px 12px;font-size:13px}
+ .cf-process .chapters{margin-bottom:15px}
+ .cf-process .results button{padding:9px 12px}
+}
+
+.cf-process[open]>summary small{display:none}
+.demo-screen{position:relative;max-width:395px;width:100%;margin:auto}
+.cf-process .start-demo{position:absolute;inset:0;width:100%;border-radius:9px}
+.start-demo span{display:grid;place-items:center;position:absolute;right:5%;bottom:17%;width:48px;height:48px;border-radius:50%;background:#fafafa;color:#121214;box-shadow:0 2px 20px #0005;font-size:17px;padding-left:3px}
+.start-demo:hover span{background:var(--spark);color:#111}
+@media(max-width:750px){.demo-screen{max-width:360px}}

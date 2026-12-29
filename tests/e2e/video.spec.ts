@@ -4,7 +4,7 @@ for (const width of [390, 1440]) {
   test(`video portfolio, excerpts and translation tab at ${width}px`, async ({page}) => {
     await page.setViewportSize({width, height: 844});
     await page.goto('./');
-    await expect(page.locator('.project:visible')).toHaveCount(16);
+    await expect(page.locator('.project:visible')).toHaveCount(17);
     await expect(page.locator('.project .excerpt')).toHaveCount(3);
     await expect(page.locator('video')).not.toHaveAttribute('src');
     await page.locator('[data-group="documentary"]').click();
@@ -26,7 +26,31 @@ for (const width of [390, 1440]) {
     await expect(page.locator('#contact a[href*="open.kakao.com"]:visible')).toHaveAttribute('href', 'https://open.kakao.com/o/s4ocAs3i');
     await expect(page.locator('#contact [data-offer]')).toContainText('무료로 테스트 편집');
     await page.keyboard.press('Escape');
-    await expect(page.locator('.project:visible')).toHaveCount(16);
+    await expect(page.locator('.project:visible')).toHaveCount(17);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
+
+test('process samples follow the selected genre and preserve portfolio navigation',async ({page})=>{
+  await page.goto('./#gaming');
+  const panel = page.locator('.cf-process');
+  await expect(panel.locator('video')).toHaveCount(0);
+  for (const key of ['gaming','shorts','commercial','documentary','animation','film']) {
+    await page.locator('[data-group="'+key+'"]').click();
+    await page.locator('.cf-process > summary').click();
+    await expect(panel.locator('video')).toHaveAttribute('src','media/process-'+key+'.mp4');
+    await expect(panel.locator('.chapters button').first()).toBeVisible();
+    if (key==='shorts') await expect(panel.locator('.source-note')).toContainText('#SABOROSS');
+    await panel.locator('.results button').first().click();
+    await expect(page.locator('#viewer')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveAttribute('open','');
+    await expect(page).toHaveURL(new RegExp('#'+key+'$'));
+    await page.locator('.cf-process > summary').click();
+    await expect(panel.locator('video')).toHaveCount(0);
+  }
+  await page.locator('[data-group=video]').click();
+  await page.locator('.cf-process > summary').click();
+  await panel.locator('[data-study=animation]').click();
+  await expect(panel.locator('video')).toHaveAttribute('src','media/process-animation.mp4');
+});
