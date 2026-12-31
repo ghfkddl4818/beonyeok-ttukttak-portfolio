@@ -7,6 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {withBase} from '../lib/paths';
 import {homeAvailability} from '../data/home-availability';
 import works from '../data/public-works.json';
+import {kakaoUrl} from '../data/contact';
 
 const FEATURED_IDS = [
   'case-2026-0324-01',
@@ -20,7 +21,7 @@ if (featured.some((work) => !work)) throw new Error('Featured work is missing');
 
 <BaseLayout
   title="번역뚝딱 | 중국 상세페이지 번역"
-  description="타오바오·1688 중국 상세페이지 번역과 판매용 카피 정리 작업 사례를 확인하세요."
+  description="타오바오·1688 상세페이지를 한국어로 번역합니다. 월 20건 선결제 시 건당 5,000원, 월 5건은 건당 10,000원, 단건은 15,000원입니다. 번역 전후를 비교해 보세요."
   canonicalPath="/translation/"
 >
   <section class="hero shell section-space">
@@ -32,7 +33,7 @@ if (featured.some((work) => !work)) throw new Error('Featured work is missing');
       <div class="hero-actions">
         <a
           class="button button-primary"
-          href="https://open.kakao.com/o/suADshri"
+          href={kakaoUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="카카오톡으로 문의"
@@ -77,9 +78,9 @@ if (featured.some((work) => !work)) throw new Error('Featured work is missing');
       <h2 id="process-title">링크 확인부터 완성본 전달까지</h2>
     </div>
     <ol>
-      <li><strong>01</strong><span>상품 링크와 원하는 결과 언어를 보내주세요.</span></li>
-      <li><strong>02</strong><span>페이지 길이를 확인한 뒤 금액과 일정을 안내합니다.</span></li>
-      <li><strong>03</strong><span>완성본을 확인한 뒤 첫 거래 비용을 결제합니다.</span></li>
+      <li><strong>01</strong><span>상품 링크와 수량, 희망 납기를 보내주세요.</span></li>
+      <li><strong>02</strong><span>작업 범위와 일정을 확인합니다. 월 5건과 20건은 선결제 후 작업을 시작합니다.</span></li>
+      <li><strong>03</strong><span>번역한 이미지를 보내드립니다. 단건 첫 거래는 완성본 확인 후 결제합니다.</span></li>
     </ol>
   </section>
 

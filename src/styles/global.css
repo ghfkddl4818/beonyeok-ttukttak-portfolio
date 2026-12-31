@@ -77,8 +77,10 @@ h3 { margin: 12px 0; font-size: 1.35rem; }
 .price-value { color: var(--coral-ink); }
 .service-note > p { margin-top: 0; font-weight: 750; }
 .service-note ul { list-style: none; margin: 0; padding: 0; }
-.service-note li { display: grid; grid-template-columns: 82px 1fr; gap: 14px; padding-block: 12px; border-top: 1px solid var(--line); }
-.service-note li span { color: var(--muted); }
+.service-note li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding-block: 12px; border-top: 1px solid var(--line); }
+.service-note li span { font-weight: 650; word-break: keep-all; }
+.service-note small { display: block; color: var(--muted); font-size: 0.875rem; font-weight: 500; word-break: keep-all; }
+.service-note > small { border-top: 1px solid var(--line); padding-top: 12px; }
 .service-note li strong { font-weight: 700; }
 
 .metrics-band { background: var(--ink-deep); color: var(--paper); }

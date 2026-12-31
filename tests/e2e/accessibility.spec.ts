@@ -142,7 +142,7 @@ const assertConversionUx = async (page, viewport, route) => {
     await expect(sticky).toHaveCount(0);
     return;
   }
-  await expect(sticky).toHaveAttribute('href', 'https://open.kakao.com/o/suADshri');
+  await expect(sticky).toHaveAttribute('href', 'https://open.kakao.com/o/s4ocAs3i');
   await expect(sticky).toHaveAttribute('target', '_blank');
   await expect(sticky).toHaveAttribute('rel', 'noopener noreferrer');
   if (viewport.width <= 580) {

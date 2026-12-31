@@ -139,16 +139,9 @@ describe('static route and semantic contract', () => {
       '인스타그램 작업 사례',
       '스마트스토어·쿠팡 셀러용 상세페이지',
       '이미 완성된 상세페이지 디자인은 살리고, 한국 판매에 맞는 번역과 카피로 바꿉니다.',
-      '20,000px까지',
-      '1만 원',
-      '20,000px 초과',
-      '1.5만 원',
-      '당일~익일',
-      '첫 거래 · 완성본 확인 후 결제',
-      '상품 링크와 원하는 결과 언어를 보내주세요.',
-      '페이지 길이를 확인한 뒤 금액과 일정을 안내합니다.',
-      '완성본을 확인한 뒤 첫 거래 비용을 결제합니다.',
-      '상품 링크와 결과 언어를 카카오톡으로 보내주세요',
+      '상품 링크와 수량을 카카오톡으로 보내주세요',
+      '단건 첫 거래는 완성본 확인 후 결제합니다.',
+      '월 5건과 20건은 선결제 후 작업을 시작합니다.',
     ]) expect(home).toContain(copy);
     const all = [...pages.values()].join('\n');
     for (const forbidden of ['번역할 상품 링크', '최저가', '매출 상승', '전환율', '고객 수', '누적 주문']) {
@@ -171,6 +164,8 @@ describe('static route and semantic contract', () => {
       itemCursor = nextItem;
     }
     for (const removed of [
+      '20,000px까지',
+      '20,000px 초과',
       '20,000px 이내 9,900~15,000원',
       '이번 주 순차 작업 일정',
       '상품 링크와 원하는 작업 범위를 보내주세요',
@@ -179,6 +174,22 @@ describe('static route and semantic contract', () => {
       '최근 완성본 여부',
     ]) expect(home).not.toContain(removed);
   });
+});
+
+describe('translation rates', () => {
+  for (const path of ['index.html', 'translation/index.html']) {
+    it(`shows each monthly prepayment and the fixed single price on ${path}`, () => {
+      const html = pages.get(path)!;
+      const panel = html.match(/<aside class="service-note"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? '';
+      const rows = [...panel.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, row]) =>
+        row.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
+      expect(rows).toEqual([
+        '월 20건 선결제 100,000원 건당 5,000원',
+        '월 5건 선결제 50,000원 건당 10,000원',
+        '단건 15,000원 고정',
+      ]);
+    });
+  }
 });
 
 describe('navigation, ordering and progressive interaction', () => {
@@ -250,7 +261,8 @@ describe('navigation, ordering and progressive interaction', () => {
     for (const path of ['index.html', 'translation/index.html', 'work/index.html', ...works.map(({slug}) => `work/${slug}/index.html`)]) {
       const html = pages.get(path)!;
       expect(html.match(/class="mobile-instagram-cta"/g), path).toHaveLength(1);
-      expect(html, path).toContain('href="https://open.kakao.com/o/suADshri"');
+      const kakaoLinks = [...html.matchAll(/href="(https:\/\/open\.kakao\.com\/[^"]+)"/g)].map(([, url]) => url);
+      expect(new Set(kakaoLinks), path).toEqual(new Set(['https://open.kakao.com/o/s4ocAs3i']));
       expect(html, path).toContain('aria-label="카카오톡으로 문의"');
     }
     expect(pages.get('404.html')).not.toContain('mobile-instagram-cta');
