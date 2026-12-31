@@ -7,6 +7,7 @@
     <li>한국어 <span>→</span> 일본어</li>
   </ul>
   <p class="other-languages">한·중·일·영 외 언어는 개별 문의해 주세요.</p>
+  <p class="hours">주말에는 24시간 언제든 오픈카톡으로 문의 주세요.</p>
 </div>
 
 <style>
@@ -15,6 +16,7 @@
   ul { margin: 13px 0 9px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2,max-content); gap: 4px clamp(20px,3vw,46px); }
   li { font-size: 1rem; font-weight: 700; color: #202024; }
   span { margin-inline: 3px; color: #aa351a; }
+  .translation-languages .hours { margin-top: 10px; color: #903016; font-size: .94rem; font-weight: 700; }
   .other-languages { font-size: .925rem; color: #58585e; }
   @media (max-width: 760px) {
     .translation-languages { font-size: .95rem; }
@@ -22,6 +24,7 @@
     .other-languages { font-size: .875rem; }
   }
   @media (max-width: 360px) {
+    .translation-languages .hours { font-size: .83rem; }
     ul { column-gap: 13px; }
     span { margin-inline: 0; }
   }
