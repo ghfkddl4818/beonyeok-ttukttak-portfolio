@@ -6,7 +6,7 @@
  const nav = (detail) => {
    document.body.classList.toggle('detail-mode', detail);
    document.body.classList.toggle('movie', !detail);
-   offer.textContent = detail ? '상품 링크와 수량을 보내주세요. 작업 범위와 가능한 일정을 안내드립니다.' : videoOffer;
+   offer.textContent = detail ? '상품 링크와 번역할 언어, 수량을 보내주세요. 확인 후 작업 일정을 알려드립니다.' : videoOffer;
    all('[data-nav]').forEach(a => {
      if (a.dataset.nav === (detail ? 'detail' : 'video')) a.setAttribute('aria-current','page');
      else a.removeAttribute('aria-current');

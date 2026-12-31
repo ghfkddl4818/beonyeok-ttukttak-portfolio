@@ -138,8 +138,8 @@ describe('static route and semantic contract', () => {
       '카카오톡으로 문의',
       '인스타그램 작업 사례',
       '스마트스토어·쿠팡 셀러용 상세페이지',
-      '이미 완성된 상세페이지 디자인은 살리고, 한국 판매에 맞는 번역과 카피로 바꿉니다.',
-      '상품 링크와 수량을 카카오톡으로 보내주세요',
+      '타오바오·1688 상세페이지를 번역해 드립니다.',
+      '상품 링크와 번역할 언어, 수량을 보내주세요',
       '단건 첫 거래는 완성본 확인 후 결제합니다.',
       '월 5건과 20건은 선결제 후 작업을 시작합니다.',
     ]) expect(home).toContain(copy);
@@ -178,6 +178,14 @@ describe('static route and semantic contract', () => {
 
 describe('translation rates', () => {
   for (const path of ['index.html', 'translation/index.html']) {
+    it(`shows translation directions and the inquiry note on ${path}`, () => {
+      const content = pages.get(path)!.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+      for (const direction of ['중국어 → 한국어', '중국어 → 일본어', '일본어 → 한국어', '한국어 → 일본어']) {
+        expect(content).toContain(direction);
+      }
+      expect(content).toContain('한·중·일·영 외 언어는 개별 문의해 주세요.');
+    });
+
     it(`shows each monthly prepayment and the fixed single price on ${path}`, () => {
       const html = pages.get(path)!;
       const panel = html.match(/<aside class="service-note"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? '';

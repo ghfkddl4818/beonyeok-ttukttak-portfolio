@@ -1,5 +1,6 @@
 ---
 import TranslationProcess from '../components/TranslationProcess.astro';
+import TranslationLanguages from '../components/TranslationLanguages.astro';
 import TranslationStats from '../components/TranslationStats.astro';
 import ServiceNote from "../components/ServiceNote.astro";
 import InstagramCta from '../components/InstagramCta.astro';
@@ -22,7 +23,7 @@ if (featured.some((work) => !work)) throw new Error('Featured work is missing');
 
 <BaseLayout
   title="번역뚝딱 | 중국 상세페이지 번역"
-  description="타오바오·1688 상세페이지를 한국어로 번역합니다. 월 20건 선결제 시 건당 5,000원, 월 5건은 건당 10,000원, 단건은 15,000원입니다. 번역 전후를 비교해 보세요."
+  description="타오바오·1688 상세페이지를 중한, 중일, 일한, 한일로 번역합니다. 월 20건 선결제 시 건당 5,000원, 월 5건은 건당 10,000원, 단건은 15,000원입니다. 번역 전후를 비교해 보세요."
   canonicalPath="/translation/"
 >
   <section class="hero shell section-space">
@@ -30,7 +31,7 @@ if (featured.some((work) => !work)) throw new Error('Featured work is missing');
       <p class="eyebrow">스마트스토어·쿠팡 셀러용 상세페이지</p>
       <h1>중국 상세페이지, 한국에서 바로 쓸 수 있게.</h1>
       <TranslationStats />
-      <p class="hero-lead">이미 완성된 상세페이지 디자인은 살리고, 한국 판매에 맞는 번역과 카피로 바꿉니다.</p>
+      <TranslationLanguages />
       <div class="hero-actions">
         <a
           class="button button-primary"
