@@ -1,5 +1,13 @@
+---
+interface Props {
+  heading?: string;
+  availability?: string;
+}
+
+const {heading = '타오바오·1688 상세페이지 번역', availability} = Astro.props;
+---
 <aside class="service-note" aria-label="서비스 안내">
-  <p>타오바오·1688 상세페이지 번역</p>
+  <p>{heading}{availability && <span class="availability">{availability}</span>}</p>
   <ul>
     <li>
       <span>월 20건 선결제<small>100,000원</small></span>

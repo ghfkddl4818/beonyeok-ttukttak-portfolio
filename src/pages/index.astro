@@ -1,8 +1,8 @@
 ---
-import TranslationStats from '../components/TranslationStats.astro';
+import TranslationIntro from '../components/TranslationIntro.astro';
 import WorkBrowser from '../components/WorkBrowser.astro';
 import Analytics from '../components/Analytics.astro';
-import ServiceNote from '../components/ServiceNote.astro';
+import TranslationProcess from '../components/TranslationProcess.astro';
 import videos from '../data/video.json';
 import {kakaoUrl} from '../data/contact';
 import '../styles/global.css';
@@ -69,13 +69,8 @@ const description = '브랜드 광고, 유튜브 영상, 쇼츠, 게임 하이�
 <p id="problem" role="status"></p></div></dialog>
     <script type="application/json" id="catalog" is:inline set:html={JSON.stringify(videos).replaceAll('<','\\u003c')}></script>
     <section id="details-pane" aria-label="상세페이지 번역" hidden>
-      <section class="page-intro shell section-space">
-        <p class="eyebrow">번역뚝딱</p>
-        <h2 class="detail-title">상세페이지 번역</h2>
-        <TranslationStats />
-        <p>타오바오·1688의 중국어 상세페이지를 국내 쇼핑몰에 맞는 문장으로 다듬었습니다.</p>
-        <details class="rates"><summary>번역 단가와 작업 안내 · 건당 5,000원부터</summary><ServiceNote /><a href={withBase('/translation/')}>번역 서비스 자세히 보기 →</a></details>
-      </section>
+      <TranslationIntro />
+      <TranslationProcess />
       <WorkBrowser />
     </section>
   </main>

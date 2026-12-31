@@ -35,6 +35,13 @@ for (const width of [390, 1440]) {
     await expect(page.locator('video')).toHaveAttribute('src', 'media/tang.mp4');
     await page.keyboard.press('Escape');
     await page.locator('[data-nav="detail"]').click();
+    await expect(page).toHaveURL(/#detail$/);
+    await expect(page.locator('#details-pane .service-note')).toBeVisible();
+    await expect(page.locator('#details-pane .process')).toContainText('단건 첫 거래는 완성본 확인 후 결제합니다.');
+    await expect(page.locator('#details-pane a[href$="/translation/"]')).toHaveCount(0);
+    await expect(page.locator('.translation-links .button-primary')).toHaveAttribute('href', 'https://open.kakao.com/o/s4ocAs3i');
+    await expect(page.locator('#details-pane .translation-stats')).toContainText('공개 사례 59건');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.locator('.mast [data-contact]').click();
     await expect(page.locator('#contact a[href*="open.kakao.com"]:visible')).toHaveAttribute('href', 'https://open.kakao.com/o/s4ocAs3i');
     await expect(page.locator('#contact [data-offer]')).not.toContainText('무료로 테스트 편집');

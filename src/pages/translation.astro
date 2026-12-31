@@ -1,4 +1,5 @@
 ---
+import TranslationProcess from '../components/TranslationProcess.astro';
 import TranslationStats from '../components/TranslationStats.astro';
 import ServiceNote from "../components/ServiceNote.astro";
 import InstagramCta from '../components/InstagramCta.astro';
@@ -72,17 +73,7 @@ if (featured.some((work) => !work)) throw new Error('Featured work is missing');
     </div>
   </section>
 
-  <section class="shell process section-space" aria-labelledby="process-title">
-    <div>
-      <p class="eyebrow">진행 방식</p>
-      <h2 id="process-title">링크 확인부터 완성본 전달까지</h2>
-    </div>
-    <ol>
-      <li><strong>01</strong><span>상품 링크와 수량, 희망 납기를 보내주세요.</span></li>
-      <li><strong>02</strong><span>작업 범위와 일정을 확인합니다. 월 5건과 20건은 선결제 후 작업을 시작합니다.</span></li>
-      <li><strong>03</strong><span>번역한 이미지를 보내드립니다. 단건 첫 거래는 완성본 확인 후 결제합니다.</span></li>
-    </ol>
-  </section>
+  <TranslationProcess />
 
   <div class="shell section-space"><InstagramCta /></div>
 </BaseLayout>
